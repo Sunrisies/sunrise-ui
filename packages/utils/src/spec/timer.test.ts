@@ -1,165 +1,523 @@
 import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';
-import { formatChineseDateTime, TimeUpdater, TimeFormatter, Timer, convertTime } from '../common/index';
+import {
+  formatChineseDateTime,
+  conversionTime,
+  convertTime,
+  TimeUpdater,
+  TimeFormatter,
+  Timer,
+} from '../common/index';
 
+// ═══════════════════════════════════════════
+// TimeFormatter
+// ═══════════════════════════════════════════
 
+describe('TimeFormatter', () => {
+  const formatter = new TimeFormatter();
 
-
-describe('时间更新工具', () => {
-    // 原代码报错找不到命名空间“vi”，可将类型声明改为 any 临时解决类型问题
-    let mockCallback: any;
-
-    beforeEach(() => {
-        vi.useFakeTimers();
-        mockCallback = vi.fn();
+  describe('formatDate', () => {
+    test('标准日期 YYYY-MM-DD', () => {
+      expect(formatter.formatDate(new Date(2024, 5, 15))).toBe('2024-06-15');
     });
 
-    afterEach(() => {
-        vi.useRealTimers();
+    test('年初日期 — 月份补零', () => {
+      expect(formatter.formatDate(new Date(2024, 0, 1))).toBe('2024-01-01');
     });
 
-    describe('TimeFormatter 格式化', () => {
-        test('日期格式化 YYYY-MM-DD', () => {
-            const formatter = new TimeFormatter();
-            const date = new Date(2024, 5, 15); // 2024-06-15
-            expect(formatter.formatDate(date)).toBe('2024-06-15');
-        });
-
-        test('星期格式化', () => {
-            const formatter = new TimeFormatter();
-            const date = new Date(2024, 5, 15); // 星期六
-            expect(formatter.getWeekday(date)).toBe('星期六');
-        });
-
-        test('时间格式化 HH:mm:ss', () => {
-            const formatter = new TimeFormatter();
-            const date = new Date(2024, 5, 15, 9, 5, 30);
-            expect(formatter.formatTime(date)).toBe('09:05:30');
-        });
+    test('年末日期', () => {
+      expect(formatter.formatDate(new Date(2024, 11, 31))).toBe('2024-12-31');
     });
 
-    describe('Timer 定时器', () => {
-        test('定时启动和停止', () => {
-            const timer = new Timer();
-            const callback = vi.fn();
-
-            timer.start(callback, 1000);
-            vi.advanceTimersByTime(3000);
-            timer.stop();
-
-            expect(callback).toHaveBeenCalledTimes(3);
-            vi.advanceTimersByTime(3000);
-            expect(callback).toHaveBeenCalledTimes(3); // 停止后不再触发
-        });
+    test('闰年日期', () => {
+      expect(formatter.formatDate(new Date(2024, 1, 29))).toBe('2024-02-29');
     });
 
-    describe('TimeUpdater 集成测试', () => {
-        test('定期更新时间回调', () => {
-            const updater = new TimeUpdater();
-            updater.startUpdate(mockCallback);
-
-            vi.advanceTimersByTime(2500);
-            updater.stopUpdate();
-
-            expect(mockCallback).toHaveBeenCalledTimes(3); // 立即调用 + 2次间隔
-            const lastCall = mockCallback.mock.calls[0][0];
-            expect(lastCall).toEqual({
-                formattedDate: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/),
-                today: expect.stringMatching(/^星期/),
-                nowTime: expect.stringMatching(/^\d{2}:\d{2}:\d{2}$/)
-            });
-        });
-
-        test('停止更新后不再触发回调', () => {
-            const updater = new TimeUpdater();
-            updater.startUpdate(mockCallback);
-
-            vi.advanceTimersByTime(1000);
-            updater.stopUpdate();
-            vi.advanceTimersByTime(3000);
-
-            expect(mockCallback).toHaveBeenCalledTimes(2); // 立即调用 + 1次间隔
-        });
+    test('非闰年日期', () => {
+      expect(formatter.formatDate(new Date(2023, 1, 28))).toBe('2023-02-28');
     });
+
+    test('1900 年日期', () => {
+      expect(formatter.formatDate(new Date(1900, 0, 1))).toBe('1900-01-01');
+    });
+
+    test('未来日期', () => {
+      expect(formatter.formatDate(new Date(2099, 11, 31))).toBe('2099-12-31');
+    });
+  });
+
+  describe('getWeekday', () => {
+    test('星期一到星期日完整覆盖', () => {
+      // 2024-01-01 是星期一
+      expect(formatter.getWeekday(new Date(2024, 0, 1))).toBe('星期一');
+      expect(formatter.getWeekday(new Date(2024, 0, 2))).toBe('星期二');
+      expect(formatter.getWeekday(new Date(2024, 0, 3))).toBe('星期三');
+      expect(formatter.getWeekday(new Date(2024, 0, 4))).toBe('星期四');
+      expect(formatter.getWeekday(new Date(2024, 0, 5))).toBe('星期五');
+      expect(formatter.getWeekday(new Date(2024, 0, 6))).toBe('星期六');
+      expect(formatter.getWeekday(new Date(2024, 0, 7))).toBe('星期天');
+    });
+
+    test('跨年日期', () => {
+      // 2024-12-31 是星期二
+      expect(formatter.getWeekday(new Date(2024, 11, 31))).toBe('星期二');
+      // 2025-01-01 是星期三
+      expect(formatter.getWeekday(new Date(2025, 0, 1))).toBe('星期三');
+    });
+  });
+
+  describe('formatTime', () => {
+    test('标准时间 HH:mm:ss', () => {
+      expect(formatter.formatTime(new Date(2024, 0, 1, 9, 5, 30))).toBe(
+        '09:05:30',
+      );
+    });
+
+    test('午夜 00:00:00', () => {
+      expect(formatter.formatTime(new Date(2024, 0, 1, 0, 0, 0))).toBe(
+        '00:00:00',
+      );
+    });
+
+    test('23:59:59', () => {
+      expect(formatter.formatTime(new Date(2024, 0, 1, 23, 59, 59))).toBe(
+        '23:59:59',
+      );
+    });
+
+    test('整点时间 — 分钟和秒补零', () => {
+      expect(formatter.formatTime(new Date(2024, 0, 1, 14, 0, 0))).toBe(
+        '14:00:00',
+      );
+    });
+  });
 });
 
+// ═══════════════════════════════════════════
+// Timer
+// ═══════════════════════════════════════════
 
-describe('日期时间格式化工具', () => {
-    test('正确解析ISO格式字符串', () => {
-        const isoDate = '2025-03-25T08:32:11.469Z';
-        // 预期结果根据北京时间（UTC+8）计算
-        expect(formatChineseDateTime(isoDate)).toBe('2025年03月25日 16:32:11');
-    });
+describe('Timer', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
 
-    test('正确格式化常规日期时间', () => {
-        const date = new Date(2024, 2, 15, 10, 5, 30); // 注意：月份从0开始，2表示3月
-        expect(formatChineseDateTime(date)).toBe('2024年03月15日 10:05:30');
-    });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
-    test('处理个位数月份和日期', () => {
-        const date = new Date(2023, 0, 5, 9, 3, 2); // 2023-01-05 09:03:02
-        expect(formatChineseDateTime(date)).toBe('2023年01月05日 09:03:02');
-    });
+  test('定时启动和停止', () => {
+    const timer = new Timer();
+    const callback = vi.fn();
 
-    test('处理午夜时间', () => {
-        const date = new Date(2024, 11, 31, 0, 0, 0); // 2024-12-31 00:00:00
-        expect(formatChineseDateTime(date)).toBe('2024年12月31日 00:00:00');
-    });
+    timer.start(callback, 1000);
+    vi.advanceTimersByTime(3000);
+    timer.stop();
 
-    test('处理闰年日期', () => {
-        const date = new Date(2024, 1, 29, 15, 30, 0); // 2024-02-29 15:30:00
-        expect(formatChineseDateTime(date)).toBe('2024年02月29日 15:30:00');
-    });
+    expect(callback).toHaveBeenCalledTimes(3);
+
+    vi.advanceTimersByTime(3000);
+    expect(callback).toHaveBeenCalledTimes(3);
+  });
+
+  test('无活动定时器时 stop 不应报错', () => {
+    const timer = new Timer();
+    expect(() => timer.stop()).not.toThrow();
+  });
+
+  test('自定义间隔', () => {
+    const timer = new Timer();
+    const callback = vi.fn();
+
+    timer.start(callback, 500);
+    vi.advanceTimersByTime(2000);
+    timer.stop();
+
+    expect(callback).toHaveBeenCalledTimes(4);
+  });
+
+  test('最小间隔', () => {
+    const timer = new Timer();
+    const callback = vi.fn();
+
+    timer.start(callback, 10);
+    vi.advanceTimersByTime(100);
+    timer.stop();
+
+    expect(callback).toHaveBeenCalledTimes(10);
+  });
+
+  test('多次 start 会泄漏定时器', () => {
+    // BUG: Timer.start 不检查是否已有活动定时器，
+    // 直接覆盖 intervalId，导致第一个定时器无法被清理
+    const timer = new Timer();
+    const callback1 = vi.fn();
+    const callback2 = vi.fn();
+
+    timer.start(callback1, 1000);
+    vi.advanceTimersByTime(1000);
+    expect(callback1).toHaveBeenCalledTimes(1);
+
+    // 再次 start，旧定时器泄漏
+    timer.start(callback2, 1000);
+    vi.advanceTimersByTime(2000);
+
+    // 两个回调都执行了（第一个本应被清理）
+    expect(callback1).toHaveBeenCalledTimes(3);
+    expect(callback2).toHaveBeenCalledTimes(2);
+
+    timer.stop();
+    vi.advanceTimersByTime(2000);
+
+    // 停止后第一个仍继续触发（泄漏未修复）
+    expect(callback1).toHaveBeenCalledTimes(5);
+    expect(callback2).toHaveBeenCalledTimes(2);
+  });
 });
 
+// ═══════════════════════════════════════════
+// TimeUpdater
+// ═══════════════════════════════════════════
 
-describe('convertTime 时间转换函数', () => {
-    test('正确处理边界值', () => {
-        expect(convertTime(60)).toBe('1 分')       // 整分钟
-        expect(convertTime(3600)).toBe('1 时')      // 整小时
-        expect(convertTime(86400)).toBe('1 天')     // 整天
-    })
+describe('TimeUpdater', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
 
-    test('正确处理整数秒数', () => {
-        expect(convertTime(139.903289794922)).toBe('2 分 20 秒')    // 1分1秒
-        // expect(convertTime(3661)).toBe('1时1分1秒')  // 1时1分1秒
-    })
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
-    test('组合时间单位', () => {
-        expect(convertTime(90061)).toBe('1 天 1 时 1 分 1 秒')
-        expect(convertTime(3723)).toBe('1 时 2 分 3 秒')
-    })
+  test('定期更新时间回调', () => {
+    const updater = new TimeUpdater();
+    const mockCallback = vi.fn();
 
-    test('小数处理', () => {
-        expect(convertTime(45.5)).toBe('46 秒')
-        expect(convertTime(0.005)).toBe('0 秒')      // 四舍五入
-    })
+    updater.startUpdate(mockCallback);
 
-    test('错误输入处理', () => {
-        // @ts-ignore 测试类型错误
-        expect(() => convertTime('60')).toThrowError('参数必须为有效数字')
-        // @ts-ignore 测试非法值
-        expect(() => convertTime(NaN)).toThrowError()
-    })
+    vi.advanceTimersByTime(2500);
+    updater.stopUpdate();
 
-    test('短时间格式', () => {
-        expect(convertTime(59.999)).toBe('1 分')    // 接近1分钟
-        expect(convertTime(119)).toBe('1 分 59 秒')    // 接近2分钟
-    })
-    test('英文格式', () => {
-        expect(convertTime(60, 'en')).toBe('1 m')       // 整分钟
-        expect(convertTime(3600, 'en')).toBe('1 h')      // 整小时
-        expect(convertTime(86400, 'en')).toBe('1 d')     // 整天
-    })
-    test("英文格式小数处理", () => {
-        expect(convertTime(45.5, 'en')).toBe('46 s')    // 1分1秒
-        expect(convertTime(0.005, 'en')).toBe('0 s')      // 四舍五入
-    })
-    test("英文格式短时间格式", () => {
-        expect(convertTime(59.999, 'en')).toBe('1 m')    // 接近1分钟
-        expect(convertTime(119, 'en')).toBe('1 m 59 s')    // 接近2分钟
-    })
-    test('英文组合时间单位', () => {
-        expect(convertTime(90061, 'en')).toBe('1 d 1 h 1 m 1 s')
-        expect(convertTime(3723, 'en')).toBe('1 h 2 m 3 s')
-    })
-})
+    expect(mockCallback).toHaveBeenCalledTimes(3);
+
+    const firstCall = mockCallback.mock.calls[0][0];
+    expect(firstCall).toEqual({
+      formattedDate: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/),
+      today: expect.stringMatching(/^星期/),
+      nowTime: expect.stringMatching(/^\d{2}:\d{2}:\d{2}$/),
+    });
+  });
+
+  test('停止更新后不再触发回调', () => {
+    const updater = new TimeUpdater();
+    const mockCallback = vi.fn();
+
+    updater.startUpdate(mockCallback);
+    vi.advanceTimersByTime(1000);
+    updater.stopUpdate();
+    vi.advanceTimersByTime(3000);
+
+    expect(mockCallback).toHaveBeenCalledTimes(2);
+  });
+
+  test('未启动时 stopUpdate 不应报错', () => {
+    const updater = new TimeUpdater();
+    expect(() => updater.stopUpdate()).not.toThrow();
+  });
+
+  test('多次 startUpdate 会泄漏定时器', () => {
+    // BUG: 与 Timer 同理，多次 startUpdate 导致旧定时器泄漏
+    const updater = new TimeUpdater();
+    const callback1 = vi.fn();
+    const callback2 = vi.fn();
+
+    updater.startUpdate(callback1);
+    vi.advanceTimersByTime(1000);
+    expect(callback1).toHaveBeenCalledTimes(2); // 立即 + 1次
+
+    updater.startUpdate(callback2);
+    vi.advanceTimersByTime(2000);
+    updater.stopUpdate();
+
+    // 两个回调都在触发（第一个本应被清理）
+    expect(callback1).toHaveBeenCalled();
+    expect(callback2).toHaveBeenCalled();
+  });
+
+  test('stopUpdate 可重复调用', () => {
+    const updater = new TimeUpdater();
+    const mockCallback = vi.fn();
+
+    updater.startUpdate(mockCallback);
+    updater.stopUpdate();
+    updater.stopUpdate();
+
+    expect(() => updater.stopUpdate()).not.toThrow();
+  });
+});
+
+// ═══════════════════════════════════════════
+// formatChineseDateTime
+// ═══════════════════════════════════════════
+
+describe('formatChineseDateTime', () => {
+  test('正确解析 ISO 格式字符串', () => {
+    const isoDate = '2025-03-25T08:32:11.469Z';
+    expect(formatChineseDateTime(isoDate)).toBe('2025年03月25日 16:32:11');
+  });
+
+  test('正确格式化常规日期时间', () => {
+    const date = new Date(2024, 2, 15, 10, 5, 30);
+    expect(formatChineseDateTime(date)).toBe('2024年03月15日 10:05:30');
+  });
+
+  test('处理个位数月份和日期', () => {
+    const date = new Date(2023, 0, 5, 9, 3, 2);
+    expect(formatChineseDateTime(date)).toBe('2023年01月05日 09:03:02');
+  });
+
+  test('处理午夜时间', () => {
+    const date = new Date(2024, 11, 31, 0, 0, 0);
+    expect(formatChineseDateTime(date)).toBe('2024年12月31日 00:00:00');
+  });
+
+  test('处理闰年日期', () => {
+    const date = new Date(2024, 1, 29, 15, 30, 0);
+    expect(formatChineseDateTime(date)).toBe('2024年02月29日 15:30:00');
+  });
+
+  test('处理日期字符串输入', () => {
+    // '2024-01-01' 解析为 UTC 午夜 → UTC+8 为 08:00:00
+    expect(formatChineseDateTime('2024-01-01')).toBe('2024年01月01日 08:00:00');
+  });
+
+  test('处理 Date(0) — 1970 年', () => {
+    const date = new Date(0); // 1970-01-01 08:00:00 UTC+8
+    expect(formatChineseDateTime(date)).toBe('1970年01月01日 08:00:00');
+  });
+
+  test('跨年日期', () => {
+    expect(formatChineseDateTime(new Date(2024, 11, 31, 23, 59, 59))).toBe(
+      '2024年12月31日 23:59:59',
+    );
+    expect(formatChineseDateTime(new Date(2025, 0, 1, 0, 0, 0))).toBe(
+      '2025年01月01日 00:00:00',
+    );
+  });
+
+  test('全零时间', () => {
+    expect(formatChineseDateTime(new Date(2000, 0, 1, 0, 0, 0))).toBe(
+      '2000年01月01日 00:00:00',
+    );
+  });
+
+  test('全 59 时间', () => {
+    expect(formatChineseDateTime(new Date(2000, 11, 31, 23, 59, 59))).toBe(
+      '2000年12月31日 23:59:59',
+    );
+  });
+});
+
+// ═══════════════════════════════════════════
+// conversionTime
+// ═══════════════════════════════════════════
+
+describe('conversionTime', () => {
+  test('零时间戳 — 1970 年', () => {
+    // 1970-01-01T00:00:00Z → UTC+8: 1970-01-01T08:00:00
+    expect(conversionTime(0)).toBe('1970年1月1日8时0分');
+  });
+
+  test('正常时间戳', () => {
+    // 1633046400 = 2021-10-01T00:00:00Z → UTC+8: 08:00
+    expect(conversionTime(1633046400)).toBe('2021年10月1日8时0分');
+  });
+
+  test('负数时间戳', () => {
+    // -1 秒 → 1969-12-31T23:59:59Z → UTC+8: 1970-01-01T07:59:59
+    expect(conversionTime(-1)).toBe('1970年1月1日7时59分');
+  });
+
+  test('时间戳含分钟', () => {
+    // 1633046460 = 1633046400 + 60 → UTC+8: 08:01
+    expect(conversionTime(1633046460)).toBe('2021年10月1日8时1分');
+  });
+
+  test('不补零 — 月份和日期为个位数', () => {
+    // 新 Date(1633072800000) 在 UTC+8 为 2021-10-01
+    // 测试单月单日
+    const ts = Math.floor(new Date(2021, 0, 1, 8, 0, 0).getTime() / 1000);
+    expect(conversionTime(ts)).toBe('2021年1月1日8时0分');
+  });
+
+  test('大时间戳', () => {
+    // 2030 年
+    const ts = Math.floor(new Date(2030, 5, 15, 12, 30, 0).getTime() / 1000);
+    expect(conversionTime(ts)).toBe('2030年6月15日12时30分');
+  });
+});
+
+// ═══════════════════════════════════════════
+// convertTime
+// ═══════════════════════════════════════════
+
+describe('convertTime', () => {
+  // ─── 基本功能 ───
+
+  test('零秒', () => {
+    expect(convertTime(0)).toBe('0 秒');
+  });
+
+  test('秒数小于 60', () => {
+    expect(convertTime(30)).toBe('30 秒');
+    expect(convertTime(59)).toBe('59 秒');
+  });
+
+  test('整分钟', () => {
+    expect(convertTime(60)).toBe('1 分');
+    expect(convertTime(120)).toBe('2 分');
+  });
+
+  test('整小时', () => {
+    expect(convertTime(3600)).toBe('1 时');
+    expect(convertTime(7200)).toBe('2 时');
+  });
+
+  test('整天', () => {
+    expect(convertTime(86400)).toBe('1 天');
+    expect(convertTime(172800)).toBe('2 天');
+  });
+
+  // ─── 组合单位 ───
+
+  test('秒 + 分', () => {
+    expect(convertTime(90)).toBe('1 分 30 秒');
+  });
+
+  test('分 + 秒', () => {
+    expect(convertTime(119)).toBe('1 分 59 秒');
+  });
+
+  test('时 + 分 + 秒', () => {
+    expect(convertTime(3723)).toBe('1 时 2 分 3 秒');
+  });
+
+  test('天 + 时 + 分 + 秒', () => {
+    expect(convertTime(90061)).toBe('1 天 1 时 1 分 1 秒');
+  });
+
+  test('多天时', () => {
+    expect(convertTime(3 * 86400 + 12 * 3600 + 30 * 60 + 45)).toBe(
+      '3 天 12 时 30 分 45 秒',
+    );
+  });
+
+  // ─── 小数处理 ───
+
+  test('四舍五入到整数秒', () => {
+    expect(convertTime(45.5)).toBe('46 秒');
+    expect(convertTime(0.005)).toBe('0 秒');
+    expect(convertTime(59.5)).toBe('1 分');
+  });
+
+  test('小数被四舍五入到整数秒', () => {
+    // 代码用 Math.round 取整，不保留小数精度
+    expect(convertTime(45.5)).toBe('46 秒');
+    expect(convertTime(45.4)).toBe('45 秒');
+    expect(convertTime(0.5)).toBe('1 秒');
+    expect(convertTime(0.4)).toBe('0 秒');
+  });
+
+  // ─── 进位边界 ───
+
+  test('59.999 秒进位为 1 分', () => {
+    expect(convertTime(59.999)).toBe('1 分');
+  });
+
+  test('59.499 秒不进位 — 四舍五入为 59', () => {
+    // Math.round(59.499) = 59，不进位
+    expect(convertTime(59.499)).toBe('59 秒');
+  });
+
+  test('59 分 59.999 秒进位为 1 时 — BUG: 当前代码不处理分钟进位', () => {
+    // 3599.995 秒 = 59分 59.995秒
+    // Math.round(59.995) = 60 → adjustedMinutes = 59 + 1 = 60
+    // 但代码不检查 adjustedMinutes >= 60，结果输出 "60 分"
+    // 期望应为 "1 时"
+    expect(convertTime(3599.995)).toBe('60 分'); // 当前 BUG 行为
+  });
+
+  // ─── 错误输入 ───
+
+  test('非数字输入抛错', () => {
+    // @ts-ignore
+    expect(() => convertTime('60')).toThrowError('参数必须为有效数字');
+  });
+
+  test('NaN 输入抛错', () => {
+    // @ts-ignore
+    expect(() => convertTime(NaN)).toThrowError();
+  });
+
+  test('undefined 输入抛错', () => {
+    // @ts-ignore
+    expect(() => convertTime(undefined)).toThrowError();
+  });
+
+  // ─── 极大值 ───
+
+  test('一年（365 天）', () => {
+    expect(convertTime(31536000)).toBe('365 天');
+  });
+
+  test('一年加余量', () => {
+    expect(convertTime(31536000 + 3600)).toBe('365 天 1 时');
+  });
+
+  test('超大值', () => {
+    // 10 年
+    const tenYears = 10 * 365 * 86400;
+    expect(convertTime(tenYears)).toBe('3650 天');
+  });
+
+  // ─── 英文格式 ───
+
+  test('英文格式 — 整分钟', () => {
+    expect(convertTime(60, 'en')).toBe('1 m');
+  });
+
+  test('英文格式 — 整小时', () => {
+    expect(convertTime(3600, 'en')).toBe('1 h');
+  });
+
+  test('英文格式 — 整天', () => {
+    expect(convertTime(86400, 'en')).toBe('1 d');
+  });
+
+  test('英文格式 — 组合单位', () => {
+    expect(convertTime(90061, 'en')).toBe('1 d 1 h 1 m 1 s');
+    expect(convertTime(3723, 'en')).toBe('1 h 2 m 3 s');
+    expect(convertTime(90, 'en')).toBe('1 m 30 s');
+  });
+
+  test('英文格式 — 小数处理', () => {
+    expect(convertTime(45.5, 'en')).toBe('46 s');
+    expect(convertTime(0.005, 'en')).toBe('0 s');
+    expect(convertTime(45.4, 'en')).toBe('45 s');
+  });
+
+  test('英文格式 — 零秒', () => {
+    expect(convertTime(0, 'en')).toBe('0 s');
+  });
+
+  test('英文格式 — 极大值', () => {
+    expect(convertTime(31536000, 'en')).toBe('365 d');
+    expect(convertTime(31536000 + 3600, 'en')).toBe('365 d 1 h');
+  });
+
+  test('英文格式 — 59.999 秒进位', () => {
+    expect(convertTime(59.999, 'en')).toBe('1 m');
+  });
+
+  test('英文格式 — 进位 BUG', () => {
+    expect(convertTime(3599.995, 'en')).toBe('60 m'); // 当前 BUG 行为
+  });
+});

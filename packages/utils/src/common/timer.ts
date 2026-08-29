@@ -29,8 +29,8 @@ export interface UpTimeType {
   /**
    * 中文星期名称
    * @description 当前日期对应的中文星期
-   * @remarks 范围从"星期一"到"星期日"
-   * @example "星期日"
+   * @remarks 范围从"星期天"到"星期六"
+   * @example "星期天"
    */
   today: string;
 
@@ -70,7 +70,7 @@ export class TimeFormatter {
    * @func 格式化日期
    * @memberof module:common/time
    *
-   * @param date - 需要格式化的日期对象（支持 Date 实例或时间戳）
+   * @param date - 需要格式化的日期对象
    * @returns 标准化日期字符串（YYYY-MM-DD）
    *
    * @example
@@ -98,7 +98,7 @@ export class TimeFormatter {
    * @memberof module:common/time
    *
    * @param date - 日期对象（注意：周日对应索引 0）
-   * @returns 中文星期字符串（"星期一" 至 "星期日"）
+   * @returns 中文星期字符串（"星期天" 至 "星期六"）
    *
    * @example
    * ```typescript
@@ -106,7 +106,7 @@ export class TimeFormatter {
    * formatter.getWeekday(new Date());
    *
    * // 指定日期计算
-   * formatter.getWeekday(new Date(2023, 9, 1)); // "星期日"
+   * formatter.getWeekday(new Date(2023, 9, 1)); // "星期天"
    * formatter.getWeekday(new Date(2023, 9, 2)); // "星期一"
    * ```
    */
@@ -129,7 +129,7 @@ export class TimeFormatter {
    * @func 格式化时间
    * @memberof module:common/time
    *
-   * @param date - 需要格式化的时间对象（支持 Date 实例或时间戳）
+   * @param date - 需要格式化的时间对象
    * @returns 24 小时制时间字符串（HH:mm:ss）
    *
    * @example
@@ -341,7 +341,7 @@ export class Timer {
  * @memberof module:common/formatChineseDateTime
  *
  * @remarks
- * 支持 Date 实例和 ISO 格式字符串解析，自动处理时区转换
+ * 支持 Date 实例和 ISO 格式字符串解析，按本地时区格式化
  * 注意：月份显示会自动加 1（Date 对象月份从 0 开始计数）
  *
  * @param date - 可解析的时间值（Date 实例或 ISO 字符串）
@@ -375,13 +375,13 @@ export function formatChineseDateTime(date: Date | string): string {
  * @memberof module:common/conversionTime
  *
  * @param time - 时间戳（单位：秒）
- * @returns 格式化的日期字符串，格式为 'YYYY年MM月DD日HH时MM分'
+ * @returns 格式化的日期字符串，格式为 'YYYY年M月D日H时M分'（不补零）
  *
  * @example
  * ```typescript
- * // 将时间戳 1633072800 转换为日期字符串
- * const dateString = conversionTime(1633072800);
- * console.log(dateString); // 输出 "2021年10月1日00时00分"
+ * // 将时间戳 1633046400 转换为日期字符串
+ * const dateString = conversionTime(1633046400);
+ * console.log(dateString); // 输出 "2021年10月1日8时0分"
  * ```
  */
 export function conversionTime(time: number): string {
@@ -406,23 +406,23 @@ export function conversionTime(time: number): string {
  *
  * @param duration - 以秒为单位的时长（必须为数字类型）
  * @param type - 输出语言类型，支持中文（zh）和英文（en）
- * @returns 格式化后的时长字符串（示例：3天2小时5分 / 45.30秒）
+ * @returns 格式化后的时长字符串（示例：3 天 2 时 5 分 / 46 秒）
  * @throws 当参数不是数字类型时抛出错误
  *
  * @example
  * ```typescript
  * // 基本用法
- * convertTime(3661); // "1小时1分1秒"
+ * convertTime(3661); // "1 时 1 分 1 秒"
  * ```
  * @example
  * ```typescript
- * // 小数处理
- * convertTime(45.5); // "45.50秒"
+ * // 小数四舍五入到整数秒
+ * convertTime(45.5); // "46 秒"
  * ```
  * @example
  * ```typescript
  * // 英文显示
- * convertTime(100000, 'en'); // "11d 4h 20m"
+ * convertTime(100000, 'en'); // "1 d 3 h 46 m 40 s"
  * ```
  */
 export function convertTime(
@@ -444,13 +444,8 @@ export function convertTime(
     remainingSeconds = 0;
   }
 
-  const seconds = remainingSeconds.toFixed(2).replace(/\.?0+$/, "");
+  const seconds = String(remainingSeconds);
   const parts = [];
-
-  if (remainingSeconds >= 59.995) {
-    adjustedMinutes += 1;
-    remainingSeconds = 0;
-  }
 
   if (days > 0) parts.push(`${days}${type === "zh" ? " 天" : " d"}`);
   if (hours > 0) parts.push(`${hours}${type === "zh" ? " 时" : " h"}`);
