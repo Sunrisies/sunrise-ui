@@ -118,9 +118,9 @@ const { salt, hash } = await generatePasswordHash('myPassword');
 
 ### 浏览器工具
 ```ts
-import { loadImage, getContentDimensions } from 'sunrise-utils'
+import { preloadAndCacheImage, getContentDimensions } from 'sunrise-utils'
 
-const img = await loadImage('https://example.com/a.png')
+const img = await preloadAndCacheImage('https://example.com/a.png')
 
 const dimensions = getContentDimensions('my-element');
 if (!(dimensions instanceof Error)) {
@@ -129,5 +129,6 @@ if (!(dimensions instanceof Error)) {
 ```
 
 ## 其他
-- 发布与推送脚本参考包内 `publish.js`、`docs:push` 等命令
+- 发布：在仓库根目录执行 `pnpm --filter sunrise-utils push`（统一使用根目录 `scripts/publish.cjs`）
+- 文档部署：`pnpm --filter sunrise-utils docs:push`
 - 建议在 Monorepo 中通过 `pnpm --filter sunrise-utils <cmd>` 精准运行

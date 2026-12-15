@@ -19,7 +19,7 @@ preloadAndCacheImage function
 ## 签名
 
 ```typescript
-const preloadAndCacheImage = (imageUrl: string): Promise<HTMLImageElement<>>
+const preloadAndCacheImage = (imageUrl: string): Promise<HTMLImageElement>
 ```
 
 ## 参数
@@ -30,7 +30,7 @@ const preloadAndCacheImage = (imageUrl: string): Promise<HTMLImageElement<>>
 
 ## 返回值
 
-**Type**: `Promise<HTMLImageElement<>>`
+**Type**: `Promise<HTMLImageElement>`
 
 > module:browser/preloadAndCacheImage
 

@@ -26,7 +26,7 @@ const URLSearchParamsUtils = (data: object): string
 
 | 参数 | 类型 | 描述 |
 |-----------|------|-------------|
-| data | `object` | 包含查询参数的对象（支持 Record&lt;string, any&gt; 类型） |
+| data | `object` | 包含查询参数的对象（支持 Record&amp;lt;string, any&amp;gt; 类型） |
 
 ## 返回值
 

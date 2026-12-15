@@ -7,8 +7,11 @@
   "module": "dist/esm/index.js",
   "types": "dist/index.d.ts",
   "exports": {
-    "import": "./dist/esm/index.js",
-    "require": "./dist/iife/index.js"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/iife/index.js"
+    }
   },
   "files": [
     "dist",
@@ -18,7 +21,8 @@
     "tsc": "tsc",
     "dev": "pnpm exec tsup --watch",
     "build": "tsup",
-    "push": "node publish.js"
+    "push": "node ../../scripts/publish.cjs",
+    "prepublishOnly": "pnpm run build"
   },
   "keywords": [
     "cesium",
@@ -31,7 +35,7 @@
   "author": "sunrise",
   "repository": {
     "type": "git",
-    "url": "http://github.com/Sunrisies/sunrsie-ui.git"
+    "url": "https://github.com/Sunrisies/sunrise-ui.git"
   },
   "license": "MIT",
   "peerDependencies": {
@@ -40,10 +44,8 @@
   },
   "devDependencies": {
     "tsup": "8.5.1",
-    "typescript": "^7.0.2"
-  },
-  "dependencies": {
-    "@swc/core": "^1.15.30",
+    "typescript": "^5.9.3",
     "@types/node": "^25.6.0"
-  }
+  },
+  "dependencies": {}
 }

@@ -26,7 +26,7 @@ const formatChineseDateTime = (date: string | Date): string
 
 | 参数 | 类型 | 描述 |
 |-----------|------|-------------|
-| date | `string | Date` | 可解析的时间值（Date 实例或 ISO 字符串） |
+| date | `string \| Date` | 可解析的时间值（Date 实例或 ISO 字符串） |
 
 ## 返回值
 

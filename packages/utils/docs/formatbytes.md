@@ -19,7 +19,7 @@ formatBytes function
 ## 签名
 
 ```typescript
-const formatBytes = (bytes: number, options?: { base?: 1000 | 1024; digits?: number | ; errorMessages?: { invalidNumber?: string; negativeValue?: string }; locale?: string | string[]; units?: string[]; useIECUnits?: boolean }): string
+const formatBytes = (bytes: number, options?: FormatBytesOptions): string
 ```
 
 ## 参数
@@ -27,7 +27,7 @@ const formatBytes = (bytes: number, options?: { base?: 1000 | 1024; digits?: num
 | 参数 | 类型 | 描述 |
 |-----------|------|-------------|
 | bytes | `number` | 文件大小（字节数） |
-| options | `{ base?: 1000 | 1024; digits?: number | ; errorMessages?: { invalidNumber?: string; negativeValue?: string }; locale?: string | string[]; units?: string[]; useIECUnits?: boolean }` | 格式化配置选项 |
+| options | `FormatBytesOptions` | 格式化配置选项 |
 
 ## 返回值
 
@@ -47,7 +47,7 @@ formatBytes(1024, { base: 1024, useIECUnits: true }) // "1 KiB"
 // 本地化显示（中文）
 formatBytes(1024, {
   locale: 'zh-CN',
-  units: ['字节', 'KB', 'MB', 'GB'],
+  units: ['字节', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'],
   errorMessages: {
     invalidNumber: '必须传入有效数字',
     negativeValue: '文件大小不能为负数'

@@ -6,6 +6,7 @@ import {
 } from "typedoc";
 import { VitePressOptions, ModuleInfo } from "./types";
 import { CommentParser } from "./CommentParser";
+import { SlugGenerator } from "./SlugGenerator";
 // 建立一个映射 browser 对应的是浏览器，util对应的是工具, common对应的是通用
 const kindMap: Record<string, string> = {
   browser: "浏览器",
@@ -172,7 +173,6 @@ export class SidebarGenerator {
     reflection: DeclarationReflection,
     options: VitePressOptions
   ): string {
-    const name = reflection.name.toLowerCase().replace(/[^a-z0-9]/g, "-");
-    return `/docs/${name}`;
+    return `/docs/${SlugGenerator.generateSlug(reflection.name)}`;
   }
 }

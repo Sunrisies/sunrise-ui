@@ -1,36 +1,23 @@
 {
   "$schema": "https://typedoc.org/schema.json",
   "entryPoints": [
-    "./dist/index.d.mts"
+    "./src/index.ts"
   ],
   "exclude": [
-    "**/README.md",
-    "README.md"
+    "**/*.test.ts",
+    "**/*.spec.ts",
+    "**/spec/**",
+    "**/README.md"
   ],
   "plugin": [
-    // "typedoc-plugin-markdown",
-    "typedoc-vitepress-plugin",
-    // "typedoc-vitepress-theme",
-    // "./custom-plugin.js"
+    "typedoc-vitepress-plugin"
   ],
   "vitepressOutput": "./docs",
-  "vitepressTitle": "sunrise-utils 的工具函数",
-  "vitepressDescription": "Complete API reference for My UI Library",
+  "vitepressBaseUrl": "/docs/",
+  "vitepressTitle": "sunrise-utils 工具函数",
+  "vitepressDescription": "sunrise-utils API 参考文档",
   "lang": "zh",
   "out": "./api",
-  // "out": "./api"
-  // "sidebar": {
-  //   "autoConfiguration": true,
-  //   "format": "vitepress",
-  //   "pretty": false,
-  //   "collapsed": true
-  // },
-  "disableSources": true, // 禁用源码
-  // "entryPointStrategy": "expand",
-  // "excludeInternal": true,
-  // "excludePrivate": true,
-  // "excludeProtected": true,
-  // "sort": [
-  //   "source-order"
-  // ],
+  "disableSources": true,
+  "tsconfig": "./tsconfig.json"
 }

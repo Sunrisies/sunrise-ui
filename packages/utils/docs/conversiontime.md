@@ -37,7 +37,7 @@ const conversionTime = (time: number): string
 ## 案例1
 
 ```typescript
-// 将时间戳 1633072800 转换为日期字符串
-const dateString = conversionTime(1633072800);
-console.log(dateString); // 输出 "2021年10月1日00时00分"
+// 将时间戳 1633046400 转换为日期字符串
+const dateString = conversionTime(1633046400);
+console.log(dateString); // 输出 "2021年10月1日8时0分"
 ```

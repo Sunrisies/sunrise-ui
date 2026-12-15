@@ -1,0 +1,470 @@
+[
+  {
+    "text": "Global",
+    "collapsible": true,
+    "collapsed": false,
+    "items": [
+      {
+        "text": "addDays",
+        "link": "/docs/adddays"
+      },
+      {
+        "text": "addWorkdays",
+        "link": "/docs/addworkdays"
+      },
+      {
+        "text": "average",
+        "link": "/docs/average"
+      },
+      {
+        "text": "base64Decode",
+        "link": "/docs/base64decode"
+      },
+      {
+        "text": "base64Encode",
+        "link": "/docs/base64encode"
+      },
+      {
+        "text": "chunk",
+        "link": "/docs/chunk"
+      },
+      {
+        "text": "clearStorage",
+        "link": "/docs/clearstorage"
+      },
+      {
+        "text": "compact",
+        "link": "/docs/compact"
+      },
+      {
+        "text": "compareDates",
+        "link": "/docs/comparedates"
+      },
+      {
+        "text": "createAndDownloadFile",
+        "link": "/docs/createanddownloadfile"
+      },
+      {
+        "text": "dateRange",
+        "link": "/docs/daterange"
+      },
+      {
+        "text": "difference",
+        "link": "/docs/difference"
+      },
+      {
+        "text": "differenceBy",
+        "link": "/docs/differenceby"
+      },
+      {
+        "text": "find",
+        "link": "/docs/find"
+      },
+      {
+        "text": "findIndex",
+        "link": "/docs/findindex"
+      },
+      {
+        "text": "flatten",
+        "link": "/docs/flatten"
+      },
+      {
+        "text": "formatDate",
+        "link": "/docs/formatdate"
+      },
+      {
+        "text": "formatFileSize",
+        "link": "/docs/formatfilesize"
+      },
+      {
+        "text": "formatMemorySize",
+        "link": "/docs/formatmemorysize"
+      },
+      {
+        "text": "generatePasswordHash",
+        "link": "/docs/generatepasswordhash"
+      },
+      {
+        "text": "generateRandomString",
+        "link": "/docs/generaterandomstring"
+      },
+      {
+        "text": "generateUUID",
+        "link": "/docs/generateuuid"
+      },
+      {
+        "text": "getAllStorageKeys",
+        "link": "/docs/getallstoragekeys"
+      },
+      {
+        "text": "getDateComponents",
+        "link": "/docs/getdatecomponents"
+      },
+      {
+        "text": "getFileExtension",
+        "link": "/docs/getfileextension"
+      },
+      {
+        "text": "getFileName",
+        "link": "/docs/getfilename"
+      },
+      {
+        "text": "getPasswordStrength",
+        "link": "/docs/getpasswordstrength"
+      },
+      {
+        "text": "getStorageItem",
+        "link": "/docs/getstorageitem"
+      },
+      {
+        "text": "getStorageSize",
+        "link": "/docs/getstoragesize"
+      },
+      {
+        "text": "groupBy",
+        "link": "/docs/groupby"
+      },
+      {
+        "text": "insert",
+        "link": "/docs/insert"
+      },
+      {
+        "text": "intersection",
+        "link": "/docs/intersection"
+      },
+      {
+        "text": "intersectionBy",
+        "link": "/docs/intersectionby"
+      },
+      {
+        "text": "isAllowedFileType",
+        "link": "/docs/isallowedfiletype"
+      },
+      {
+        "text": "isEmpty",
+        "link": "/docs/isempty"
+      },
+      {
+        "text": "isFileSizeExceeded",
+        "link": "/docs/isfilesizeexceeded"
+      },
+      {
+        "text": "isNil",
+        "link": "/docs/isnil"
+      },
+      {
+        "text": "isValidDate",
+        "link": "/docs/isvaliddate"
+      },
+      {
+        "text": "isValidEmail",
+        "link": "/docs/isvalidemail"
+      },
+      {
+        "text": "isValidIdCard",
+        "link": "/docs/isvalididcard"
+      },
+      {
+        "text": "isValidIp",
+        "link": "/docs/isvalidip"
+      },
+      {
+        "text": "isValidPhone",
+        "link": "/docs/isvalidphone"
+      },
+      {
+        "text": "isValidUrl",
+        "link": "/docs/isvalidurl"
+      },
+      {
+        "text": "join",
+        "link": "/docs/join"
+      },
+      {
+        "text": "max",
+        "link": "/docs/max"
+      },
+      {
+        "text": "min",
+        "link": "/docs/min"
+      },
+      {
+        "text": "move",
+        "link": "/docs/move"
+      },
+      {
+        "text": "pad",
+        "link": "/docs/pad"
+      },
+      {
+        "text": "parseDateEnhanced",
+        "link": "/docs/parsedateenhanced"
+      },
+      {
+        "text": "partition",
+        "link": "/docs/partition"
+      },
+      {
+        "text": "range",
+        "link": "/docs/range"
+      },
+      {
+        "text": "readFileAsDataURL",
+        "link": "/docs/readfileasdataurl"
+      },
+      {
+        "text": "readFileAsText",
+        "link": "/docs/readfileastext"
+      },
+      {
+        "text": "remove",
+        "link": "/docs/remove"
+      },
+      {
+        "text": "removeStorageItem",
+        "link": "/docs/removestorageitem"
+      },
+      {
+        "text": "repeat",
+        "link": "/docs/repeat"
+      },
+      {
+        "text": "replace",
+        "link": "/docs/replace"
+      },
+      {
+        "text": "sample",
+        "link": "/docs/sample"
+      },
+      {
+        "text": "setStorageItem",
+        "link": "/docs/setstorageitem"
+      },
+      {
+        "text": "shuffle",
+        "link": "/docs/shuffle"
+      },
+      {
+        "text": "simpleHash",
+        "link": "/docs/simplehash"
+      },
+      {
+        "text": "slice",
+        "link": "/docs/slice"
+      },
+      {
+        "text": "sortBy",
+        "link": "/docs/sortby"
+      },
+      {
+        "text": "StorageManager",
+        "link": "/docs/storagemanager"
+      },
+      {
+        "text": "StorageType",
+        "link": "/docs/storagetype"
+      },
+      {
+        "text": "sum",
+        "link": "/docs/sum"
+      },
+      {
+        "text": "toTimezone",
+        "link": "/docs/totimezone"
+      },
+      {
+        "text": "transpose",
+        "link": "/docs/transpose"
+      },
+      {
+        "text": "truncateDate",
+        "link": "/docs/truncatedate"
+      },
+      {
+        "text": "union",
+        "link": "/docs/union"
+      },
+      {
+        "text": "unionBy",
+        "link": "/docs/unionby"
+      },
+      {
+        "text": "unique",
+        "link": "/docs/unique"
+      },
+      {
+        "text": "uniqueBy",
+        "link": "/docs/uniqueby"
+      },
+      {
+        "text": "useLocalStore",
+        "link": "/docs/uselocalstore"
+      },
+      {
+        "text": "xorDecrypt",
+        "link": "/docs/xordecrypt"
+      },
+      {
+        "text": "xorEncrypt",
+        "link": "/docs/xorencrypt"
+      },
+      {
+        "text": "zip",
+        "link": "/docs/zip"
+      }
+    ]
+  },
+  {
+    "text": "浏览器",
+    "collapsible": true,
+    "collapsed": false,
+    "items": [
+      {
+        "text": "下载文件",
+        "link": "/docs/downloadfile"
+      },
+      {
+        "text": "下载本地文件",
+        "link": "/docs/downloadlocalfile"
+      },
+      {
+        "text": "获取指定元素ID的内容区域",
+        "link": "/docs/getcontentdimensions"
+      },
+      {
+        "text": "可配置的 HTTP 客户端实例",
+        "link": "/docs/http"
+      },
+      {
+        "text": "预加载并缓存图片资源",
+        "link": "/docs/preloadandcacheimage"
+      },
+      {
+        "text": "预加载并缓存一组图片资源。",
+        "link": "/docs/preloadandcacheimages"
+      },
+      {
+        "text": "将请求参数对象转换为 URL 查询字符串。",
+        "link": "/docs/urlsearchparamsutils"
+      }
+    ]
+  },
+  {
+    "text": "通用",
+    "collapsible": true,
+    "collapsed": false,
+    "items": [
+      {
+        "text": "转换时间戳",
+        "link": "/docs/conversiontime"
+      },
+      {
+        "text": "转换时长",
+        "link": "/docs/converttime"
+      },
+      {
+        "text": "活动监控器",
+        "link": "/docs/createactivitymonitor"
+      },
+      {
+        "text": "深度克隆对象",
+        "link": "/docs/deepclone"
+      },
+      {
+        "text": "深度比较对象",
+        "link": "/docs/deepequal"
+      },
+      {
+        "text": "检测当前运行环境",
+        "link": "/docs/detectenvironment"
+      },
+      {
+        "text": "确保代码在特定环境中运行",
+        "link": "/docs/ensureenvironment"
+      },
+      {
+        "text": "文件大小格式化工具",
+        "link": "/docs/formatbytes"
+      },
+      {
+        "text": "格式化中文日期时间",
+        "link": "/docs/formatchinesedatetime"
+      },
+      {
+        "text": "生成随机字符串",
+        "link": "/docs/genrandstr"
+      },
+      {
+        "text": "对象差异比较",
+        "link": "/docs/getobjectdiff"
+      },
+      {
+        "text": "相对时间描述工具",
+        "link": "/docs/getrelativetime"
+      },
+      {
+        "text": "检查是否在浏览器环境中运行",
+        "link": "/docs/isbrowser"
+      },
+      {
+        "text": "检查是否在 Node.js 环境中运行",
+        "link": "/docs/isnode"
+      },
+      {
+        "text": "相对时间描述工具",
+        "link": "/docs/relativetimeoptions"
+      },
+      {
+        "text": "日期时间格式化",
+        "link": "/docs/timeformatter"
+      },
+      {
+        "text": "定时器控制",
+        "link": "/docs/timer"
+      },
+      {
+        "text": "时间更新管理",
+        "link": "/docs/timeupdater"
+      },
+      {
+        "text": "时间更新数据类型",
+        "link": "/docs/uptimetype"
+      }
+    ]
+  },
+  {
+    "text": "map",
+    "collapsible": true,
+    "collapsed": false,
+    "items": [
+      {
+        "text": "计算四向坐标点",
+        "link": "/docs/calculatenewpoints"
+      },
+      {
+        "text": "坐标系转换",
+        "link": "/docs/coordinatetransform"
+      },
+      {
+        "text": "计算经纬度距离",
+        "link": "/docs/distancelnglat"
+      },
+      {
+        "text": "计算两个经纬度之间的中心经纬度。",
+        "link": "/docs/getcenterlonlat"
+      },
+      {
+        "text": "判断坐标是否在中国境外",
+        "link": "/docs/outofchina"
+      },
+      {
+        "text": "地理坐标点类型",
+        "link": "/docs/point"
+      },
+      {
+        "text": "瓦片缓存工具类，用于缓存地图瓦片资源",
+        "link": "/docs/usetilecache"
+      }
+    ]
+  }
+]

@@ -13,12 +13,13 @@
     "README.md"
   ],
   "scripts": {
-    "push": "node ./publish.cjs",
+    "push": "node ../../scripts/publish.cjs",
     "build": "tsup",
     "dev": "tsup --watch",
     "tsc": "tsc",
     "dev:tsc": "tsc -w",
-    "clean": "rimraf node_modules dist"
+    "clean": "rimraf node_modules dist",
+    "prepublishOnly": "pnpm run build"
   },
   "repository": {
     "directory": "packages/deploy",
@@ -41,9 +42,8 @@
     "@types/figlet": "^1.5.8",
     "@types/inquirer": "^9.0.7",
     "@types/node": "^20.10.0",
-    "ts-node": "^10.9.0",
     "tsup": "8.5.0",
-    "typescript": "^7.0.2"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "archiver": "^6.0.1",

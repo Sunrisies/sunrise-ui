@@ -19,7 +19,7 @@ getCenterLonLat function
 ## 签名
 
 ```typescript
-const getCenterLonLat = (oneLon: number, oneLat: number, twoLon: number, twoLat: number): any
+const getCenterLonLat = (oneLon: number, oneLat: number, twoLon: number, twoLat: number): tuple
 ```
 
 ## 参数
@@ -33,7 +33,7 @@ const getCenterLonLat = (oneLon: number, oneLat: number, twoLon: number, twoLat:
 
 ## 返回值
 
-**Type**: `any`
+**Type**: `tuple`
 
 > module:map/getCenterLonLat
 

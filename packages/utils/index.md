@@ -5,9 +5,6 @@ hero:
   name: "sunrise-utils"
   text: "现代化工具函数库"
   tagline: 基于 TypeScript 编写，提供日期处理、HTTP 请求、浏览器工具等实用功能
-  image:
-    src: /logo.png
-    alt: sunrise-utils
   actions:
     - theme: brand
       text: 快速开始
@@ -38,5 +35,5 @@ features:
 
 socialLinks:
   - icon: github
-    link: https://github.com/sunriseyuen/sunrise-utils
+    link: https://github.com/Sunrisies/sunrise-ui
 ---

@@ -30,7 +30,7 @@ new CoordinateTransform()
 - 将GCJ02火星坐标系转换为WGS84坐标系
 
 ```typescript
-function gcj02ToWgs84(lng: number, lat: number): any
+function gcj02ToWgs84(lng: number, lat: number): tuple
 ```
 
 ### wgs84ToGcj02
@@ -38,7 +38,7 @@ function gcj02ToWgs84(lng: number, lat: number): any
 - 将WGS84坐标系转换为GCJ02火星坐标系
 
 ```typescript
-function wgs84ToGcj02(lng: number, lat: number): any
+function wgs84ToGcj02(lng: number, lat: number): tuple
 ```
 
 ## 案例1

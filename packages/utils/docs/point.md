@@ -1,3 +1,22 @@
+---
+title: "Point"
+description: "地理坐标点类型"
+module: "map/types"
+---
+
+
+# Point
+
+**模块**: `map/types`
+
+<Badge type="tip" text="TypeAlias" color="gray" />
+
+## 概述
+
+Point typealias
+
 ## 类型别名
 
-> 定义包含经纬度坐标和距离值的地理点数据结构
+```typescript
+type Point = any
+```

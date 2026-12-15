@@ -2,9 +2,8 @@
     "extends": "../../tsconfig.json",
     "compilerOptions": {
         "jsx": "react-jsx",
-        "baseUrl": ".",
         "module": "esnext",
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "declaration": true,
         "allowSyntheticDefaultImports": true,
         "lib": [

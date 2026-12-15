@@ -1,11 +1,11 @@
-# @sunrise-ui/cesium-utils
+# sunrise-cesium-utils
 
 Cesium utility library for Sunrise UI, providing a set of helper functions and classes for common Cesium operations.
 
 ## 安装
 
 ```bash
-npm install @sunrise-ui/cesium-utils
+npm install sunrise-cesium-utils
 ```
 
 ## 功能特性
@@ -21,7 +21,7 @@ npm install @sunrise-ui/cesium-utils
 ### 基本使用
 
 ```javascript
-import { CameraUtils, CoordinateUtils, ScreenUtils, ModelUtils, useCesiumCache } from '@sunrise-ui/cesium-utils';
+import { CameraUtils, CoordinateUtils, ScreenUtils, ModelUtils, useCesiumCache } from 'sunrise-cesium-utils';
 
 // 初始化 Cesium
 const viewer = new Cesium.Viewer('cesiumContainer');
@@ -47,7 +47,7 @@ const cache = useCesiumCache({
 
 ```html
 <script src="https://cesium.com/downloads/cesiumjs/releases/1.135.0/Build/Cesium/Cesium.js"></script>
-<script src="https://unpkg.com/@sunrise-ui/cesium-utils/dist/iife/index.js"></script>
+<script src="https://unpkg.com/sunrise-cesium-utils/dist/iife/index.js"></script>
 
 <script>
   // 通过全局变量 SunriseCesiumUtils 访问工具函数

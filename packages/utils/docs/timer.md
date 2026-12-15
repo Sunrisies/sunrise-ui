@@ -54,12 +54,3 @@ timer.start(() => {
 // 停止定时任务
 timer.stop();
 ```
-
-## UpTimeType 接口
-## 属性
-
-| Property | 类型 | 描述 |
-|----------|------|-------------|
-| formattedDate | `string` | 格式化的日期字符串 |
-| nowTime | `string` | 当前时间字符串 |
-| today | `string` | 中文星期名称 |

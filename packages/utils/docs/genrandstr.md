@@ -57,7 +57,3 @@ if (result3 instanceof Error) {
 const result4 = genRandStr(8); // result4 的类型为 string
 const result5 = genRandStr('test'); // result5 的类型为 Error
 ```
-
-## 类型别名
-
-> 根据输入类型决定返回类型：number返回string，其他类型返回Error

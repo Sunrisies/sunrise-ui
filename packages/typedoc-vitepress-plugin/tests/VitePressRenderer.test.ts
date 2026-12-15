@@ -2,23 +2,26 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { VitePressRenderer } from '../src/VitePressRenderer'
 import { ProjectReflection, DeclarationReflection, ReflectionKind, Options } from 'typedoc'
 
-// Create simple mock functions
-const mockExistsSync = vi.fn()
-const mockMkdir = vi.fn()
-const mockWriteFile = vi.fn()
-const mockRm = vi.fn()
-const mockReaddir = vi.fn()
+// Create simple mock functions (vi.hoisted ensures they are initialized before vi.mock factories run)
+const { mockExistsSync, mockMkdir, mockWriteFile, mockRm, mockReaddir, mockReadFile, mockUnlink } = vi.hoisted(() => ({
+  mockExistsSync: vi.fn(),
+  mockMkdir: vi.fn(),
+  mockWriteFile: vi.fn(),
+  mockRm: vi.fn(),
+  mockReaddir: vi.fn(),
+  mockReadFile: vi.fn(),
+  mockUnlink: vi.fn(),
+}))
 
 // Mock the fs modules
 vi.mock('fs', () => ({
-  existsSync: mockExistsSync
-}))
-
-vi.mock('fs/promises', () => ({
-  mkdir: mockMkdir,
-  writeFile: mockWriteFile,
-  rm: mockRm,
-  readdir: mockReaddir
+  existsSync: mockExistsSync,
+  mkdirSync: mockMkdir,
+  writeFileSync: mockWriteFile,
+  rmSync: mockRm,
+  readdirSync: mockReaddir,
+  readFileSync: mockReadFile,
+  unlinkSync: mockUnlink,
 }))
 
 describe('VitePressRenderer', () => {
@@ -31,10 +34,11 @@ describe('VitePressRenderer', () => {
     
     // Setup default mock behaviors
     mockExistsSync.mockReturnValue(false)
-    mockMkdir.mockResolvedValue(undefined)
-    mockWriteFile.mockResolvedValue(undefined)
-    mockRm.mockResolvedValue(undefined)
-    mockReaddir.mockResolvedValue([])
+    mockMkdir.mockReturnValue(undefined)
+    mockWriteFile.mockReturnValue(undefined)
+    mockRm.mockReturnValue(undefined)
+    mockReaddir.mockReturnValue([])
+    mockReadFile.mockReturnValue('')
     
     mockOptions = {
       getValue: vi.fn((key: string) => {
@@ -136,7 +140,7 @@ describe('VitePressRenderer', () => {
       } as unknown as ProjectReflection
 
       mockExistsSync.mockReturnValue(true)
-      mockRm.mockRejectedValue(new Error('Permission denied'))
+      mockRm.mockImplementation(() => { throw new Error('Permission denied') })
 
       await expect(renderer.renderProject(mockProject)).rejects.toThrow('Permission denied')
     })
@@ -158,8 +162,8 @@ describe('VitePressRenderer', () => {
       } as unknown as ProjectReflection
 
       mockExistsSync.mockReturnValue(false)
-      mockMkdir.mockResolvedValue(undefined)
-      mockWriteFile.mockRejectedValue(new Error('Write failed'))
+      mockMkdir.mockReturnValue(undefined)
+      mockWriteFile.mockImplementation(() => { throw new Error('Write failed') })
 
       await expect(renderer.renderProject(mockProject)).rejects.toThrow('Write failed')
     })

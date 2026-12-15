@@ -19,7 +19,7 @@ preloadAndCacheImages function
 ## 签名
 
 ```typescript
-const preloadAndCacheImages = (imageUrls: string[]): Promise<HTMLImageElement<>[]>
+const preloadAndCacheImages = (imageUrls: string[]): Promise<HTMLImageElement[]>
 ```
 
 ## 参数
@@ -30,7 +30,7 @@ const preloadAndCacheImages = (imageUrls: string[]): Promise<HTMLImageElement<>[
 
 ## 返回值
 
-**Type**: `Promise<HTMLImageElement<>[]>`
+**Type**: `Promise<HTMLImageElement[]>`
 
 > 返回一个Promise，该Promise在所有图片加载完成后解析为一个包含HTMLImageElement对象的数组
 

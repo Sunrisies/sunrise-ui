@@ -1,112 +1,108 @@
 # Sunrise UI Monorepo
 
-本仓库是一个使用 pnpm Workspaces 与 Turborepo 管理的多包前端工程，包含 React 应用示例、通用组件库、工具函数库、Typedoc→VitePress 文档插件以及一个 CLI 工具。
-
-## 技术栈
-
-- pnpm Workspaces（`pnpm@10`）与 Turborepo 任务编排
-- TypeScript 全面支持
-- Vite（`rolldown-vite`）用于应用开发与构建
-- tsup 用于库的打包
-- Vitest/coverage、Jest 用于工具库测试与覆盖率
-- Typedoc + VitePress 用于文档生成与站点
-
-## 仓库结构
-
-- `apps/react-ui`：React 示例应用，依赖 `sunrise-ui-plus` 与 `sunrise-utils`
-- `packages/ui`：React 组件库（Button、Card、Input 等）
-- `packages/utils`：工具函数库（浏览器/通用模块、测试、文档与覆盖率报告）
-- `packages/typedoc-vitepress-plugin`：将 Typedoc 输出渲染为 VitePress 的插件
-- `packages/git-time-machine`：修改 Git 提交时间的命令行工具（带 UI 输出）
+基于 pnpm Workspaces + Turborepo 的前端多包仓库，包含 React 示例应用、React 组件库、浏览器/Node 通用工具库、Cesium 工具库、文档插件以及两个命令行工具。
 
 ## 环境要求
 
 - Node.js ≥ 18（推荐 18/20/22 LTS）
-- pnpm ≥ 10（根目录 `package.json` 指定 `packageManager: pnpm@10.0.0`）
+- pnpm ≥ 10（`packageManager: pnpm@10.0.0`）
 
-## 安装依赖
+## 仓库总览
 
-- 在仓库根目录执行：`pnpm install`
+### 应用（apps/）
 
-## 开发模式
+| 目录 | 包名 | 作用 |
+| --- | --- | --- |
+| `apps/react-ui` | `react-ui`（private） | 综合演示应用：同时消费本地 `sunrise-ui-plus`、`sunrise-utils`、`sunrise-cesium-utils`（原 `react-ui-plus` 演示应用已合并到此应用） |
 
-- 全仓库开发（由 Turborepo 并行编排）：`pnpm dev`
-- 仅启动 React 应用：`pnpm --filter react-ui dev`
-- 仅库开发（监听构建）：
-  - 组件库：`pnpm --filter sunrise-ui-plus dev`
-  - 工具库：`pnpm --filter sunrise-utils dev`
-  - 文档插件：`pnpm --filter typedoc-vitepress-plugin dev`
-  - CLI 工具：`pnpm --filter git-time-machine dev`
+### 包（packages/）
 
-React 应用默认由 Vite 启动本地开发服务器，访问地址通常为 `http://localhost:5173/`（端口可能因本地占用而变化）。
+| 目录 | 包名 | 作用 | 构建/测试 |
+| --- | --- | --- | --- |
+| `packages/ui` | `sunrise-ui-plus` | React 19 + TailwindCSS 组件库（Button、Card、Input、Table、DataTable、Pagination 等）；支持按组件子路径导入，构建产出 `dist/styles.css` | tsup 构建；`type-check`、`lint`；文档在 `docs/` |
+| `packages/utils` | `sunrise-utils` | 浏览器/Node 通用工具库：日期、格式化、字符串、数组、对象、校验、加密、HTTP、DOM、文件、存储、IndexedDB 缓存（Dexie）与地图工具；同时产出 ESM + CJS + 类型声明 | tsdown 构建；Vitest 单元测试；Typedoc/VitePress 文档 |
+| `packages/sunrise-cesium-utils` | `sunrise-cesium-utils` | Cesium 工具库（相机、坐标、屏幕、模型、缓存、视角跳转）；`demo/` 为浏览器演示页 | tsup 构建（ESM + IIFE） |
+| `packages/deploy` | `sunrise-deploy` | 交互式自动化部署 CLI：多项目配置、构建、打包、上传、远程解压备份 | tsup 构建；入口 `src/index.ts` |
+| `packages/git-time-machine` | `git-time-machine` | 修改 Git 提交时间的 CLI，支持交互选择最近提交与修改时间 | tsup 构建；入口 `src/index.ts` |
+| `packages/typedoc-vitepress-plugin` | `typedoc-vitepress-plugin` | 将 Typedoc 输出转换为 VitePress 页面/侧边栏/前置数据的内部插件（供 `sunrise-utils` 的文档生成使用） | tsup 构建；Vitest 测试 |
 
-## 构建与清理
+### 依赖关系
 
-- 使用 Turborepo 统一构建：`pnpm exec turbo run build`
-  - 会按照依赖顺序构建，产物写入各包的 `dist/` 目录（见 `turbo.json`）
-- 统一清理：`pnpm clean`
-- 单包构建示例：
-  - React 应用：`pnpm --filter react-ui build`
-  - 组件库：`pnpm --filter sunrise-ui-plus build`
-  - 工具库（生产构建）：`pnpm --filter sunrise-utils build:prod`
+```
+apps/react-ui        ──▶ sunrise-ui-plus (workspace)
+                     ──▶ sunrise-utils (workspace)
+                     ──▶ sunrise-cesium-utils (workspace)
 
-## 质量与测试
+sunrise-utils        ──▶ typedoc-vitepress-plugin (workspace, dev)
 
-- 统一代码检查：`pnpm lint`
-- 统一测试入口：`pnpm test`（按包内定义执行）
-- 工具库测试与覆盖率：
-  - 运行覆盖率：`pnpm --filter sunrise-utils coverage`
-  - 交互式 UI：`pnpm --filter sunrise-utils ui`
-  - 覆盖率报告位置：`packages/utils/coverage/`
+sunrise-cesium-utils ──▶ sunrise-utils (peerDependencies)
+```
 
-## 文档相关
+## 根目录文件说明
+
+| 文件/目录 | 作用 |
+| --- | --- |
+| `package.json` | 根脚本：`dev` / `build` / `clean` / `lint` / `test`，以及共享的 `rimraf`、`turbo` |
+| `pnpm-workspace.yaml` | workspace 范围：`packages/*` 与 `apps/*` |
+| `pnpm-lock.yaml` | 全仓库统一依赖锁文件（不要在各子包内单独生成 lockfile） |
+| `turbo.json` | Turborepo 任务编排：`build`（按依赖顺序构建并缓存 `dist/**`）、`dev`、`lint`、`clean`、`check-types` |
+| `tsconfig.json` | 共享 TypeScript 编译选项基类（被 `apps/react-ui`、`packages/ui` 等继承，不包含具体文件） |
+| `.gitattributes` | 统一使用 LF 行尾 |
+| `.gitignore` | 忽略 `node_modules/`、`dist/`、`.turbo`、`.notes/`、`.zed/` 等 |
+| `.vscode/settings.json` | 编辑器个人设置（Codegeex 插件相关） |
+| `.notes/` | 本地笔记目录（已被 git 忽略，不参与发布） |
+
+## 常用命令
+
+```bash
+pnpm install                 # 安装全部依赖
+pnpm dev                     # 并行启动所有包的开发任务（turbo dev）
+pnpm build                   # 按依赖拓扑构建全部包
+pnpm test                    # 运行各包的 test 脚本
+pnpm lint                    # 运行各包的 lint 脚本
+pnpm clean                   # 清理构建产物
+
+# 按包执行
+pnpm --filter sunrise-utils test
+pnpm --filter sunrise-utils tsc
+pnpm --filter sunrise-utils build
+pnpm --filter sunrise-ui-plus build
+pnpm --filter react-ui dev
+```
+
+## 各包发布说明
+
+所有可发布包共用根目录的 `scripts/publish.cjs`，包内脚本统一为 `push`：
+
+```bash
+pnpm --filter sunrise-utils push
+pnpm --filter sunrise-ui-plus push
+pnpm --filter sunrise-cesium-utils push
+pnpm --filter sunrise-deploy push
+```
+
+共享发布脚本行为：
+- 默认使用当前 `package.json` 中的版本号发布；追加 `-- --bump` 可自动 patch 版本号（发布失败会自动回退）
+- 追加 `-- --dry-run` 仅演练 `npm publish`，不真正发布
+- 发布前临时切换到 npm 官方 registry，结束后恢复原 registry
+- 仅根据进程退出码判断失败，不把 npm 的 stderr 警告当作错误
+- `npm publish` 会自动触发各包的 `prepublishOnly`（`tsc`/测试/构建），确保 `dist/` 为最新产物
+
+发布前请确认：`tsc`、测试、构建均通过。
+
+## 文档
 
 - 工具库文档站点（VitePress）：
+  - 生成 API 文档：`pnpm --filter sunrise-utils typedoc`（根据源码生成 `packages/utils/docs/` 与 `.vitepress/sidebar.json`）
   - 开发：`pnpm --filter sunrise-utils docs:dev`
   - 构建：`pnpm --filter sunrise-utils docs:build`
   - 预览：`pnpm --filter sunrise-utils docs:preview`
-- Typedoc 生成（工具库）：`pnpm --filter sunrise-utils typedoc`
-- `packages/typedoc-vitepress-plugin` 提供将 Typedoc 结果渲染为 VitePress 页面所需的渲染器与前置数据生成能力。
+- `packages/typedoc-vitepress-plugin` 负责把 Typedoc 反射数据渲染为 VitePress Markdown、索引页和侧边栏数据。
 
-## 使用示例
+## Turborepo 任务说明
 
-- 在 React 应用中使用组件库（`sunrise-ui-plus`）：
-
-```tsx
-import { Button } from "sunrise-ui-plus";
-
-export default function Demo() {
-  return <Button>点击我</Button>;
-}
-```
-
-- 在 React 应用或库中使用工具函数库（`sunrise-utils`）：
-
-```ts
-import { formatDate } from "sunrise-utils";
-
-const s = formatDate(new Date());
-console.log(s);
-```
-
-## CLI：git-time-machine
-
-- 开发构建（监听）：`pnpm --filter git-time-machine dev`
-- 生产构建：`pnpm --filter git-time-machine build`
-- 运行（本地构建后）：`node packages/git-time-machine/dist/index.js`
-
-## Turborepo 任务说明（见 `turbo.json`）
-
-- `build`：按依赖拓扑执行，缓存产物到各包 `dist/**`
-- `dev`：持久化开发任务（不缓存）
-- `lint`：不产生构建输出（仅校验）
-- `clean`：禁用缓存，用于清理
-
-## 常见问题
-
-- 若 `pnpm dev` 未能启动应用，请直接进入 `apps/react-ui` 运行：`pnpm dev`
-- 若文档相关命令缺少对应包，请使用工具库的文档命令（`sunrise-utils`）。
-
----
-
-以上命令需在仓库根目录执行，建议配合 `--filter <包名>` 精准运行目标包任务。
+- `build`：依赖包先构建，产物缓存到各包 `dist/**`
+- `dev`：持久化开发任务，不缓存
+- `lint`：纯校验，无产物
+- `clean`：禁用缓存，清理各包产物
+- `check-types`：类型检查任务（需要在各包中提供同名脚本）

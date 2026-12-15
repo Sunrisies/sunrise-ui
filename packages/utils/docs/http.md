@@ -20,7 +20,7 @@ Http class
 ## Constructor
 
 ```typescript
-new Http(baseURL?: string)
+new Http(baseURL: string)
 ```
 
 ## 方法
@@ -62,7 +62,7 @@ function put(endpoint: string, data?: T, config?: Omit<RequestConfig<unknown>, "
 - 执行 HTTP 请求的核心方法
 
 ```typescript
-function request(endpoint: string, config?: RequestConfig<T>): Promise<ApiResponse<TResponse>>
+function request(endpoint: string, config: RequestConfig<T>): Promise<ApiResponse<TResponse>>
 ```
 
 ## 案例1

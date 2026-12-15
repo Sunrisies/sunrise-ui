@@ -54,38 +54,3 @@ monitor.check();
 // 停止监控
 monitor.stop();
 ```
-
-## ActivityMonitorController 接口
-## 属性
-
-| Property | 类型 | 描述 |
-|----------|------|-------------|
-| check | `any` |  |
-| getState | `any` |  |
-| pause | `any` |  |
-| resume | `any` |  |
-| start | `any` |  |
-| stop | `any` |  |
-
-## ActivityMonitorOptions 接口
-## 属性
-
-| Property | 类型 | 描述 |
-|----------|------|-------------|
-| autoStart | `boolean` | 是否在创建监控器实例时自动启动监控 |
-| onActivity | `() => void` | 检测到活动时执行的回调函数 |
-| onStart | `() => void` | 监控器首次启动时执行的回调函数 |
-| onStop | `() => void` | 监控器停止时执行的回调函数 |
-| onTimeout | `() => void` | 超时时执行的回调函数 |
-| pauseOnBlur | `boolean` | 是否在窗口失去焦点时暂停监控 |
-| resumeOnFocus | `boolean` | 是否在窗口重新获得焦点时恢复监控 |
-| timeout | `number` | 设置活动超时时间（毫秒） |
-
-## ActivityMonitorState 接口
-## 属性
-
-| Property | 类型 | 描述 |
-|----------|------|-------------|
-| elapsedTime | `number` | 活动已运行时间（毫秒） |
-| isActive | `boolean` | 指示当前监控器是否处于活动状态 |
-| remainingTime | `number` | 活动剩余时间（毫秒） |

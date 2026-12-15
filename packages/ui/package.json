@@ -27,7 +27,6 @@
     ],
     "main": "dist/index.mjs",
     "types": "dist/index.d.mts",
-    "modules": "dist/index.mjs",
     "exports": {
         ".": {
             "types": "./dist/index.d.mts",
@@ -52,8 +51,7 @@
         "docs:build": "vitepress build docs",
         "docs:preview": "vitepress preview docs",
         "prepublishOnly": "pnpm run build",
-        "publish": "node publish.js",
-        "test": "echo \"Error: no test specified\" && exit 1"
+        "push": "node ../../scripts/publish.cjs"
     },
     "devDependencies": {
         "@tailwindcss/cli": "^4.1.17",
@@ -64,14 +62,16 @@
         "react": "19.2.0",
         "react-dom": "19.2.0",
         "tailwindcss": "^4.1.17",
-        "vitepress": "^1.0.0-rc.31"
+        "vitepress": "^1.0.0-rc.31",
+        "eslint": "^8.45.0",
+        "@typescript-eslint/parser": "^6.0.0",
+        "glob": "^10.3.10",
+        "rimraf": "^5.0.5",
+        "tsup": "8.5.0",
+        "typescript": "^5.9.3"
     },
     "dependencies": {
         "class-variance-authority": "^0.7.0",
-        "glob": "^10.3.10",
-        "lucide-react": "^0.553.0",
-        "rimraf": "^5.0.5",
-        "tsup": "8.5.0",
-        "typescript": "^7.0.2"
+        "lucide-react": "^0.553.0"
     }
 }

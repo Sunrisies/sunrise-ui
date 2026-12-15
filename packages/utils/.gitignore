@@ -29,6 +29,7 @@ dist-ssr
 *.tar.gz
 *.gz
 temp
-.vitepress
+.vitepress/dist
+.vitepress/cache
 api
 coverage

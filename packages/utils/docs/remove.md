@@ -1,0 +1,39 @@
+---
+title: "remove"
+pageClass: "api-page function-page"
+---
+
+
+# remove
+
+<Badge type="tip" text="Function" color="purple" />
+
+## 概述
+
+remove function
+
+## 签名
+
+```typescript
+const remove = (array: T[], index: number): T[]
+```
+
+## 参数
+
+| 参数 | 类型 | 描述 |
+|-----------|------|-------------|
+| array | `T[]` | 待操作的数组 |
+| index | `number` | 要删除的位置索引 |
+
+## 返回值
+
+**Type**: `T[]`
+
+> 删除指定位置的元素
+
+## 案例1
+
+```typescript
+remove([1, 2, 3], 1) // [1, 3]
+remove(['a', 'b', 'c'], 0) // ['b', 'c']
+```

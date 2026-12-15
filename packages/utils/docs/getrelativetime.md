@@ -26,7 +26,7 @@ const getRelativeTime = (date: string | number | Date, options?: RelativeTimeOpt
 
 | 参数 | 类型 | 描述 |
 |-----------|------|-------------|
-| date | `string | number | Date` | 目标日期或时间戳 |
+| date | `string \| number \| Date` | 目标日期或时间戳 |
 | options | `RelativeTimeOptions` | 格式化配置选项对象 |
 
 ## 返回值
@@ -52,12 +52,3 @@ getRelativeTime(date, {
   }
 });
 ```
-
-## RelativeTimeOptions 接口
-## 属性
-
-| Property | 类型 | 描述 |
-|----------|------|-------------|
-| locale | `"zh-CN" | "en-US"` | 设置显示语言 |
-| messages | `{ days?: string; future?: string; hours?: string; justNow?: string; minutes?: string; months?: string; past?: string; seconds?: string; weeks?: string; years?: string }` | 自定义文案配置 |
-| now | `string | number | Date` | 设置当前时间的参考点 |

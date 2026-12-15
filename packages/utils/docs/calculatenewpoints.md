@@ -19,7 +19,7 @@ calculateNewPoints function
 ## 签名
 
 ```typescript
-const calculateNewPoints = (centerPoint: Point): any[]
+const calculateNewPoints = (centerPoint: Point): tuple[]
 ```
 
 ## 参数
@@ -30,7 +30,7 @@ const calculateNewPoints = (centerPoint: Point): any[]
 
 ## 返回值
 
-**Type**: `any[]`
+**Type**: `tuple[]`
 
 > 使用球面三角学计算以中心点为原点，在正东、正南、正西、正北四个方向上指定距离处的坐标点
 

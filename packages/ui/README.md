@@ -5,11 +5,11 @@
 ## 安装
 
 ```bash
-npm install sunrise-ui
+npm install sunrise-ui-plus
 # 或
-pnpm add sunrise-ui
+pnpm add sunrise-ui-plus
 # 或
-yarn add sunrise-ui
+yarn add sunrise-ui-plus
 ```
 
 ## 环境要求
@@ -24,24 +24,24 @@ yarn add sunrise-ui
 在应用入口文件中引入组件库样式：
 
 ```tsx
-import "sunrise-ui/styles.css";
+import "sunrise-ui-plus/styles.css";
 ```
 
 ### 2. 按需引入组件
 
 ```tsx
 // 全量引入
-import { Button, Card, Input } from "sunrise-ui";
+import { Button, Card, Input } from "sunrise-ui-plus";
 
 // 或按需引入（推荐）
-import { Button } from "sunrise-ui/Button";
-import { Card } from "sunrise-ui/Card";
-import { Input, TextArea, Search, Password } from "sunrise-ui/Input";
+import { Button } from "sunrise-ui-plus/Button";
+import { Card } from "sunrise-ui-plus/Card";
+import { Input, TextArea, Search, Password } from "sunrise-ui-plus/Input";
 ```
 
 ## 组件文档
 
-> **注意**：所有组件都支持按需导入，例如 `import { Button } from 'sunrise-ui/Button'`，也可以使用通配符导入 `import { Button } from 'sunrise-ui'`。
+> **注意**：所有组件都支持按需导入，例如 `import { Button } from 'sunrise-ui-plus/Button'`，也可以使用通配符导入 `import { Button } from 'sunrise-ui-plus'`。
 
 ### Button 按钮
 
@@ -56,7 +56,7 @@ import { Button } from "sunrise-ui-plus/Button";
 #### 示例
 
 ```tsx
-import { Button } from "sunrise-ui/Button";
+import { Button } from "sunrise-ui-plus/Button";
 
 function Demo() {
   return (
@@ -95,7 +95,7 @@ import { Card } from "sunrise-ui-plus/Card";
 #### 示例
 
 ```tsx
-import { Card } from "sunrise-ui/Card";
+import { Card } from "sunrise-ui-plus/Card";
 
 function Demo() {
   return (
@@ -129,7 +129,7 @@ import { Input, TextArea, Search, Password } from "sunrise-ui-plus/Input";
 #### 示例
 
 ```tsx
-import { Input, TextArea, Search, Password } from "sunrise-ui/Input";
+import { Input, TextArea, Search, Password } from "sunrise-ui-plus/Input";
 
 function Demo() {
   return (
@@ -190,13 +190,13 @@ function Demo() {
 #### 按需引入
 
 ```tsx
-import { DataTable } from "@sunrise-ui/ui/DataTable";
+import { DataTable } from "sunrise-ui-plus/DataTable";
 ```
 
 #### 示例
 
 ```tsx
-import { DataTable, type Column } from "sunrise-ui/DataTable";
+import { DataTable, type Column } from "sunrise-ui-plus/DataTable";
 import { useState } from "react";
 
 interface DataType {
@@ -266,16 +266,16 @@ function Demo() {
 
 ## 开发与构建
 
-- 开发监听：`pnpm --filter sunrise-ui dev`
-- 构建产物：`pnpm --filter sunrise-ui build`（输出到 `dist/`，包含 `index.mjs` 与 `styles.css`）
-- 代码检查：`pnpm --filter sunrise-ui lint`
-- 清理：`pnpm --filter sunrise-ui clean`
+- 开发监听：`pnpm --filter sunrise-ui-plus dev`
+- 构建产物：`pnpm --filter sunrise-ui-plus build`（输出到 `dist/`，包含 `index.mjs` 与 `styles.css`）
+- 代码检查：`pnpm --filter sunrise-ui-plus lint`
+- 清理：`pnpm --filter sunrise-ui-plus clean`
 
 ## 说明
 
 - 打包使用 `tsup`，并通过 Tailwind CLI 生成仅包含库所用类的 `styles.css`
 - 默认不注入 reset/base，仅生成 `utilities`，避免与宿主项目样式冲突
-- 在未集成 Tailwind 的项目中，手动引入样式：`import 'sunrise-ui/styles.css'`
+- 在未集成 Tailwind 的项目中，手动引入样式：`import 'sunrise-ui-plus/styles.css'`
 - 支持按需导入，减少最终打包体积
 
 ## 贡献

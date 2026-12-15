@@ -1,6 +1,6 @@
 # react-ui
 
-一个使用 Vite（rolldown-vite）与 React 19 开发的示例应用，演示如何在 Monorepo 中消费 `sunrise-ui-plus` 组件库与 `sunrise-utils` 工具库。
+一个使用 Vite（rolldown-vite）与 React 19 开发的示例应用，演示如何在 Monorepo 中消费 `sunrise-ui-plus` 组件库、`sunrise-utils` 工具库与 `sunrise-cesium-utils` Cesium 工具库。
 
 ## 启动与构建
 

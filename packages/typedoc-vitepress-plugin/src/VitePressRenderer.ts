@@ -6,7 +6,6 @@ import {
   Models,
 } from "typedoc";
 import * as fs from "fs";
-import { promises as fsPromises } from "fs";
 import * as path from "path";
 import { FrontMatterGenerator } from "./FrontMatterGenerator";
 import { SidebarGenerator } from "./SidebarGenerator";
@@ -49,13 +48,12 @@ export class VitePressRenderer {
     };
   }
 
-  private async clearOutputDir(): Promise<void> {
+  private clearOutputDir(): void {
     try {
       if (fs.existsSync(this.outputDir)) {
-        await fsPromises.rm(this.outputDir, { recursive: true });
+        fs.rmSync(this.outputDir, { recursive: true, force: true });
       }
-      // 确保输出目录存在
-      await fsPromises.mkdir(this.outputDir, { recursive: true });
+      fs.mkdirSync(this.outputDir, { recursive: true });
     } catch (error) {
       console.error(`Failed to clear output directory: ${error}`);
       throw error;
@@ -69,41 +67,34 @@ export class VitePressRenderer {
   public async renderProject(project: ProjectReflection): Promise<void> {
     // 删除输出目录的内容 (只在非增量模式下)
     if (!this.incremental) {
-      await this.clearOutputDir();
+      this.clearOutputDir();
     } else {
-      // 增量模式下确保目录存在
-      await fsPromises.mkdir(this.outputDir, { recursive: true });
+      fs.mkdirSync(this.outputDir, { recursive: true });
     }
 
-    let children = new Map();
-
-    // 渲染所有反射项
+    // 每个导出成员生成一个独立的 Markdown 文件
     if (project.children) {
-      project.children.forEach((reflection) => {
-        const module = this.getModule(reflection)?.split("/")[1];
-        children.has(module)
-          ? children.get(module).push(reflection)
-          : children.set(module, [reflection]);
-      });
-
-      // Process modules sequentially to avoid race conditions
-      for (const [key, value] of children.entries()) {
-        await this.renderReflections(value);
+      const reflections = [...project.children].sort((a, b) =>
+        a.name.localeCompare(b.name)
+      );
+      for (const reflection of reflections) {
+        this.renderReflection(reflection);
       }
     }
-    // // 生成索引页
-    await this.generateIndex(project);
+
+    // 生成索引页
+    this.generateIndex(project);
 
     // 生成侧边栏配置
-    await this.generateSidebarConfig(project);
+    this.generateSidebarConfig(project);
 
     // 增量模式下清理未使用的文件
     if (this.incremental) {
-      await this.cleanupUnusedFiles();
+      this.cleanupUnusedFiles();
     }
   }
 
-  private async renderReflection(reflection: DeclarationReflection): Promise<void> {
+  private renderReflection(reflection: DeclarationReflection): void {
     const content = this.generateMarkdownContent(reflection);
     const filename = this.getFilename(reflection);
     const filepath = path.join(this.outputDir, filename);
@@ -112,41 +103,12 @@ export class VitePressRenderer {
     this.processedFiles.add(filename);
 
     // 增量模式下检查文件是否需要更新
-    if (this.incremental && await this.shouldSkipFile(filepath, content)) {
+    if (this.incremental && this.shouldSkipFile(filepath, content)) {
       return;
     }
 
     try {
-      await fsPromises.writeFile(filepath, content, "utf8");
-    } catch (error) {
-      console.error(`Failed to write file ${filepath}: ${error}`);
-      throw error;
-    }
-  }
-  // 组合式渲染
-  private async renderReflections(reflection: DeclarationReflection[]): Promise<void> {
-    let lines: string[] = [];
-    reflection.sort((a, b) => a.kind - b.kind);
-
-    reflection.forEach((item) => {
-      if (item.kind === ReflectionKind.Function) {
-        this.renderFunction(item, lines);
-      }
-      if (item.kind === ReflectionKind.Class) {
-        lines.push(this.generateMarkdownContent(item));
-      }
-      if (item.kind === ReflectionKind.TypeAlias) {
-        this.renderTypeAlias(item, lines);
-      }
-      if (item.kind === ReflectionKind.Interface) {
-        lines.push(`## ${item.name} 接口`);
-        lines.push(...this.renderInterface(item));
-      }
-    });
-    const filename = this.getFilename(reflection[0]);
-    const filepath = path.join(this.outputDir, filename);
-    try {
-      await fsPromises.writeFile(filepath, lines.join("\n"), "utf8");
+      fs.writeFileSync(filepath, content, "utf8");
     } catch (error) {
       console.error(`Failed to write file ${filepath}: ${error}`);
       throw error;
@@ -192,7 +154,7 @@ export class VitePressRenderer {
     if (fullDescription) {
       lines.push("## 概述");
       lines.push("");
-      lines.push(fullDescription);
+      lines.push(this.escapeText(fullDescription));
       lines.push("");
     }
 
@@ -261,7 +223,7 @@ export class VitePressRenderer {
     if (fullDescription) {
       lines.push("## 概述");
       lines.push("");
-      lines.push(fullDescription);
+      lines.push(this.escapeText(fullDescription));
       lines.push("");
     }
 
@@ -278,6 +240,24 @@ export class VitePressRenderer {
           break;
         case ReflectionKind.Interface:
           lines.push(...this.renderInterface(reflection));
+          break;
+        case ReflectionKind.Function:
+          lines.push(...this.renderFunctionVariable(reflection));
+          break;
+        case ReflectionKind.TypeAlias:
+          lines.push("## 类型别名", "");
+          lines.push("```typescript");
+          lines.push(`type ${reflection.name} = ${this.renderType(reflection.type)}`);
+          lines.push("```", "");
+          break;
+        case ReflectionKind.Enum:
+          if (reflection.children?.length) {
+            lines.push("## 枚举成员", "");
+            reflection.children.forEach((child) =>
+              lines.push(`- \`${child.name}\``)
+            );
+            lines.push("");
+          }
           break;
 
         default:
@@ -332,6 +312,9 @@ export class VitePressRenderer {
     const signatures = this.getFunctionSignatures(reflection);
     // 使用第一个签名作为主要签名
     const signature = signatures[0];
+    if (!signature) {
+      return lines;
+    }
 
     // 函数签名
     lines.push("## 签名");
@@ -351,7 +334,7 @@ export class VitePressRenderer {
       signature.parameters.forEach((param) => {
         const type = this.renderType(param.type);
         const description = param.comment?.summary[0].text || "";
-        lines.push(`| ${param.name} | \`${type}\` | ${description} |`);
+        lines.push(`| ${this.escapeCell(param.name)} | \`${this.escapeCell(type)}\` | ${this.escapeCell(this.escapeText(description))} |`);
       });
       lines.push("");
     }
@@ -362,8 +345,8 @@ export class VitePressRenderer {
       lines.push(`**Type**: \`${this.renderType(signature.type)}\``);
       lines.push("");
 
-      if (signature.comment?.blockTags) {
-        lines.push(`> ${signature.comment.blockTags[0].content[0].text}`);
+      if (signature.comment?.blockTags?.length) {
+        lines.push(`> ${this.escapeText(signature.comment.blockTags[0].content[0].text)}`);
         lines.push("");
       }
     }
@@ -388,7 +371,9 @@ export class VitePressRenderer {
         exampleComment.forEach((tag, index) => {
           lines.push(`## 案例${index + 1}`);
           lines.push("");
-          lines.push(tag.content[0].text.trim());
+          lines.push("```typescript");
+          lines.push(this.normalizeExample(tag.content[0].text));
+          lines.push("```");
           lines.push("");
         });
       }
@@ -410,7 +395,9 @@ export class VitePressRenderer {
       exampleComment.forEach((tag, index) => {
         lines.push(`## 案例${index + 1}`);
         lines.push("");
-        lines.push(tag.content[0].text.trim());
+        lines.push("```typescript");
+        lines.push(this.normalizeExample(tag.content[0].text));
+        lines.push("```");
         lines.push("");
       });
     }
@@ -511,7 +498,7 @@ export class VitePressRenderer {
       properties.forEach((prop) => {
         const type = this.renderType(prop.type);
         const description = prop.comment?.label || "";
-        lines.push(`| ${prop.name} | \`${type}\` | ${description} |`);
+        lines.push(`| ${this.escapeCell(prop.name)} | \`${this.escapeCell(type)}\` | ${this.escapeCell(this.escapeText(description))} |`);
       });
       lines.push("");
     }
@@ -532,7 +519,7 @@ export class VitePressRenderer {
         if (method.signatures) {
           method.signatures.forEach((signature) => {
             if (signature.comment?.summary) {
-              lines.push(`- ${signature.comment.summary[0].text}`);
+              lines.push(`- ${this.escapeText(signature.comment.summary[0].text)}`);
               lines.push("");
             }
             lines.push("```typescript");
@@ -560,7 +547,7 @@ export class VitePressRenderer {
       reflection.children.forEach((child) => {
         const type = this.renderType(child.type);
         const description = child.comment?.summary[0].text || "";
-        lines.push(`| ${child.name} | \`${type}\` | ${description} |`);
+        lines.push(`| ${this.escapeCell(child.name)} | \`${this.escapeCell(type)}\` | ${this.escapeCell(this.escapeText(description))} |`);
       });
       lines.push("");
     }
@@ -613,16 +600,39 @@ export class VitePressRenderer {
       .join(", ");
   }
 
+  /** 去掉 JSDoc @example 内容外层可能已存在的代码围栏，避免重复包裹 */
+  private normalizeExample(text: string): string {
+    return String(text ?? "")
+      .trim()
+      .replace(/^```[a-zA-Z]*\r?\n/, "")
+      .replace(/\r?\n?```$/, "")
+      .trim();
+  }
+
+  private escapeText(value: unknown): string {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  private escapeCell(value: unknown): string {
+    return String(value ?? "")
+      .replace(/\|/g, "\\|")
+      .replace(/\r?\n/g, " ")
+      .trim();
+  }
+
   // 在 renderType 方法中添加对函数类型的支持
   private renderType(type: any): string {
     if (!type) return "any";
     switch (type.type) {
       case "intrinsic":
-        return type.name;
+        return type.name || "unknown";
       case "reference":
         return (
           type.name +
-          (type.typeArguments
+          (type.typeArguments && type.typeArguments.length
             ? `<${type.typeArguments
               .map((arg: Models.Type) => this.renderType(arg))
               .join(", ")}>`
@@ -632,8 +642,12 @@ export class VitePressRenderer {
         return "Function";
       case "array":
         return `${this.renderType(type.elementType)}[]`;
-      case "union":
-        return type.types.map((t: Models.Type) => this.renderType(t)).join(" | ");
+      case "union": {
+        const rendered = type.types
+          .map((t: Models.Type) => this.renderType(t))
+          .filter(Boolean);
+        return rendered.length ? rendered.join(" | ") : "unknown";
+      }
       case "intersection":
         return type.types.map((t: Models.Type) => this.renderType(t)).join(" & ");
       case "literal":
@@ -670,7 +684,7 @@ export class VitePressRenderer {
       case "typeOperator":
         return `${type.operator} ${this.renderType(type.target)}`;
       default:
-        return type.name || "any";
+        return type.name || type.type || "any";
     }
   }
 
@@ -679,7 +693,7 @@ export class VitePressRenderer {
   }
 
   // 在 VitePressRenderer.ts 中修改 generateIndex 方法
-  private async generateIndex(project: ProjectReflection): Promise<void> {
+  private generateIndex(project: ProjectReflection): void {
     const lines: string[] = [];
 
     lines.push("---");
@@ -718,7 +732,7 @@ export class VitePressRenderer {
 
         moduleReflections.forEach((reflection) => {
           const functionDescription = this.getFunctionDescription(reflection);
-          const displayText = functionDescription || reflection.name;
+          const displayText = this.escapeText(functionDescription || reflection.name);
           const link = this.getFilename(reflection).replace(".md", "");
           lines.push(`- [${displayText}](${link})`);
         });
@@ -727,7 +741,7 @@ export class VitePressRenderer {
     }
 
     try {
-      await fsPromises.writeFile(
+      fs.writeFileSync(
         path.join(this.outputDir, "index.md"),
         lines.join("\n"),
         "utf8"
@@ -738,7 +752,7 @@ export class VitePressRenderer {
     }
   }
 
-  private async generateSidebarConfig(project: ProjectReflection): Promise<void> {
+  private generateSidebarConfig(project: ProjectReflection): void {
     const sidebar = SidebarGenerator.generate(project, this.options);
     const configPath = path.join(
       this.outputDir,
@@ -748,7 +762,8 @@ export class VitePressRenderer {
     );
 
     try {
-      await fsPromises.writeFile(configPath, JSON.stringify(sidebar, null, 2), "utf8");
+      fs.mkdirSync(path.dirname(configPath), { recursive: true });
+      fs.writeFileSync(configPath, JSON.stringify(sidebar, null, 2), "utf8");
     } catch (error) {
       console.error(`Failed to write sidebar config: ${error}`);
       throw error;
@@ -758,12 +773,11 @@ export class VitePressRenderer {
   /**
    * 检查文件是否需要跳过（增量模式下）
    */
-  private async shouldSkipFile(filepath: string, newContent: string): Promise<boolean> {
+  private shouldSkipFile(filepath: string, newContent: string): boolean {
     try {
-      const existingContent = await fsPromises.readFile(filepath, 'utf8');
+      const existingContent = fs.readFileSync(filepath, 'utf8');
       return existingContent === newContent;
     } catch {
-      // 文件不存在，需要生成
       return false;
     }
   }
@@ -771,20 +785,19 @@ export class VitePressRenderer {
   /**
    * 清理未使用的文件（增量模式下）
    */
-  private async cleanupUnusedFiles(): Promise<void> {
+  private cleanupUnusedFiles(): void {
     try {
-      const files = await fsPromises.readdir(this.outputDir);
+      const files = fs.readdirSync(this.outputDir);
       const markdownFiles = files.filter(file => file.endsWith('.md') && file !== 'index.md');
 
       for (const file of markdownFiles) {
         if (!this.processedFiles.has(file)) {
           const filepath = path.join(this.outputDir, file);
-          await fsPromises.unlink(filepath);
+          fs.unlinkSync(filepath);
         }
       }
     } catch (error) {
       console.error(`Failed to cleanup unused files: ${error}`);
-      // 不抛出错误，因为清理失败不影响主要功能
     }
   }
 }
