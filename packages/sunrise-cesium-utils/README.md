@@ -147,3 +147,19 @@ const cache = useCesiumCache({
 ## 示例
 
 更多示例请参考 [demo 目录](./demo)。
+
+### 运行本地 demo
+
+`demo/*.html` 直接引用安装的 `cesium` 包中的浏览器构建（`../node_modules/cesium/Build/Cesium/...`），不再在仓库内提交 Cesium 静态文件：
+
+```bash
+# 1. 先构建本库（生成 demo 引用的 dist/iife/index.js）
+pnpm --filter sunrise-cesium-utils build
+
+# 2. 在 packages/sunrise-cesium-utils 目录启动任意静态文件服务器（需能访问 node_modules）
+# 例如：npx serve .
+# 然后访问 http://localhost:3000/demo/
+```
+
+> demo 中的 Cesium 版本与 `peerDependencies` 一致（`cesium@1.135.0`），由 `pnpm install` 自动安装。
+
