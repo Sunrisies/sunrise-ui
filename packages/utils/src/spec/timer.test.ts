@@ -8,6 +8,19 @@ import {
   Timer,
 } from '../common/index';
 
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
+// 期望值按当前运行环境的本地时区生成，避免测试依赖特定时区（如本地 UTC+8 / CI UTC）
+const localChineseDateTime = (input: Date | string): string => {
+  const d = new Date(input);
+  return `${d.getFullYear()}年${pad2(d.getMonth() + 1)}月${pad2(d.getDate())}日 ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+};
+
+const localConversionTime = (time: number): string => {
+  const d = new Date(time * 1000);
+  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日${d.getHours()}时${d.getMinutes()}分`;
+};
+
 // ═══════════════════════════════════════════
 // TimeFormatter
 // ═══════════════════════════════════════════
@@ -261,7 +274,7 @@ describe('TimeUpdater', () => {
 describe('formatChineseDateTime', () => {
   test('正确解析 ISO 格式字符串', () => {
     const isoDate = '2025-03-25T08:32:11.469Z';
-    expect(formatChineseDateTime(isoDate)).toBe('2025年03月25日 16:32:11');
+    expect(formatChineseDateTime(isoDate)).toBe(localChineseDateTime(isoDate));
   });
 
   test('正确格式化常规日期时间', () => {
@@ -285,13 +298,13 @@ describe('formatChineseDateTime', () => {
   });
 
   test('处理日期字符串输入', () => {
-    // '2024-01-01' 解析为 UTC 午夜 → UTC+8 为 08:00:00
-    expect(formatChineseDateTime('2024-01-01')).toBe('2024年01月01日 08:00:00');
+    // '2024-01-01' 按本地时区格式化，期望值随运行环境时区变化
+    expect(formatChineseDateTime('2024-01-01')).toBe(localChineseDateTime('2024-01-01'));
   });
 
   test('处理 Date(0) — 1970 年', () => {
-    const date = new Date(0); // 1970-01-01 08:00:00 UTC+8
-    expect(formatChineseDateTime(date)).toBe('1970年01月01日 08:00:00');
+    const date = new Date(0);
+    expect(formatChineseDateTime(date)).toBe(localChineseDateTime(date));
   });
 
   test('跨年日期', () => {
@@ -322,23 +335,19 @@ describe('formatChineseDateTime', () => {
 
 describe('conversionTime', () => {
   test('零时间戳 — 1970 年', () => {
-    // 1970-01-01T00:00:00Z → UTC+8: 1970-01-01T08:00:00
-    expect(conversionTime(0)).toBe('1970年1月1日8时0分');
+    expect(conversionTime(0)).toBe(localConversionTime(0));
   });
 
   test('正常时间戳', () => {
-    // 1633046400 = 2021-10-01T00:00:00Z → UTC+8: 08:00
-    expect(conversionTime(1633046400)).toBe('2021年10月1日8时0分');
+    expect(conversionTime(1633046400)).toBe(localConversionTime(1633046400));
   });
 
   test('负数时间戳', () => {
-    // -1 秒 → 1969-12-31T23:59:59Z → UTC+8: 1970-01-01T07:59:59
-    expect(conversionTime(-1)).toBe('1970年1月1日7时59分');
+    expect(conversionTime(-1)).toBe(localConversionTime(-1));
   });
 
   test('时间戳含分钟', () => {
-    // 1633046460 = 1633046400 + 60 → UTC+8: 08:01
-    expect(conversionTime(1633046460)).toBe('2021年10月1日8时1分');
+    expect(conversionTime(1633046460)).toBe(localConversionTime(1633046460));
   });
 
   test('不补零 — 月份和日期为个位数', () => {
