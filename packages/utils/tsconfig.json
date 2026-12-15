@@ -27,8 +27,7 @@
     "isolatedDeclarations":true
   },
   "include": [
-    "./src/**/*",
-    "./dist/**/*"
+    "./src/**/*"
   ], // 包含的目录或文件列表
   "exclude": [
     "node_modules",

@@ -210,60 +210,41 @@ export async function generatePasswordHash(
   }
 
   try {
-    // 在浏览器环境中使用Web Crypto API
-    if (
-      typeof window !== "undefined" &&
-      window.crypto &&
-      window.crypto.subtle
-    ) {
-      const encoder = new TextEncoder();
-      const keyMaterial = await window.crypto.subtle.importKey(
-        "raw",
-        encoder.encode(password),
-        { name: "PBKDF2" },
-        false,
-        ["deriveBits", "deriveKey"]
-      );
-
-      const key = await window.crypto.subtle.deriveKey(
-        {
-          name: "PBKDF2",
-          salt: encoder.encode(salt),
-          iterations,
-          hash: hashAlgorithm,
-        },
-        keyMaterial,
-        { name: "AES-GCM", length: keyLength * 8 },
-        true,
-        ["encrypt", "decrypt"]
-      );
-
-      const hashBuffer = await window.crypto.subtle.exportKey("raw", key);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      const hashHex = hashArray
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join("");
-
-      return { salt, hash: hashHex };
+    // 优先使用 Web Crypto API：浏览器与 Node.js 18+ 均内置
+    const cryptoObj = typeof globalThis !== "undefined" ? globalThis.crypto : undefined;
+    if (!cryptoObj?.subtle) {
+      throw new Error("当前环境不支持 Web Crypto API，无法生成密码哈希");
     }
-    // 在Node.js环境中使用crypto模块
-    else if (typeof require !== "undefined") {
-      const crypto = require("crypto");
-      const hash = crypto.pbkdf2Sync(
-        password,
-        salt,
+
+    const encoder = new TextEncoder();
+    const keyMaterial = await cryptoObj.subtle.importKey(
+      "raw",
+      encoder.encode(password),
+      { name: "PBKDF2" },
+      false,
+      ["deriveBits", "deriveKey"]
+    );
+
+    const key = await cryptoObj.subtle.deriveKey(
+      {
+        name: "PBKDF2",
+        salt: encoder.encode(salt),
         iterations,
-        keyLength,
-        hashAlgorithm
-      );
-      const hashHex = hash.toString("hex");
+        hash: hashAlgorithm,
+      },
+      keyMaterial,
+      { name: "AES-GCM", length: keyLength * 8 },
+      true,
+      ["encrypt", "decrypt"]
+    );
 
-      return { salt, hash: hashHex };
-    }
-    // 如果都不支持，则抛出错误
-    else {
-      throw new Error("不支持密码哈希生成");
-    }
+    const hashBuffer = await cryptoObj.subtle.exportKey("raw", key);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const hashHex = hashArray
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+
+    return { salt, hash: hashHex };
   } catch (error) {
     console.error("密码哈希生成失败:", error);
     throw error;

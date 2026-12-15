@@ -231,4 +231,9 @@ describe('URLSearchParamsUtils', () => {
     expect(URLSearchParamsUtils(params))
       .toBe('tags=vue&tags=react&ids=1&ids=2&ids=3');
   });
+
+  test('忽略 null/undefined 参数', () => {
+    const params = { a: '1', b: undefined, c: null, d: ['x', null, undefined] };
+    expect(URLSearchParamsUtils(params)).toBe('a=1&d=x');
+  });
 });

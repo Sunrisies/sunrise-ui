@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-const { exec } = "child_process";
-const spawn = "cross-spawn";
-const fs = "fs";
-const path = "path";
+const { exec } = require("child_process");
+const spawn = require("cross-spawn");
+const fs = require("fs");
+const path = require("path");
 
 // 获取当前版本号
 function getCurrentVersion() {

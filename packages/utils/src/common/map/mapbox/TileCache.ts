@@ -115,7 +115,6 @@ export const useTileCache = (config: TileCacheConfig = {}):TileCacheReturn => {
     tileID: TileID,
     options: { signal: AbortSignal } = { signal: new AbortController().signal }
   ): Promise<ImageBitmap> => {
-    console.log("loadTile", tileID);
     const url = getTileUrl(tileID);
 
     // 先检查缓存
@@ -193,7 +192,10 @@ export const useTileCache = (config: TileCacheConfig = {}):TileCacheReturn => {
    * @returns 缓存统计信息
    */
   const getCacheStats = async (): Promise<TileCacheStats> => {
-    const sizeStr = await localStore.getCacheSize();
+    const [sizeStr, count] = await Promise.all([
+      localStore.getCacheSize(),
+      localStore.getCacheCount(),
+    ]);
     // 解析大小字符串获取字节数
     let sizeInBytes = 0;
     if (sizeStr.includes("MB")) {
@@ -205,7 +207,7 @@ export const useTileCache = (config: TileCacheConfig = {}):TileCacheReturn => {
     }
 
     return {
-      count: 0, // LocalStore 不直接提供计数，需要扩展
+      count,
       size: sizeInBytes,
       sizeInMB: sizeStr,
     };

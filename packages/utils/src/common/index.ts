@@ -1,6 +1,7 @@
 export * from "./activity";
 export * from "./date";
 export * from "./date-enhanced";
+export * from "./env";
 export * from "./format";
 export * from "./string";
 export * from "./timer";
@@ -8,6 +9,5 @@ export * from "./map/index";
 export * from "./validation";
 export * from "./crypto";
 export * from "./object";
-export * from "./map";
 export * from "./localStore";
 export * from "./array";

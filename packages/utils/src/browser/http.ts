@@ -146,17 +146,21 @@ export class Http {
     const url = `${this.baseURL}${endpoint}${queryString}`;
 
     // 处理请求头
-    const contentType = data ? { "Content-Type": "application/json" } : {};
+    const contentType = data !== undefined ? { "Content-Type": "application/json" } : {};
     const finalHeaders = { ...contentType, ...headers } as HeadersInit;
 
     // 统一错误处理
     try {
-      const response = await fetch(url, {
+      const init: RequestInit = {
         method,
         headers: finalHeaders,
-        body: data ? JSON.stringify(data) : null,
         ...rest,
-      });
+      };
+      if (data !== undefined) {
+        init.body = JSON.stringify(data);
+      }
+
+      const response = await fetch(url, init);
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -189,13 +193,13 @@ export class Http {
    * });
    *
    * // 获取单个商品详情
-   * const product = await http.get<Product>('/products/123');
+   * const { data: product } = await http.get<Product>('/products/123');
    * ```
    */
   get<TResponse>(
     endpoint: string,
     config?: Omit<RequestConfig, "data" | "method">
-  ): Promise<TResponse>  {
+  ): Promise<ApiResponse<TResponse>> {
     return this.request<TResponse>(endpoint, { ...config, method: "GET" });
   }
   /**
@@ -230,7 +234,7 @@ export class Http {
     endpoint: string,
     data?: T,
     config?: Omit<RequestConfig, "data" | "method">
-  ):Promise<TResponse> {
+  ): Promise<ApiResponse<TResponse>> {
     return this.request<TResponse, T>(endpoint, {
       ...config,
       data,
@@ -270,7 +274,7 @@ export class Http {
     endpoint: string,
     data?: T,
     config?: Omit<RequestConfig, "data" | "method">
-  ) :Promise<TResponse>{
+  ): Promise<ApiResponse<TResponse>> {
     return this.request<TResponse, T>(endpoint, {
       ...config,
       data,
@@ -303,7 +307,7 @@ export class Http {
   delete<TResponse>(
     endpoint: string,
     config?: Omit<RequestConfig, "data" | "method">
-  ):Promise<TResponse> {
+  ): Promise<ApiResponse<TResponse>> {
     return this.request<TResponse>(endpoint, { ...config, method: "DELETE" });
   }
 }
@@ -334,15 +338,20 @@ export class Http {
  * // 返回 'active=true&count=42'
  * ```
  */
-export function URLSearchParamsUtils(data: { [key: string]: any }):string {
+export function URLSearchParamsUtils(data: { [key: string]: any }): string {
   const searchParams = new URLSearchParams();
 
-  for (const [key, value] of Object.entries(data)) {
+  for (const [key, value] of Object.entries(data ?? {})) {
+    if (value === undefined || value === null) continue;
     // 处理数组类型
     if (Array.isArray(value)) {
-      value.forEach((item) => searchParams.append(key, item.toString()));
+      value.forEach((item) => {
+        if (item !== undefined && item !== null) {
+          searchParams.append(key, String(item));
+        }
+      });
     } else {
-      searchParams.append(key, value.toString());
+      searchParams.append(key, String(value));
     }
   }
 
