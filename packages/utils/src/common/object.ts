@@ -254,7 +254,7 @@ export function getObjectDiff(obj1: any, obj2: any): {
  * console.log(cloned.b.c); // 3
  * ```
  */
-export function deepClone(obj: any): any {
+export function deepClone<T>(obj: T): T {
   // 处理null/undefined/基本类型
   if (obj === null || typeof obj !== 'object') {
     return obj;
@@ -262,12 +262,12 @@ export function deepClone(obj: any): any {
 
   // 处理Date对象
   if (obj instanceof Date) {
-    return new Date(obj.getTime());
+    return new Date(obj.getTime()) as T;
   }
 
   // 处理RegExp对象
   if (obj instanceof RegExp) {
-    return new RegExp(obj.source, obj.flags);
+    return new RegExp(obj.source, obj.flags) as T;
   }
 
   // 处理Map对象
@@ -276,7 +276,7 @@ export function deepClone(obj: any): any {
     for (const [key, value] of obj.entries()) {
       clone.set(deepClone(key), deepClone(value));
     }
-    return clone;
+    return clone as T;
   }
 
   // 处理Set对象
@@ -285,21 +285,22 @@ export function deepClone(obj: any): any {
     for (const value of obj.values()) {
       clone.add(deepClone(value));
     }
-    return clone;
+    return clone as T;
   }
 
   // 处理Array对象
   if (Array.isArray(obj)) {
-    return obj.map(item => deepClone(item));
+    return obj.map(item => deepClone(item)) as T;
   }
 
   // 处理普通对象
-  const clone: any = {};
-  for (const key in obj) {
-    if (Object.prototype.hasOwnProperty.call(obj, key)) {
-      clone[key] = deepClone(obj[key]);
+  const clone: Record<string, unknown> = {};
+  const record = obj as unknown as Record<string, unknown>;
+  for (const key in record) {
+    if (Object.prototype.hasOwnProperty.call(record, key)) {
+      clone[key] = deepClone(record[key]);
     }
   }
 
-  return clone;
+  return clone as T;
 }

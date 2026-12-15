@@ -6,7 +6,9 @@
 - 安装依赖（在仓库根目录）：`pnpm install`
 - 开发监听：`pnpm --filter sunrise-utils dev`
 - TypeScript 编译：`pnpm --filter sunrise-utils tsc`
-- 单元测试（Jest/Vitest，按包内配置）：`pnpm --filter sunrise-utils test`
+- 单元测试（Vitest）：`pnpm --filter sunrise-utils test`
+- 构建：`pnpm --filter sunrise-utils build`
+- 发布到 npm：先更新 `version` 并提交，再执行 `pnpm --filter sunrise-utils push`（`npm publish` 会先运行 `prepublishOnly` 的 tsc/test/build；如需自动 patch 版本可追加 `-- --bump`）
 - 覆盖率报告：`pnpm --filter sunrise-utils coverage`
 - 文档生成（Typedoc）：`pnpm --filter sunrise-utils typedoc`
 - 文档站点（VitePress）：

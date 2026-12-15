@@ -1,7 +1,7 @@
 {
   "name": "sunrise-utils",
   "version": "1.0.39",
-  "description": "一个使用esbuild进行本地开发的工具库， 包含了一些常用的工具函数，主要是使用在浏览器环境",
+  "description": "一个 TypeScript 编写的浏览器/Node 通用工具库，包含常用的工具函数",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
@@ -26,6 +26,7 @@
   ],
   "scripts": {
     "push": "node ./publish.cjs",
+    "prepublishOnly": "pnpm run tsc && pnpm run test && pnpm run build",
     "tsc": "tsc --noEmit",
     "dev": "tsdown --watch",
     "build": "tsdown",
@@ -51,8 +52,8 @@
     "library",
     "typescript",
     "utils",
-    "esbuild",
-    "bun"
+    "browser",
+    "node"
   ],
   "author": "朝阳",
   "license": "MIT",

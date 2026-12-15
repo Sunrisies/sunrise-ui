@@ -5,23 +5,23 @@
             "pages": [
                 {
                     "title": "日期工具",
-                    "source": "./src/utils/date.ts"
+                    "source": "./src/common/date.ts"
                 },
                 {
                     "title": "格式化工具",
-                    "source": "./src/utils/format.ts"
+                    "source": "./src/common/format.ts"
                 },
                 {
                     "title": "HTTP工具",
-                    "source": "./src/utils/http.ts"
+                    "source": "./src/browser/http.ts"
                 },
                 {
                     "title": "图片工具",
-                    "source": "./src/utils/images.ts"
+                    "source": "./src/browser/images.ts"
                 },
                 {
                     "title": "定时器工具",
-                    "source": "./src/utils/timer.ts"
+                    "source": "./src/common/timer.ts"
                 }
             ]
         },
@@ -30,23 +30,23 @@
             "pages": [
                 {
                     "title": "坐标转换",
-                    "source": "./src/map/coordTransform.ts"
+                    "source": "./src/common/map/coordTransform.ts"
                 },
                 {
                     "title": "坐标工具",
-                    "source": "./src/map/coordinates.ts"
+                    "source": "./src/common/map/coordinates.ts"
                 },
                 {
                     "title": "距离计算",
-                    "source": "./src/map/distance.ts"
+                    "source": "./src/common/map/distance.ts"
                 },
                 {
                     "title": "数学工具",
-                    "source": "./src/map/mathUtils.ts"
+                    "source": "./src/common/map/mathUtils.ts"
                 },
                 {
                     "title": "点生成器",
-                    "source": "./src/map/pointGeneration.ts"
+                    "source": "./src/common/map/pointGeneration.ts"
                 }
             ]
         }
