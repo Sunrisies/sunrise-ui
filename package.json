@@ -7,7 +7,8 @@
         "build": "turbo build",
         "clean": "turbo clean",
         "lint": "pnpm run --recursive lint",
-        "test": "pnpm run --recursive test"
+        "test": "pnpm run --recursive test",
+        "typecheck": "turbo run check-types"
     },
     "devDependencies": {
         "rimraf": "^5.0.5",

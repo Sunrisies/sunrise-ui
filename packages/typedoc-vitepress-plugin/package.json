@@ -12,7 +12,8 @@
     "clean": " rimraf node_modules dist",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "check-types": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",

@@ -51,7 +51,8 @@
         "docs:build": "vitepress build docs",
         "docs:preview": "vitepress preview docs",
         "prepublishOnly": "pnpm run build",
-        "push": "node ../../scripts/publish.cjs"
+        "push": "node ../../scripts/publish.cjs",
+        "check-types": "tsc --noEmit"
     },
     "devDependencies": {
         "@tailwindcss/cli": "^4.1.17",

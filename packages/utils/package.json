@@ -93,7 +93,8 @@
     "typedoc": "typedoc",
     "clear": "node -e \"for (const p of ['dist','node_modules']) require('fs').rmSync(p,{recursive:true,force:true})\"",
     "lint": "eslint src",
-    "tsc:spec": "tsc --noEmit -p tsconfig.spec.json"
+    "tsc:spec": "tsc --noEmit -p tsconfig.spec.json",
+    "check-types": "pnpm run tsc"
   },
   "repository": {
     "directory": "packages/utils",

@@ -19,7 +19,8 @@
     "tsc": "tsc",
     "dev:tsc": "tsc -w",
     "clean": "rimraf node_modules dist",
-    "prepublishOnly": "pnpm run build"
+    "prepublishOnly": "pnpm run build",
+    "check-types": "tsc --noEmit"
   },
   "repository": {
     "directory": "packages/deploy",

@@ -18,11 +18,12 @@
     "README.md"
   ],
   "scripts": {
-    "tsc": "tsc",
+    "tsc": "tsc --noEmit",
     "dev": "pnpm exec tsup --watch",
     "build": "tsup",
     "push": "node ../../scripts/publish.cjs",
-    "prepublishOnly": "pnpm run build"
+    "prepublishOnly": "pnpm run build",
+    "check-types": "tsc --noEmit"
   },
   "keywords": [
     "cesium",

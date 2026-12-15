@@ -42,7 +42,7 @@ sunrise-cesium-utils ──▶ sunrise-utils (peerDependencies)
 
 | 文件/目录 | 作用 |
 | --- | --- |
-| `package.json` | 根脚本：`dev` / `build` / `clean` / `lint` / `test`，以及共享的 `rimraf`、`turbo` |
+| `package.json` | 根脚本：`dev` / `build` / `clean` / `lint` / `test` / `typecheck`，以及共享的 `rimraf`、`turbo` |
 | `pnpm-workspace.yaml` | workspace 范围：`packages/*` 与 `apps/*` |
 | `pnpm-lock.yaml` | 全仓库统一依赖锁文件（不要在各子包内单独生成 lockfile） |
 | `turbo.json` | Turborepo 任务编排：`build`（按依赖顺序构建并缓存 `dist/**`）、`dev`、`lint`、`clean`、`check-types` |
@@ -57,6 +57,7 @@ sunrise-cesium-utils ──▶ sunrise-utils (peerDependencies)
 ```bash
 pnpm install                 # 安装全部依赖
 pnpm dev                     # 并行启动所有包的开发任务（turbo dev）
+pnpm typecheck               # 通过 turbo 运行各包 check-types
 pnpm build                   # 按依赖拓扑构建全部包
 pnpm test                    # 运行各包的 test 脚本
 pnpm lint                    # 运行各包的 lint 脚本

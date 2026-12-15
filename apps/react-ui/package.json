@@ -9,7 +9,8 @@
     "build:tsc": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "clean": " rimraf node_modules dist"
+    "clean": " rimraf node_modules dist",
+    "check-types": "tsc -b"
   },
   "dependencies": {
     "react": "^19.1.1",
