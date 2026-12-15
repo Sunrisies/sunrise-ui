@@ -42,6 +42,8 @@ sunrise-cesium-utils ──▶ sunrise-utils (peerDependencies)
 
 | 文件/目录 | 作用 |
 | --- | --- |
+| `.github/workflows/ci.yml` | GitHub Actions CI 配置（lint / typecheck / test / build） |
+| `scripts/publish.cjs` | 全仓库统一的 npm 发布脚本（各包通过 `push` 脚本调用） |
 | `package.json` | 根脚本：`dev` / `build` / `clean` / `lint` / `test` / `typecheck`，以及共享的 `rimraf`、`turbo` |
 | `pnpm-workspace.yaml` | workspace 范围：`packages/*` 与 `apps/*` |
 | `pnpm-lock.yaml` | 全仓库统一依赖锁文件（不要在各子包内单独生成 lockfile） |
@@ -69,6 +71,32 @@ pnpm --filter sunrise-utils tsc
 pnpm --filter sunrise-utils build
 pnpm --filter sunrise-ui-plus build
 pnpm --filter react-ui dev
+```
+
+## CI 流程（GitHub Actions）
+
+配置文件：`.github/workflows/ci.yml`
+
+- 触发条件：推送到 `main` 分支，以及所有 Pull Request
+- 运行环境：`ubuntu-latest`、Node.js 22、pnpm 10.0.0（启用 pnpm 缓存，关闭 Turbo telemetry）
+- 执行步骤（按顺序，任一步失败即中止）：
+
+| 步骤 | 命令 | 说明 |
+| --- | --- | --- |
+| 安装依赖 | `pnpm install --frozen-lockfile` | 严格使用 `pnpm-lock.yaml`，lockfile 与 package.json 不一致会直接失败 |
+| 代码检查 | `pnpm lint` | 递归执行各包 `lint` 脚本（`sunrise-ui-plus`、`sunrise-utils`、`react-ui`） |
+| 类型检查 | `pnpm typecheck` | 通过 Turbo 执行各包 `check-types`（`sunrise-utils` 同时检查源码与 `src/spec`） |
+| 单元测试 | `pnpm test` | 递归执行有 `test` 脚本的包（目前为 `sunrise-utils`、`typedoc-vitepress-plugin`） |
+| 构建 | `pnpm build` | 通过 Turbo 按依赖拓扑构建全部包与应用 |
+
+本地复现 CI：
+
+```bash
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
 ```
 
 ## 各包发布说明
