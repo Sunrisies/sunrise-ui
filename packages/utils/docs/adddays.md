@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-addDays function
+日期计算 - 加减日期
+
+对日期进行加减运算，支持年、月、周、天、小时、分钟、秒
 
 ## 签名
 
@@ -29,7 +31,7 @@ const addDays = (date: string | number | Date, options: DateCalculationOptions):
 
 **Type**: `Date`
 
-> 对日期进行加减运算，支持年、月、周、天、小时、分钟、秒
+> 计算后的新日期
 
 ## 案例1
 

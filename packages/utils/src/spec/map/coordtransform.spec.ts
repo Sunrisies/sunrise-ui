@@ -13,7 +13,7 @@ describe("坐标转换工具", () => {
     });
 
     it("无效参数抛出错误", () => {
-      // @ts-ignore 测试错误类型
+      // @ts-expect-error 测试错误类型
       expect(() => CoordinateTransform.wgs84ToGcj02("116", 39)).toThrow(
         "坐标必须为数字类型"
       );

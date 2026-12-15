@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-isValidUrl function
+检查是否为有效的URL
 
 ## 签名
 

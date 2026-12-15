@@ -14,7 +14,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-detectEnvironment function
+检测当前运行环境
+
+通过检查全局对象的存在性来判断当前运行环境
 
 ## 签名
 
@@ -26,7 +28,7 @@ const detectEnvironment = (): RuntimeEnvironment
 
 **Type**: `RuntimeEnvironment`
 
-> 通过检查全局对象的存在性来判断当前运行环境
+> 返回当前运行环境类型
 
 ## 案例1
 

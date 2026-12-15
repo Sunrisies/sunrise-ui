@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-formatDate function
+日期格式化增强
+
+支持更多格式的日期格式化
 
 ## 签名
 
@@ -29,7 +31,7 @@ const formatDate = (date: string | number | Date, options: DateFormatOptions): s
 
 **Type**: `string`
 
-> 支持更多格式的日期格式化
+> 格式化后的字符串
 
 ## 案例1
 

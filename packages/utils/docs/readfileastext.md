@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-readFileAsText function
+读取文件为文本
 
 ## 签名
 

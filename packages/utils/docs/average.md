@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-average function
+数组平均值
+
+计算数组中所有数字的平均值
 
 ## 签名
 
@@ -28,7 +30,7 @@ const average = (array: number[]): number
 
 **Type**: `number`
 
-> 计算数组中所有数字的平均值
+> 平均值，空数组返回 0
 
 ## 案例1
 

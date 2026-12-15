@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-zip function
+数组拉链
+
+将多个数组按位置组合成元组数组
 
 ## 签名
 
@@ -28,7 +30,7 @@ const zip = (arrays: mapped): T[]
 
 **Type**: `T[]`
 
-> 将多个数组按位置组合成元组数组
+> 拉链后的元组数组
 
 ## 案例1
 

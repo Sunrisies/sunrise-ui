@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-isNil function
+检查值是否为空值（null、undefined、空字符串、空数组、空对象）
 
 ## 签名
 

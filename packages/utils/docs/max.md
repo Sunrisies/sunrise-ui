@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-max function
+数组最大值
+
+获取数组中的最大值
 
 ## 签名
 
@@ -28,7 +30,7 @@ const max = (array: number[]): number
 
 **Type**: `number`
 
-> 获取数组中的最大值
+> 最大值，空数组返回 -Infinity
 
 ## 案例1
 

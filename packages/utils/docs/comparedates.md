@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-compareDates function
+日期比较
+
+比较两个日期的相对关系
 
 ## 签名
 
@@ -29,7 +31,7 @@ const compareDates = (date1: string | number | Date, date2: string | number | Da
 
 **Type**: `DateComparison`
 
-> 比较两个日期的相对关系
+> 比较结果对象
 
 ## 案例1
 

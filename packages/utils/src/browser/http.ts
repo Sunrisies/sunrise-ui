@@ -56,15 +56,25 @@ export async function downloadFile(
   }
 }
 
+/**
+ * HTTP 请求配置
+ * @public
+ */
 export interface RequestConfig<T = unknown> extends Omit<RequestInit, "body"> {
   params?: Record<string, string>;
   data?: T;
 }
 
-// 统一接口规范，泛型TData使返回数据类型可配置
+/**
+ * 统一接口响应结构
+ * @public
+ */
 export interface ApiResponse<T> {
+  /** 业务状态码 */
   code: number;
+  /** 业务数据 */
   data: T;
+  /** 提示信息 */
   message: string;
 }
 

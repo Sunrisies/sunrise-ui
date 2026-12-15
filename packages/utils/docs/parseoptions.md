@@ -10,7 +10,7 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-ParseOptions interface
+日期解析增强配置
 
 ## 属性
 

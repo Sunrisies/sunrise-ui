@@ -14,7 +14,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-getContentDimensions function
+获取指定元素ID的内容区域（排除内边距padding）的尺寸。
 
 ## 签名
 

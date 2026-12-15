@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-shuffle function
+数组洗牌
+
+随机打乱数组顺序（Fisher-Yates算法）
 
 ## 签名
 
@@ -28,7 +30,7 @@ const shuffle = (array: T[]): T[]
 
 **Type**: `T[]`
 
-> 随机打乱数组顺序（Fisher-Yates算法）
+> 洗牌后的新数组
 
 ## 案例1
 

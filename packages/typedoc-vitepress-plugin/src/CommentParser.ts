@@ -2,9 +2,10 @@
 import {
   DeclarationReflection,
   Comment,
-  SignatureReflection,
   ReflectionKind,
 } from "typedoc";
+
+type DisplayPartLike = { text?: string };
 
 export class CommentParser {
   /**
@@ -36,46 +37,24 @@ export class CommentParser {
 
   /**
    * 从反射体中提取函数描述
+   * 优先读取 @function / @func 标签，其次使用注释摘要的第一行
    */
   static getFunctionDescription(
     reflection: DeclarationReflection
   ): string | null {
-    // 检查反射体本身的注释
-    const reflectionDescription = this.extractFunctionDescriptionFromComment(
-      reflection.comment
-    );
-    if (reflectionDescription) return reflectionDescription;
+    const comments = this.collectComments(reflection);
 
-    // 检查函数签名的注释
-    if (reflection.signatures) {
-      for (const signature of reflection.signatures) {
-        const signatureDescription = this.extractFunctionDescriptionFromComment(
-          signature.comment
-        );
-        if (signatureDescription) return signatureDescription;
-
-        // 如果没有 @function 标签，使用签名的简短描述
-        if (signature.comment?.shortText) {
-          return signature.comment.shortText;
-        }
-      }
+    // 优先使用显式的 @function / @func 标签
+    for (const comment of comments) {
+      const tagDescription = this.extractFunctionDescriptionFromComment(comment);
+      if (tagDescription) return tagDescription;
     }
 
-    // 检查类型声明中的签名（针对函数类型的变量）
-    if (
-      reflection.type?.type === "reflection" &&
-      reflection.type.declaration?.signatures
-    ) {
-      for (const signature of reflection.type.declaration.signatures) {
-        const signatureDescription = this.extractFunctionDescriptionFromComment(
-          signature.comment
-        );
-        if (signatureDescription) return signatureDescription;
-
-        // 如果没有 @function 标签，使用签名的简短描述
-        if (signature.comment?.shortText) {
-          return signature.comment.shortText;
-        }
+    // 没有显式标签时，使用摘要第一行
+    for (const comment of comments) {
+      const summary = this.getCommentSummary(comment);
+      if (summary) {
+        return summary.split(/\r?\n/)[0].trim();
       }
     }
 
@@ -90,72 +69,56 @@ export class CommentParser {
     name: string = "@memberof"
   ): string | null {
     if (!comment?.blockTags) return null;
-    const memberofTag = comment.blockTags.find((tag) => tag.tag === name);
+    const memberofTag = this.findBlockTag(comment, name);
+    if (!memberofTag) return null;
+
+    const text = this.joinParts(memberofTag.content).trim();
+    if (!text) return null;
+
     if (name === "@func") {
-      return memberofTag?.content[0].text!;
-    }
-    if (memberofTag) {
-      const moduleMatch = memberofTag.content[0].text.match(/module:([^\s]+)/);
-
-      if (moduleMatch) {
-        return moduleMatch[1];
-      }
-      return memberofTag.text.trim();
+      return text;
     }
 
-    return null;
+    const moduleMatch = text.match(/module:([^\s]+)/);
+    if (moduleMatch) {
+      return moduleMatch[1];
+    }
+    return text;
   }
 
   /**
-   * 从注释中提取函数描述
+   * 从注释中提取函数描述标签（@function / @func）
    */
   private static extractFunctionDescriptionFromComment(
     comment: Comment | undefined
   ): string | null {
-    if (!comment?.tags) return null;
+    if (!comment?.blockTags) return null;
 
-    const functionTag = comment.tags.find((tag) => tag.tagName === "function");
-    if (functionTag) {
-      return functionTag.text.trim().replace(/。$/, "");
-    }
+    const functionTag =
+      this.findBlockTag(comment, "@function") ||
+      this.findBlockTag(comment, "@func");
+    if (!functionTag) return null;
 
-    return null;
+    const text = this.joinParts(functionTag.content).trim();
+    if (!text) return null;
+    return text.replace(/。$/, "");
   }
 
   /**
-   * 获取完整的描述信息（包括简短描述和详细描述）
+   * 获取完整的描述信息（comment summary 与 @description 标签）
    */
   static getFullDescription(reflection: DeclarationReflection): string {
-    // 优先使用函数描述
+    const comments = this.collectComments(reflection);
+
+    for (const comment of comments) {
+      const description = this.getCommentDescription(comment);
+      if (description) return description;
+    }
+
+    // 仅有 @function / @func 标签时使用该描述
     const functionDescription = this.getFunctionDescription(reflection);
     if (functionDescription) {
       return functionDescription;
-    }
-
-    // 检查反射体本身的注释
-    if (reflection.comment) {
-      const fullText = [reflection.comment.shortText, reflection.comment.text]
-        .filter(Boolean)
-        .join("\n\n");
-
-      if (fullText) {
-        return fullText;
-      }
-    }
-
-    // 检查函数签名的注释
-    if (reflection.signatures) {
-      for (const signature of reflection.signatures) {
-        if (signature.comment) {
-          const fullText = [signature.comment.shortText, signature.comment.text]
-            .filter(Boolean)
-            .join("\n\n");
-
-          if (fullText) {
-            return fullText;
-          }
-        }
-      }
     }
 
     // 默认描述
@@ -167,16 +130,20 @@ export class CommentParser {
    * 获取分类信息（@category标签）
    */
   static getCategory(reflection: DeclarationReflection): string | null {
-    return this.extractTagFromComment(reflection.comment, "@category") ||
-           this.extractTagFromSignatures(reflection, "@category");
+    return (
+      this.extractTagFromComment(reflection.comment, "@category") ||
+      this.extractTagFromSignatures(reflection, "@category")
+    );
   }
 
   /**
    * 获取模块信息（@module标签）
    */
   static getModuleTag(reflection: DeclarationReflection): string | null {
-    return this.extractTagFromComment(reflection.comment, "@module") ||
-           this.extractTagFromSignatures(reflection, "@module");
+    return (
+      this.extractTagFromComment(reflection.comment, "@module") ||
+      this.extractTagFromSignatures(reflection, "@module")
+    );
   }
 
   /**
@@ -186,10 +153,10 @@ export class CommentParser {
     comment: Comment | undefined,
     tagName: string
   ): string | null {
-    if (!comment?.blockTags) return null;
-    
-    const tag = comment.blockTags.find((tag) => tag.tag === tagName);
-    return tag ? tag.content[0].text.trim() : null;
+    const tag = this.findBlockTag(comment, tagName);
+    if (!tag) return null;
+    const text = this.joinParts(tag.content).trim();
+    return text || null;
   }
 
   /**
@@ -205,15 +172,102 @@ export class CommentParser {
         if (value) return value;
       }
     }
-    
+
     // 检查类型声明中的签名
-    if (reflection.type?.type === "reflection" && reflection.type.declaration?.signatures) {
+    if (
+      reflection.type?.type === "reflection" &&
+      reflection.type.declaration?.signatures
+    ) {
       for (const signature of reflection.type.declaration.signatures) {
         const value = this.extractTagFromComment(signature.comment, tagName);
         if (value) return value;
       }
     }
-    
+
     return null;
+  }
+
+  /**
+   * 按反射体自身注释 → 函数签名 → 类型声明签名的顺序收集所有注释
+   */
+  private static collectComments(
+    reflection: DeclarationReflection
+  ): Comment[] {
+    const comments: Comment[] = [];
+
+    if (reflection.comment) {
+      comments.push(reflection.comment);
+    }
+    if (reflection.signatures) {
+      for (const signature of reflection.signatures) {
+        if (signature.comment) {
+          comments.push(signature.comment);
+        }
+      }
+    }
+    if (
+      reflection.type?.type === "reflection" &&
+      reflection.type.declaration?.signatures
+    ) {
+      for (const signature of reflection.type.declaration.signatures) {
+        if (signature.comment) {
+          comments.push(signature.comment);
+        }
+      }
+    }
+
+    return comments;
+  }
+
+  /**
+   * 提取注释的完整描述：summary + @description + @remarks 标签（去重）
+   */
+  private static getCommentDescription(comment: Comment): string {
+    const summary = this.getCommentSummary(comment);
+    const descriptionTag = this.extractTagFromComment(comment, "@description") || "";
+    const remarksTag = this.extractTagFromComment(comment, "@remarks") || "";
+    const parts: string[] = [];
+
+    for (const part of [summary, descriptionTag, remarksTag]) {
+      const text = part.trim();
+      if (!text) continue;
+      const duplicated = parts.some(
+        (existing) => existing.includes(text) || text.includes(existing)
+      );
+      if (!duplicated) {
+        parts.push(text);
+      }
+    }
+
+    return parts.join("\n\n");
+  }
+
+  /**
+   * 提取注释的 summary 文本
+   */
+  private static getCommentSummary(comment: Comment): string {
+    return this.joinParts(comment.summary).trim();
+  }
+
+  /**
+   * 查找指定名称的块级标签（兼容带/不带 @ 前缀）
+   */
+  private static findBlockTag(
+    comment: Comment | undefined,
+    tagName: string
+  ): Comment["blockTags"][number] | undefined {
+    if (!comment?.blockTags) return undefined;
+    const normalized = tagName.replace(/^@/, "");
+    return comment.blockTags.find(
+      (tag) => tag.tag === tagName || tag.tag === normalized
+    );
+  }
+
+  /**
+   * 拼接 Typedoc 注释片段为纯文本
+   */
+  private static joinParts(parts: readonly DisplayPartLike[] | undefined): string {
+    if (!Array.isArray(parts)) return "";
+    return parts.map((part) => part?.text ?? "").join("");
   }
 }

@@ -14,7 +14,10 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-URLSearchParamsUtils function
+将请求参数对象转换为 URL 查询字符串
+
+支持数组和基本类型处理，自动进行 URI 组件编码。注意嵌套对象会被转换为字符串形式（如 [object Object]），
+建议使用扁平数据结构。本实现基于 URLSearchParams 标准 API，与 `qs` 等库的嵌套处理机制不同
 
 ## 签名
 
@@ -32,7 +35,7 @@ const URLSearchParamsUtils = (data: object): string
 
 **Type**: `string`
 
-> module:browser/URLSearchParamsUtils
+> 经过 URL 编码的查询字符串（不带问号前缀）
 
 ## 案例1
 

@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-formatMemorySize function
+格式化使用的内存大小
 
 ## 签名
 

@@ -10,7 +10,7 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-FormatBytesOptions interface
+文件大小格式化选项
 
 ## 属性
 

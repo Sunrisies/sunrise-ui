@@ -14,7 +14,13 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-getRelativeTime function
+相对时间描述工具
+
+智能格式化相对时间，支持以下特性：
+- 支持多种时间单位（秒、分、时、天、周、月、年）
+- 支持中英文国际化显示
+- 支持未来时间和过去时间
+- 支持自定义文案
 
 ## 签名
 
@@ -33,7 +39,7 @@ const getRelativeTime = (date: string | number | Date, options?: RelativeTimeOpt
 
 **Type**: `string`
 
-> module:common/date
+> 格式化后的相对时间描述字符串
 
 ## 案例1
 

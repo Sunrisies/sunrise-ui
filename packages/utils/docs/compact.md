@@ -10,25 +10,27 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-compact function
+数组去空
+
+移除数组中的空值（null、undefined、空字符串）
 
 ## 签名
 
 ```typescript
-const compact = (array: T | undefined[]): T[]
+const compact = (array: T | null | undefined[]): T[]
 ```
 
 ## 参数
 
 | 参数 | 类型 | 描述 |
 |-----------|------|-------------|
-| array | `T \| undefined[]` | 待处理的数组 |
+| array | `T \| null \| undefined[]` | 待处理的数组 |
 
 ## 返回值
 
 **Type**: `T[]`
 
-> 移除数组中的空值（null、undefined、空字符串）
+> 去空后的新数组
 
 ## 案例1
 

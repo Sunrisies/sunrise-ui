@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-createAndDownloadFile function
+创建文件并下载
 
 ## 签名
 
@@ -29,15 +29,6 @@ const createAndDownloadFile = (content: string, filename: string, mimeType: stri
 ## 返回值
 
 **Type**: `void`
-
-> ```typescript
-// 下载文本文件
-createAndDownloadFile('Hello, world!', 'hello.txt');
-
-// 下载JSON文件
-const data = { name: 'John', age: 30 };
-createAndDownloadFile(JSON.stringify(data, null, 2), 'data.json', 'application/json');
-```
 
 ## 案例1
 

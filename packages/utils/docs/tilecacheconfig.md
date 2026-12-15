@@ -10,7 +10,7 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-TileCacheConfig interface
+瓦片缓存配置接口
 
 ## 属性
 

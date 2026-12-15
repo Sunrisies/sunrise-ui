@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-isValidDate function
+日期有效性检查
+
+检查日期是否有效
 
 ## 签名
 
@@ -28,7 +30,7 @@ const isValidDate = (date: unknown): boolean
 
 **Type**: `boolean`
 
-> 检查日期是否有效
+> 是否有效
 
 ## 案例1
 

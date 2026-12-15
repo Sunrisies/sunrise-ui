@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-parseDateEnhanced function
+日期解析增强
+
+支持多种格式的日期解析
 
 ## 签名
 
@@ -29,7 +31,7 @@ const parseDateEnhanced = (dateStr: string | number | Date, options: ParseOption
 
 **Type**: `Date`
 
-> 支持多种格式的日期解析
+> 解析后的日期
 
 ## 案例1
 

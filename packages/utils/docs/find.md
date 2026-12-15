@@ -10,12 +10,14 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-find function
+数组查找增强
+
+在数组中查找元素，支持条件查询和返回索引
 
 ## 签名
 
 ```typescript
-const find = (array: T[], condition: T | Partial<T> | (item: T) => boolean): T
+const find = (array: T[], condition: T | Partial<T> | (item: T) => boolean): T | null
 ```
 
 ## 参数
@@ -27,9 +29,9 @@ const find = (array: T[], condition: T | Partial<T> | (item: T) => boolean): T
 
 ## 返回值
 
-**Type**: `T`
+**Type**: `T | null`
 
-> 在数组中查找元素，支持条件查询和返回索引
+> 找到的元素或索引，未找到返回 null 或 -1
 
 ## 案例1
 

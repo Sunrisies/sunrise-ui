@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-pad function
+数组补全
+
+使用指定值补全数组到指定长度
 
 ## 签名
 
@@ -30,7 +32,7 @@ const pad = (array: T[], length: number, value: T): T[]
 
 **Type**: `T[]`
 
-> 使用指定值补全数组到指定长度
+> 补全后的数组
 
 ## 案例1
 

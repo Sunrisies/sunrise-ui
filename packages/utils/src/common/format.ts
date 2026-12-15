@@ -10,6 +10,10 @@ export interface FormatErrorMessages {
   negativeValue?: string;
 }
 
+/**
+ * 文件大小格式化选项
+ * @public
+ */
 export interface FormatBytesOptions {
   /**
    * 进制基数设置

@@ -1,5 +1,5 @@
 import { getCenterLonLat, calculateNewPoints, distanceLngLat } from '../../index'; // 根据实际文件路径修改
-import { vi, describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vitest';
 
 
 describe('distanceLngLat', () => {

@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-truncateDate function
+日期截断
 
 ## 签名
 
@@ -29,7 +29,7 @@ const truncateDate = (date: string | number | Date, precision: "year" | "month" 
 
 **Type**: `Date`
 
-> 将日期截断到指定精度
+> 截断后的日期
 
 ## 案例1
 

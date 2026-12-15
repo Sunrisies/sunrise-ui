@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-flatten function
+数组扁平化
+
+将多维数组转换为一维数组
 
 ## 签名
 
@@ -28,7 +30,7 @@ const flatten = (array: any[]): T[]
 
 **Type**: `T[]`
 
-> 将多维数组转换为一维数组
+> 扁平化后的一维数组
 
 ## 案例1
 

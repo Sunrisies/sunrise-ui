@@ -10,12 +10,12 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-getStorageItem function
+获取本地存储项
 
 ## 签名
 
 ```typescript
-const getStorageItem = (key: string, type: StorageType): T
+const getStorageItem = (key: string, type: StorageType): T | null
 ```
 
 ## 参数
@@ -27,7 +27,7 @@ const getStorageItem = (key: string, type: StorageType): T
 
 ## 返回值
 
-**Type**: `T`
+**Type**: `T | null`
 
 > 存储值，如果不存在或已过期则返回null
 

@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-remove function
+数组删除
+
+删除指定位置的元素
 
 ## 签名
 
@@ -29,7 +31,7 @@ const remove = (array: T[], index: number): T[]
 
 **Type**: `T[]`
 
-> 删除指定位置的元素
+> 删除后的新数组
 
 ## 案例1
 

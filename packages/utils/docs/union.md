@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-union function
+数组并集
+
+计算两个数组的并集（合并并去重）
 
 ## 签名
 
@@ -29,7 +31,7 @@ const union = (array1: T[], array2: T[]): T[]
 
 **Type**: `T[]`
 
-> 计算两个数组的并集（合并并去重）
+> 并集数组
 
 ## 案例1
 

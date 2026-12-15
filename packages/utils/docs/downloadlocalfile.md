@@ -14,7 +14,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-downloadLocalFile function
+下载本地文件
 
 ## 签名
 
@@ -32,8 +32,6 @@ const downloadLocalFile = (file: Blob | File, filename: string): Promise<void>
 ## 返回值
 
 **Type**: `Promise<void>`
-
-> module:browser/downloadLocalFile
 
 ## 案例1
 

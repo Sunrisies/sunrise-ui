@@ -303,7 +303,7 @@ export class Timer {
    * }, 1000);
    * ```
    */
-  start(callback: Function, interval: number): void {
+  start(callback: (...args: any[]) => any, interval: number): void {
     this.intervalId = setInterval(callback, interval);
   }
 

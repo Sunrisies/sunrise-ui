@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-useLocalStore function
+本地存储工具类，基于 IndexedDB 实现
 
 ## 签名
 
@@ -27,5 +27,3 @@ const useLocalStore = (config: Config): UseLocalStoreReturn
 ## 返回值
 
 **Type**: `UseLocalStoreReturn`
-
-> 朝阳

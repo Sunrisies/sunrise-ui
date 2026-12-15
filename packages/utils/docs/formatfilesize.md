@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-formatFileSize function
+格式化文件大小
 
 ## 签名
 

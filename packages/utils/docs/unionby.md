@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-unionBy function
+数组并集（深度）
+
+深度比较并集，适用于对象数组
 
 ## 签名
 
@@ -30,7 +32,7 @@ const unionBy = (array1: T[], array2: T[], key?: keyof T): T[]
 
 **Type**: `T[]`
 
-> 深度比较并集，适用于对象数组
+> 并集数组
 
 ## 案例1
 

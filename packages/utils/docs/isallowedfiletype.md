@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-isAllowedFileType function
+检查文件类型是否在允许的类型列表中
 
 ## 签名
 

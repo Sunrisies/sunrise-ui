@@ -16,6 +16,56 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./common": {
+      "import": {
+        "types": "./dist/common.d.mts",
+        "default": "./dist/common.mjs"
+      },
+      "require": {
+        "types": "./dist/common.d.cts",
+        "default": "./dist/common.cjs"
+      }
+    },
+    "./browser": {
+      "import": {
+        "types": "./dist/browser.d.mts",
+        "default": "./dist/browser.mjs"
+      },
+      "require": {
+        "types": "./dist/browser.d.cts",
+        "default": "./dist/browser.cjs"
+      }
+    },
+    "./map": {
+      "import": {
+        "types": "./dist/map.d.mts",
+        "default": "./dist/map.mjs"
+      },
+      "require": {
+        "types": "./dist/map.d.cts",
+        "default": "./dist/map.cjs"
+      }
+    },
+    "./local-store": {
+      "import": {
+        "types": "./dist/local-store.d.mts",
+        "default": "./dist/local-store.mjs"
+      },
+      "require": {
+        "types": "./dist/local-store.d.cts",
+        "default": "./dist/local-store.cjs"
+      }
+    },
+    "./tile-cache": {
+      "import": {
+        "types": "./dist/tile-cache.d.mts",
+        "default": "./dist/tile-cache.mjs"
+      },
+      "require": {
+        "types": "./dist/tile-cache.d.cts",
+        "default": "./dist/tile-cache.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "type": "module",
@@ -27,7 +77,7 @@
   "scripts": {
     "push": "node ../../scripts/publish.cjs",
     "prepublishOnly": "pnpm run tsc && pnpm run test && pnpm run build",
-    "tsc": "tsc --noEmit",
+    "tsc": "tsc --noEmit && tsc --noEmit -p tsconfig.spec.json",
     "dev": "tsdown --watch",
     "build": "tsdown",
     "dev:tsc": "tsc --noEmit --watch",
@@ -41,7 +91,9 @@
     "coverage": "vitest run --coverage",
     "ui": "vitest --ui",
     "typedoc": "typedoc",
-    "clear": "node -e \"for (const p of ['dist','node_modules']) require('fs').rmSync(p,{recursive:true,force:true})\""
+    "clear": "node -e \"for (const p of ['dist','node_modules']) require('fs').rmSync(p,{recursive:true,force:true})\"",
+    "lint": "eslint src",
+    "tsc:spec": "tsc --noEmit -p tsconfig.spec.json"
   },
   "repository": {
     "directory": "packages/utils",
@@ -69,7 +121,6 @@
     "cross-spawn": "^7.0.3",
     "cz-git": "^1.11.0",
     "eslint": "^9.16.0",
-    "eslint-plugin-tsdoc": "^0.4.0",
     "happy-dom": "^17.4.4",
     "tsdown": "^0.22.14",
     "typedoc": "^0.28.4",

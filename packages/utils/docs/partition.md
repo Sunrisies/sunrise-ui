@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-partition function
+数组分区
+
+根据条件将数组分成两个数组
 
 ## 签名
 
@@ -29,7 +31,7 @@ const partition = (array: T[], predicate: (item: T) => boolean): tuple
 
 **Type**: `tuple`
 
-> 根据条件将数组分成两个数组
+> [满足条件的数组, 不满足条件的数组]
 
 ## 案例1
 

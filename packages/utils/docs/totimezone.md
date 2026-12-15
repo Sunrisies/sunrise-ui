@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-toTimezone function
+时区处理
+
+将日期转换到指定时区
 
 ## 签名
 
@@ -29,7 +31,7 @@ const toTimezone = (date: string | number | Date, options: TimezoneOptions): str
 
 **Type**: `string | Date`
 
-> 将日期转换到指定时区
+> 转换后的日期（或字符串）
 
 ## 案例1
 

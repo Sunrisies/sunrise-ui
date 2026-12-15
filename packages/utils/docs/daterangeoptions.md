@@ -10,7 +10,7 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-DateRangeOptions interface
+日期范围配置
 
 ## 属性
 

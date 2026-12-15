@@ -13,7 +13,9 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-ActivityMonitorState interface
+活动监控器状态接口
+
+用于跟踪和监控活动状态的接口，包含活动状态、剩余时间和已运行时间等信息
 
 ## 属性
 

@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-getPasswordStrength function
+检查是否为有效的密码强度
 
 ## 签名
 

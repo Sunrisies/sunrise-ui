@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-isValidEmail function
+检查是否为有效的电子邮件地址
 
 ## 签名
 

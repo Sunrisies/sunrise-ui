@@ -448,17 +448,16 @@ describe('convertTime', () => {
   // ─── 错误输入 ───
 
   test('非数字输入抛错', () => {
-    // @ts-ignore
+    // @ts-expect-error 测试错误输入
     expect(() => convertTime('60')).toThrowError('参数必须为有效数字');
   });
 
   test('NaN 输入抛错', () => {
-    // @ts-ignore
     expect(() => convertTime(NaN)).toThrowError();
   });
 
   test('undefined 输入抛错', () => {
-    // @ts-ignore
+    // @ts-expect-error 测试错误输入
     expect(() => convertTime(undefined)).toThrowError();
   });
 

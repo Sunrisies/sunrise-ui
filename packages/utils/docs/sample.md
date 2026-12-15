@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-sample function
+数组抽样
+
+从数组中随机抽取指定数量的元素
 
 ## 签名
 
@@ -29,7 +31,7 @@ const sample = (array: T[], size: number): T[]
 
 **Type**: `T[]`
 
-> 从数组中随机抽取指定数量的元素
+> 抽样结果数组
 
 ## 案例1
 

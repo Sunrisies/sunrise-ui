@@ -31,7 +31,11 @@
  * deepEqual(null, undefined); // false
  * ```
  */
-export function deepEqual(obj1: any, obj2: any): boolean {
+export function deepEqual(obj1: unknown, obj2: unknown): boolean {
+  return deepEqualValue(obj1, obj2);
+}
+
+function deepEqualValue(obj1: any, obj2: any): boolean {
   // 处理严格相等的情况
   if (obj1 === obj2) {
     return true;
@@ -175,7 +179,16 @@ export function deepEqual(obj1: any, obj2: any): boolean {
  * // }
  * ```
  */
-export function getObjectDiff(obj1: any, obj2: any): {
+export function getObjectDiff(obj1: unknown, obj2: unknown): {
+  added: string[];
+  removed: string[];
+  changed: string[];
+  unchanged: string[];
+} {
+  return getObjectDiffValue(obj1, obj2);
+}
+
+function getObjectDiffValue(obj1: any, obj2: any): {
   added: string[];
   removed: string[];
   changed: string[];

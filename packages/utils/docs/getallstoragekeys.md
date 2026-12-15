@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-getAllStorageKeys function
+获取所有存储键
 
 ## 签名
 

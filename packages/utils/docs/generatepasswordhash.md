@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-generatePasswordHash function
+生成密码哈希（使用PBKDF2）
 
 ## 签名
 

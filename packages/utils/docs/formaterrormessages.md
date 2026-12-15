@@ -13,7 +13,7 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-FormatErrorMessages interface
+错误信息本地化配置
 
 ## 属性
 

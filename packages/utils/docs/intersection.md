@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-intersection function
+数组交集
+
+计算两个数组的交集（同时存在于两个数组中的元素）
 
 ## 签名
 
@@ -29,7 +31,7 @@ const intersection = (array1: T[], array2: T[]): T[]
 
 **Type**: `T[]`
 
-> 计算两个数组的交集（同时存在于两个数组中的元素）
+> 交集数组
 
 ## 案例1
 

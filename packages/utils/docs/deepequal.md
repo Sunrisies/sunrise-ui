@@ -14,26 +14,28 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-deepEqual function
+深度比较两个对象是否相等
+
+递归比较两个对象的所有属性和嵌套对象，判断它们是否完全相等
 
 ## 签名
 
 ```typescript
-const deepEqual = (obj1: any, obj2: any): boolean
+const deepEqual = (obj1: unknown, obj2: unknown): boolean
 ```
 
 ## 参数
 
 | 参数 | 类型 | 描述 |
 |-----------|------|-------------|
-| obj1 | `any` | 第一个要比较的对象 |
-| obj2 | `any` | 第二个要比较的对象 |
+| obj1 | `unknown` | 第一个要比较的对象 |
+| obj2 | `unknown` | 第二个要比较的对象 |
 
 ## 返回值
 
 **Type**: `boolean`
 
-> 递归比较两个对象的所有属性和嵌套对象，判断它们是否完全相等
+> 如果两个对象深度相等则返回true，否则返回false
 
 ## 案例1
 

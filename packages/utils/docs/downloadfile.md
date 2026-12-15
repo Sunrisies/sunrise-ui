@@ -14,7 +14,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-downloadFile function
+从指定 URL 下载文件并保存到本地
 
 ## 签名
 
@@ -32,8 +32,6 @@ const downloadFile = (url: string, filename: string): Promise<void>
 ## 返回值
 
 **Type**: `Promise<void>`
-
-> module:browser/downloadFile
 
 ## 案例1
 

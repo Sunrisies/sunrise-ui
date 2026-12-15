@@ -14,7 +14,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-isBrowser function
+检查是否在浏览器环境中运行
+
+使用detectEnvironment()来判断当前环境是否为浏览器
 
 ## 签名
 
@@ -26,7 +28,7 @@ const isBrowser = (): boolean
 
 **Type**: `boolean`
 
-> 检查是否在浏览器环境中运行
+> 如果当前在浏览器环境中返回true，否则返回false
 
 ## 案例1
 

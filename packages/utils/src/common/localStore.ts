@@ -6,13 +6,25 @@ import Dexie, { type EntityTable } from "dexie";
  */
 export type CacheValue = Blob | ArrayBuffer | ImageBitmap;
 
+/**
+ * 本地缓存记录
+ * @public
+ */
 export interface Cache {
+  /** 缓存值 */
   value: CacheValue | null;
+  /** 缓存键 */
   key: string;
+  /** 自增主键 */
   id?: number;
 }
 
+/**
+ * 本地存储配置
+ * @public
+ */
 export interface Config {
+  /** IndexedDB 数据库名称 */
   dbName: string;
 }
 

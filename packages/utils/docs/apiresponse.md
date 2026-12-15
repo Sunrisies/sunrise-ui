@@ -10,12 +10,12 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-ApiResponse interface
+统一接口响应结构
 
 ## 属性
 
 | Property | 类型 | 描述 |
 |----------|------|-------------|
-| code | `number` |  |
-| data | `T` |  |
-| message | `string` |  |
+| code | `number` | 业务状态码 |
+| data | `T` | 业务数据 |
+| message | `string` | 提示信息 |

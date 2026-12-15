@@ -14,7 +14,10 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-createActivityMonitor function
+活动监控器
+
+用于监控用户活动状态，可以设置超时时间和各种回调函数。
+支持自动启动、暂停恢复等功能，适用于会话超时、屏保等场景。
 
 ## 签名
 
@@ -31,9 +34,6 @@ const createActivityMonitor = (options: ActivityMonitorOptions): ActivityMonitor
 ## 返回值
 
 **Type**: `ActivityMonitorController`
-
-> 用于监控用户活动状态，可以设置超时时间和各种回调函数。
-支持自动启动、暂停恢复等功能，适用于会话超时、屏保等场景。
 
 ## 案例1
 

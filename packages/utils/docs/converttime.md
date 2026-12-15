@@ -14,7 +14,10 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-convertTime function
+将秒数转换为易读的时长字符串
+
+支持从秒到天的单位转换，自动选择最合适的单位组合
+注意：超过24小时会显示天数，超过60分钟显示小时，以此类推
 
 ## 签名
 
@@ -33,7 +36,7 @@ const convertTime = (duration: number, type: "en" | "zh"): string
 
 **Type**: `string`
 
-> 转换时长
+> 格式化后的时长字符串（示例：3 天 2 时 5 分 / 46 秒）
 
 ## 案例1
 

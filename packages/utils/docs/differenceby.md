@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-differenceBy function
+数组差异（深度）
+
+深度比较差异，适用于对象数组
 
 ## 签名
 
@@ -30,7 +32,7 @@ const differenceBy = (array1: T[], array2: T[], key?: keyof T): T[]
 
 **Type**: `T[]`
 
-> 深度比较差异，适用于对象数组
+> 差集数组
 
 ## 案例1
 

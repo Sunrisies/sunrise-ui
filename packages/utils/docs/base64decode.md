@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-base64Decode function
+Base64 解码
 
 ## 签名
 

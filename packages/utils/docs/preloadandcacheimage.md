@@ -14,7 +14,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-preloadAndCacheImage function
+预加载并缓存图片资源。
 
 ## 签名
 
@@ -32,7 +32,7 @@ const preloadAndCacheImage = (imageUrl: string): Promise<HTMLImageElement>
 
 **Type**: `Promise<HTMLImageElement>`
 
-> module:browser/preloadAndCacheImage
+> 返回一个Promise，该Promise在图片加载完成后解析为一个包含HTMLImageElement对象
 
 ## 案例1
 

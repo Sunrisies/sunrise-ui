@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-intersectionBy function
+数组交集（深度）
+
+深度比较交集，适用于对象数组
 
 ## 签名
 
@@ -30,7 +32,7 @@ const intersectionBy = (array1: T[], array2: T[], key?: keyof T): T[]
 
 **Type**: `T[]`
 
-> 深度比较交集，适用于对象数组
+> 交集数组
 
 ## 案例1
 

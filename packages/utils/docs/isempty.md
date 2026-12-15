@@ -10,19 +10,19 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-isEmpty function
+检查字符串是否为空或仅包含空白字符
 
 ## 签名
 
 ```typescript
-const isEmpty = (str: string | undefined): boolean
+const isEmpty = (str: string | null | undefined): boolean
 ```
 
 ## 参数
 
 | 参数 | 类型 | 描述 |
 |-----------|------|-------------|
-| str | `string \| undefined` | 待检查的字符串 |
+| str | `string \| null \| undefined` | 待检查的字符串 |
 
 ## 返回值
 

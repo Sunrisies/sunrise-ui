@@ -14,12 +14,14 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-out_of_china function
+判断坐标是否在中国境外
+
+根据中国边界范围判断坐标是否在境外
 
 ## 签名
 
 ```typescript
-const out_of_china = (lng: number, lat: number): Boolean
+const out_of_china = (lng: number, lat: number): boolean
 ```
 
 ## 参数
@@ -31,9 +33,9 @@ const out_of_china = (lng: number, lat: number): Boolean
 
 ## 返回值
 
-**Type**: `Boolean`
+**Type**: `boolean`
 
-> 根据中国边界范围判断坐标是否在境外
+> 是否在境外（true表示境外坐标，不进行转换）
 
 ## 案例1
 

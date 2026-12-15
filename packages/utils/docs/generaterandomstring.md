@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-generateRandomString function
+生成随机字符串
 
 ## 签名
 

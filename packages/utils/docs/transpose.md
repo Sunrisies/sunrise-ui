@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-transpose function
+数组转置
+
+将二维数组的行列互换
 
 ## 签名
 
@@ -28,7 +30,7 @@ const transpose = (matrix: T[][]): T[][]
 
 **Type**: `T[][]`
 
-> 将二维数组的行列互换
+> 转置后的二维数组
 
 ## 案例1
 

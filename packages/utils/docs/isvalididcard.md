@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-isValidIdCard function
+检查是否为有效的身份证号码（中国大陆）
 
 ## 签名
 

@@ -13,7 +13,9 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-ActivityMonitorOptions interface
+活动监控器配置选项接口
+
+用于配置活动监控器的行为，包括超时设置、回调函数和自动控制选项
 
 ## 属性
 

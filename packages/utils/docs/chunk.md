@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-chunk function
+数组分块
+
+将数组分割成指定大小的多个子数组
 
 ## 签名
 
@@ -29,7 +31,7 @@ const chunk = (array: T[], size: number): T[][]
 
 **Type**: `T[][]`
 
-> 将数组分割成指定大小的多个子数组
+> 分块后的二维数组
 
 ## 案例1
 

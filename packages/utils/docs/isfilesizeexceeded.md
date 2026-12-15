@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-isFileSizeExceeded function
+检查文件大小是否超过限制
 
 ## 签名
 

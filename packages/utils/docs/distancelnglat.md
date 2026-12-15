@@ -14,7 +14,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-distanceLngLat function
+计算两个经纬度点之间的距离和中心点坐标
+
+使用球面距离公式（Haversine公式）计算两点间距离，并计算中心点坐标
 
 ## 签名
 
@@ -35,7 +37,7 @@ const distanceLngLat = (lat1: number, lon1: number, lat2: number, lon2: number):
 
 **Type**: `Point`
 
-> 使用球面距离公式（Haversine公式）计算两点间距离，并计算中心点坐标
+> 包含中心点坐标和距离的对象
 
 ## 案例1
 

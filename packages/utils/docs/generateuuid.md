@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-generateUUID function
+生成UUID v4
 
 ## 签名
 

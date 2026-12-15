@@ -10,7 +10,7 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-RequestConfig interface
+HTTP 请求配置
 
 ## 属性
 
@@ -29,5 +29,5 @@ RequestConfig interface
 | redirect | `RequestRedirect` | A string indicating whether request follows redirects, results in an error upon encountering a redirect, or returns the redirect (in an opaque fashion). Sets request's redirect. |
 | referrer | `string` | A string whose value is a same-origin URL, "about:client", or the empty string, to set request's referrer. |
 | referrerPolicy | `ReferrerPolicy` | A referrer policy to set request's referrerPolicy. |
-| signal | `AbortSignal` | An AbortSignal to set request's signal. |
-| window | `` | Can only be null. Used to disassociate request from any Window. |
+| signal | `AbortSignal \| null` | An AbortSignal to set request's signal. |
+| window | `null` | Can only be null. Used to disassociate request from any Window. |

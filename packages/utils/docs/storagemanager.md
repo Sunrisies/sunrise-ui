@@ -11,7 +11,7 @@ sidebar: "auto"
 
 ## 概述
 
-StorageManager class
+存储管理类，提供面向对象的存储操作方式
 
 ## Constructor
 
@@ -34,7 +34,7 @@ function clear(): void
 - 获取存储项
 
 ```typescript
-function get(key: string): T
+function get(key: string): T | null
 ```
 
 ### keys

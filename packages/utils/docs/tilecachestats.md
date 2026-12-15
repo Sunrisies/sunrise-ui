@@ -10,7 +10,7 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-TileCacheStats interface
+瓦片缓存统计信息
 
 ## 属性
 

@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-removeStorageItem function
+删除本地存储项
 
 ## 签名
 
@@ -28,11 +28,6 @@ const removeStorageItem = (key: string, type: StorageType): void
 ## 返回值
 
 **Type**: `void`
-
-> ```typescript
-removeStorageItem('username');
-removeStorageItem('tempData', StorageType.Session);
-```
 
 ## 案例1
 

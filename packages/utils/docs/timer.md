@@ -15,7 +15,10 @@ sidebar: "auto"
 
 ## 概述
 
-Timer class
+定时器控制器
+
+提供定时任务管理能力，支持设置任意间隔时间的周期性回调。
+基于浏览器原生 setInterval 实现，使用后需手动调用停止方法释放资源
 
 ## Constructor
 
@@ -30,7 +33,7 @@ new Timer()
 - 启动定时任务
 
 ```typescript
-function start(callback: Function, interval: number): void
+function start(callback: (args: any[]) => any, interval: number): void
 ```
 
 ### stop

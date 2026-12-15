@@ -14,7 +14,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-preloadAndCacheImages function
+预加载并缓存一组图片资源。
 
 ## 签名
 

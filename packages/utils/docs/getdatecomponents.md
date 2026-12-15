@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-getDateComponents function
+获取日期组件
+
+获取日期的各个组成部分
 
 ## 签名
 
@@ -28,7 +30,7 @@ const getDateComponents = (date: string | number | Date): DateComponents
 
 **Type**: `DateComponents`
 
-> 获取日期的各个组成部分
+> 日期组件对象
 
 ## 案例1
 

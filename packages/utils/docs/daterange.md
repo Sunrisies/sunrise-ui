@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-dateRange function
+日期范围生成
+
+生成两个日期之间的日期数组
 
 ## 签名
 
@@ -30,7 +32,7 @@ const dateRange = (start: string | number | Date, end: string | number | Date, o
 
 **Type**: `Date[]`
 
-> 生成两个日期之间的日期数组
+> 日期数组
 
 ## 案例1
 

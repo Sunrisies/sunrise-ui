@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-getFileExtension function
+获取文件扩展名
 
 ## 签名
 

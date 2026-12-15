@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { DataTable, type Column } from 'sunrise-ui-plus'
 
 // 定义数据类型
@@ -41,7 +41,7 @@ export function DataTableDemo() {
       title: "姓名",
       dataIndex: "name",
       key: "name",
-      render: (text) => <strong>{ text }</strong>,
+      render: (text: string) => <strong>{ text }</strong>,
     },
     {
       title: "年龄",
@@ -49,7 +49,7 @@ export function DataTableDemo() {
       key: "age",
       width: 100,
       align: "center",
-      render: (age) => `${age}岁`,
+      render: (age: number) => `${age}岁`,
     },
     {
       title: "地址",
@@ -60,7 +60,7 @@ export function DataTableDemo() {
       title: "标签",
       dataIndex: "tags",
       key: "tags",
-      render: (tags) => (
+      render: (tags: string[]) => (
         <div className="flex gap-1 flex-wrap">
           { tags.map((tag, index) => (
             <span key={ index } className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
@@ -76,7 +76,7 @@ export function DataTableDemo() {
       key: "status",
       width: 120,
       align: "center",
-      render: (status) => {
+      render: (status: DataType["status"]) => {
         const statusMap = {
           active: { text: "活跃", color: "bg-green-100 text-green-800" },
           inactive: { text: "非活跃", color: "bg-gray-100 text-gray-800" },

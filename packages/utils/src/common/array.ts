@@ -172,12 +172,16 @@ export function union<T>(array1: T[], array2: T[]): T[] {
  */
 export function sortBy<T>(
   array: T[],
-  comparator:
+  comparator?:
     | ((a: T, b: T) => number)
     | keyof T
     | Array<{ field: keyof T; order?: "asc" | "desc" }>
 ): T[] {
   const copy = [...array];
+
+  if (comparator === undefined) {
+    return copy.sort((a, b) => (a > b ? 1 : a < b ? -1 : 0));
+  }
 
   if (typeof comparator === "function") {
     return copy.sort(comparator);

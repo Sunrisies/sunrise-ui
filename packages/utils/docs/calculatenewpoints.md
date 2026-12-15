@@ -14,7 +14,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-calculateNewPoints function
+计算以给定点为中心，在四个方向扩展指定距离的新坐标点
+
+使用球面三角学计算以中心点为原点，在正东、正南、正西、正北四个方向上指定距离处的坐标点
 
 ## 签名
 
@@ -32,7 +34,7 @@ const calculateNewPoints = (centerPoint: Point): tuple[]
 
 **Type**: `tuple[]`
 
-> 使用球面三角学计算以中心点为原点，在正东、正南、正西、正北四个方向上指定距离处的坐标点
+> 四个新点的经纬度坐标数组，按顺时针方向（东、南、西、北）排列
 
 ## 案例1
 

@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-slice function
+数组切片
+
+对数组进行安全切片，支持负索引和范围验证
 
 ## 签名
 
@@ -30,7 +32,7 @@ const slice = (array: T[], start?: number, end?: number): T[]
 
 **Type**: `T[]`
 
-> 对数组进行安全切片，支持负索引和范围验证
+> 切片后的数组
 
 ## 案例1
 

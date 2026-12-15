@@ -10,7 +10,7 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-WorkdayOptions interface
+工作日计算配置
 
 ## 属性
 

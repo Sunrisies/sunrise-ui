@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-move function
+数组移动
+
+将数组中的元素从一个位置移动到另一个位置
 
 ## 签名
 
@@ -30,7 +32,7 @@ const move = (array: T[], from: number, to: number): T[]
 
 **Type**: `T[]`
 
-> 将数组中的元素从一个位置移动到另一个位置
+> 移动后的新数组
 
 ## 案例1
 

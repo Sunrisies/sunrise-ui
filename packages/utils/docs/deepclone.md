@@ -14,7 +14,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-deepClone function
+深度克隆对象
+
+创建一个对象的深拷贝，包括所有嵌套对象和数组
 
 ## 签名
 
@@ -32,7 +34,7 @@ const deepClone = (obj: T): T
 
 **Type**: `T`
 
-> 创建一个对象的深拷贝，包括所有嵌套对象和数组
+> 克隆后的新对象
 
 ## 案例1
 

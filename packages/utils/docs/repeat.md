@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-repeat function
+数组重复
+
+重复数组元素指定次数
 
 ## 签名
 
@@ -29,7 +31,7 @@ const repeat = (array: T[], times: number): T[]
 
 **Type**: `T[]`
 
-> 重复数组元素指定次数
+> 重复后的数组
 
 ## 案例1
 

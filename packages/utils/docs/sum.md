@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-sum function
+数组求和
+
+计算数组中所有数字的总和
 
 ## 签名
 
@@ -28,7 +30,7 @@ const sum = (array: number[]): number
 
 **Type**: `number`
 
-> 计算数组中所有数字的总和
+> 总和
 
 ## 案例1
 

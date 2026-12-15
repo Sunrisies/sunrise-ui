@@ -213,7 +213,7 @@ describe("deepClone", () => {
 
   // 数组克隆测试
   it("应正确克隆数组并保持独立性", () => {
-    const original = [1, 2, [3, 4]];
+    const original: [number, number, number[]] = [1, 2, [3, 4]];
     const cloned = deepClone(original);
 
     expect(cloned).toEqual(original);
@@ -248,7 +248,7 @@ describe("deepClone", () => {
 
   // Map对象测试
   it("应正确克隆Map对象并保持独立性", () => {
-    const original = new Map([
+    const original = new Map<string, number | { c: number }>([
       ["a", 1],
       ["b", { c: 2 }],
     ]);

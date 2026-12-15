@@ -14,7 +14,11 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-genRandStr function
+生成随机字符串工具函数
+
+根据输入参数的类型和值生成随机字符串或返回错误
+
+必须是大于0的数字，其他类型或值将返回错误
 
 ## 签名
 
@@ -32,7 +36,7 @@ const genRandStr = (length: T): GenRandStrResult<T>
 
 **Type**: `GenRandStrResult<T>`
 
-> 根据输入参数的类型和值生成随机字符串或返回错误
+> 根据输入类型返回结果
 
 ## 案例1
 

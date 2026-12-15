@@ -14,8 +14,6 @@
  * 注意：转换算法基于国家测绘局公开的偏移参数，不可用于高精度测绘场景
  */
 
-/** 圆周率转换系数 */
-const x_PI = (3.14159265358979324 * 3000.0) / 180.0;
 /** 标准圆周率 */
 const PI = 3.1415926535897932384626;
 /** WGS84椭球长半轴 */
@@ -79,7 +77,7 @@ function validateCoordinates(min: number, max: number) {
  * out_of_china(116.4074, 39.9042) // false
  * ```
  */
-export function out_of_china(lng: number, lat: number):Boolean {
+export function out_of_china(lng: number, lat: number): boolean {
   return (
     lng < 72.004 || lng > 137.8347 || lat < 0.8293 || lat > 55.8271 || false
   );

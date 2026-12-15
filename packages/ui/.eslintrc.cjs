@@ -14,6 +14,7 @@ module.exports = {
     },
   },
   rules: {
-    // 这里可以添加自定义规则
+    // TypeScript 类型签名中的参数名无需参与 unused-vars 检查
+    'no-unused-vars': ['error', { args: 'none', varsIgnorePattern: '^_' }],
   },
 }

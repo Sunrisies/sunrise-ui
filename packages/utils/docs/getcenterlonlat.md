@@ -14,7 +14,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-getCenterLonLat function
+计算两个经纬度之间的中心经纬度。
 
 ## 签名
 
@@ -35,7 +35,7 @@ const getCenterLonLat = (oneLon: number, oneLat: number, twoLon: number, twoLat:
 
 **Type**: `tuple`
 
-> module:map/getCenterLonLat
+> 中心点的经纬度数组 [经度, 纬度]
 
 ## 案例1
 

@@ -14,7 +14,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-ensureEnvironment function
+确保代码在特定环境中运行
+
+用于环境检查，如果当前环境不符合要求则抛出错误
 
 ## 签名
 
@@ -32,8 +34,6 @@ const ensureEnvironment = (env: RuntimeEnvironment, feature: string): void
 ## 返回值
 
 **Type**: `void`
-
-> 用于环境检查，如果当前环境不符合要求则抛出错误
 
 ## 案例1
 

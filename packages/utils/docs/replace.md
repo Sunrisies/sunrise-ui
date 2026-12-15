@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-replace function
+数组替换
+
+替换数组中指定位置的元素
 
 ## 签名
 
@@ -30,7 +32,7 @@ const replace = (array: T[], index: number, newValue: T): T[]
 
 **Type**: `T[]`
 
-> 替换数组中指定位置的元素
+> 替换后的新数组
 
 ## 案例1
 

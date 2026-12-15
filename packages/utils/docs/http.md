@@ -15,7 +15,9 @@ sidebar: "auto"
 
 ## 概述
 
-Http class
+可配置的 HTTP 客户端实例
+
+封装了常见的 HTTP 请求方法，支持自动拼接基础 URL 和请求配置
 
 ## Constructor
 

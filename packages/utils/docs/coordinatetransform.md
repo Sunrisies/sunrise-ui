@@ -15,7 +15,9 @@ sidebar: "auto"
 
 ## 概述
 
-CoordinateTransform class
+坐标系转换工具类
+
+提供WGS84和GCJ02坐标系之间的转换功能
 
 ## Constructor
 

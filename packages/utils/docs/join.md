@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-join function
+数组分隔
+
+使用分隔符将数组元素连接成字符串
 
 ## 签名
 
@@ -29,7 +31,7 @@ const join = (array: T[], separator: string): string
 
 **Type**: `string`
 
-> 使用分隔符将数组元素连接成字符串
+> 连接后的字符串
 
 ## 案例1
 

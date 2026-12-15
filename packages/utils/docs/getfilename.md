@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-getFileName function
+获取文件名（不包含扩展名）
 
 ## 签名
 

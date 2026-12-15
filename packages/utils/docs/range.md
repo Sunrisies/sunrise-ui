@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-range function
+数组范围
+
+生成指定范围的数字数组
 
 ## 签名
 
@@ -30,7 +32,7 @@ const range = (start: number, end: number, step: number): number[]
 
 **Type**: `number[]`
 
-> 生成指定范围的数字数组
+> 数字数组
 
 ## 案例1
 

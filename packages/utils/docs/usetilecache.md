@@ -14,7 +14,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-useTileCache function
+瓦片缓存工具类，用于缓存地图瓦片资源
 
 ## 签名
 
@@ -31,5 +31,3 @@ const useTileCache = (config: TileCacheConfig): TileCacheReturn
 ## 返回值
 
 **Type**: `TileCacheReturn`
-
-> 朝阳

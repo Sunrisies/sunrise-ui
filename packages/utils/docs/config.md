@@ -10,10 +10,10 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-Config interface
+本地存储配置
 
 ## 属性
 
 | Property | 类型 | 描述 |
 |----------|------|-------------|
-| dbName | `string` |  |
+| dbName | `string` | IndexedDB 数据库名称 |

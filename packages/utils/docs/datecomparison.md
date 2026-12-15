@@ -10,7 +10,7 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-DateComparison interface
+日期比较结果类型
 
 ## 属性
 

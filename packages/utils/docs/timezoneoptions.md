@@ -10,7 +10,7 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-TimezoneOptions interface
+时区配置
 
 ## 属性
 

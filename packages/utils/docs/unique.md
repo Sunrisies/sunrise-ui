@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-unique function
+数组去重
+
+移除数组中的重复元素，支持基本类型和对象引用
 
 ## 签名
 
@@ -28,7 +30,7 @@ const unique = (array: T[]): T[]
 
 **Type**: `T[]`
 
-> 移除数组中的重复元素，支持基本类型和对象引用
+> 去重后的新数组
 
 ## 案例1
 

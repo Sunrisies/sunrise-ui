@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-addWorkdays function
+工作日计算
+
+计算从指定日期开始的N个工作日后的日期
 
 ## 签名
 
@@ -30,7 +32,7 @@ const addWorkdays = (startDate: string | number | Date, workdays: number, option
 
 **Type**: `Date`
 
-> 计算从指定日期开始的N个工作日后的日期
+> 目标日期
 
 ## 案例1
 

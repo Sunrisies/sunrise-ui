@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-groupBy function
+数组分组
+
+根据指定的键或回调函数对数组元素进行分组
 
 ## 签名
 
@@ -29,7 +31,7 @@ const groupBy = (array: T[], keyOrFn: keyof T | (item: T) => string | number): R
 
 **Type**: `Record<string, T[]>`
 
-> 根据指定的键或回调函数对数组元素进行分组
+> 分组后的对象，键为分组标识，值为对应元素数组
 
 ## 案例1
 

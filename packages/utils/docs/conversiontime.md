@@ -14,7 +14,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-conversionTime function
+时间戳转换为日期字符串
 
 ## 签名
 
@@ -32,7 +32,7 @@ const conversionTime = (time: number): string
 
 **Type**: `string`
 
-> 转换时间戳
+> 格式化的日期字符串，格式为 'YYYY年M月D日H时M分'（不补零）
 
 ## 案例1
 

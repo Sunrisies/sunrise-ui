@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-isValidIp function
+检查是否为有效的IP地址
 
 ## 签名
 

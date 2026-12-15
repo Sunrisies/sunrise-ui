@@ -333,7 +333,7 @@ export class VitePressRenderer {
 
       signature.parameters.forEach((param) => {
         const type = this.renderType(param.type);
-        const description = param.comment?.summary[0].text || "";
+        const description = this.getCommentSummaryText(param.comment);
         lines.push(`| ${this.escapeCell(param.name)} | \`${this.escapeCell(type)}\` | ${this.escapeCell(this.escapeText(description))} |`);
       });
       lines.push("");
@@ -345,8 +345,12 @@ export class VitePressRenderer {
       lines.push(`**Type**: \`${this.renderType(signature.type)}\``);
       lines.push("");
 
-      if (signature.comment?.blockTags?.length) {
-        lines.push(`> ${this.escapeText(signature.comment.blockTags[0].content[0].text)}`);
+      const returnsText = this.getBlockTagText(signature.comment, [
+        "@returns",
+        "@return",
+      ]);
+      if (returnsText) {
+        lines.push(`> ${this.escapeText(returnsText)}`);
         lines.push("");
       }
     }
@@ -609,6 +613,46 @@ export class VitePressRenderer {
       .trim();
   }
 
+  private getCommentSummaryText(comment: unknown): string {
+    const summary = (
+      comment as { summary?: Array<{ text?: string }> } | undefined
+    )?.summary;
+    if (!Array.isArray(summary)) return "";
+    return summary.map((part) => part?.text ?? "").join("").trim();
+  }
+
+  private getBlockTagText(
+    comment: unknown,
+    tagNames: string[]
+  ): string {
+    const blockTags = (
+      comment as
+        | {
+            blockTags?: Array<{
+              tag: string;
+              content?: Array<{ text?: string }>;
+            }>;
+          }
+        | undefined
+    )?.blockTags;
+    if (!Array.isArray(blockTags)) return "";
+
+    for (const name of tagNames) {
+      const normalized = name.replace(/^@/, "");
+      const tag = blockTags.find(
+        (item) => item.tag === name || item.tag === normalized
+      );
+      if (tag) {
+        const text = (tag.content ?? [])
+          .map((part) => part?.text ?? "")
+          .join("")
+          .trim();
+        if (text) return text;
+      }
+    }
+    return "";
+  }
+
   private escapeText(value: unknown): string {
     return String(value ?? "")
       .replace(/&/g, "&amp;")
@@ -651,7 +695,11 @@ export class VitePressRenderer {
       case "intersection":
         return type.types.map((t: Models.Type) => this.renderType(t)).join(" & ");
       case "literal":
-        return typeof type.value === "string" ? `"${type.value}"` : type.value;
+        if (type.value === null) return "null";
+        if (type.value === undefined) return "undefined";
+        return typeof type.value === "string"
+          ? `"${type.value}"`
+          : String(type.value);
       case "reflection":
         // 处理函数类型
         if (type.declaration?.signatures) {

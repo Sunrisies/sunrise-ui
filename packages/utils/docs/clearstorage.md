@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-clearStorage function
+清空本地存储
 
 ## 签名
 
@@ -27,11 +27,6 @@ const clearStorage = (type: StorageType): void
 ## 返回值
 
 **Type**: `void`
-
-> ```typescript
-clearStorage(); // 清空localStorage
-clearStorage(StorageType.Session); // 清空sessionStorage
-```
 
 ## 案例1
 

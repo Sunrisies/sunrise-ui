@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-getStorageSize function
+获取存储大小（字节）
 
 ## 签名
 

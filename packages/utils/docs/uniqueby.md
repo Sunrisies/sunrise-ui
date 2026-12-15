@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-uniqueBy function
+数组去重（深度）
+
+深度比较去重，适用于对象数组
 
 ## 签名
 
@@ -29,7 +31,7 @@ const uniqueBy = (array: T[], key?: keyof T): T[]
 
 **Type**: `T[]`
 
-> 深度比较去重，适用于对象数组
+> 去重后的新数组
 
 ## 案例1
 

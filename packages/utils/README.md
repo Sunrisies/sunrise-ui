@@ -5,7 +5,7 @@
 ## 安装与开发
 - 安装依赖（在仓库根目录）：`pnpm install`
 - 开发监听：`pnpm --filter sunrise-utils dev`
-- TypeScript 编译：`pnpm --filter sunrise-utils tsc`
+- TypeScript 编译（源码 + 测试）：`pnpm --filter sunrise-utils tsc`
 - 单元测试（Vitest）：`pnpm --filter sunrise-utils test`
 - 构建：`pnpm --filter sunrise-utils build`
 - 发布到 npm：先更新 `version` 并提交，再执行 `pnpm --filter sunrise-utils push`（`npm publish` 会先运行 `prepublishOnly` 的 tsc/test/build；如需自动 patch 版本可追加 `-- --bump`）
@@ -20,8 +20,19 @@
 
 ## 模块结构
 - 浏览器模块：`browser/dom`、`browser/http`、`browser/images`、`browser/file`、`browser/storage`
-- 通用模块：`common/date`、`common/format`、`common/string`、`common/timer`、`common/activity`、`common/validation`、`common/crypto`
-- 地图相关：`common/map/*`（坐标转换、距离计算、点生成等）
+- 通用模块：`common/date`、`common/date-enhanced`、`common/format`、`common/string`、`common/timer`、`common/activity`、`common/validation`、`common/crypto`、`common/object`、`common/array`、`common/env`、`common/localStore`
+- 地图相关：`common/map/*`（坐标转换、距离计算、点生成等）及 `common/map/mapbox/TileCache`（IndexedDB 瓦片缓存）
+
+## 按需引入（subpath exports）
+
+根入口 `sunrise-utils` 保留全部导出以兼容旧用法（仍会加载 Dexie）；不需要缓存模块时推荐使用细粒度入口：
+```ts
+import { formatBytes, formatDate } from "sunrise-utils/common"      // 通用工具（不加载 Dexie）
+import { Http, downloadFile } from "sunrise-utils/browser"         // 浏览器工具
+import { distanceLngLat } from "sunrise-utils/map"                 // 地图算法
+import { useLocalStore } from "sunrise-utils/local-store"          // IndexedDB 缓存（依赖 dexie）
+import { useTileCache } from "sunrise-utils/tile-cache"            // 瓦片缓存（依赖 dexie）
+```
 
 ## 使用示例
 

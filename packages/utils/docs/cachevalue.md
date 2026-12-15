@@ -9,7 +9,7 @@ title: "CacheValue"
 
 ## 概述
 
-CacheValue typealias
+可缓存的值的类型
 
 ## 类型别名
 

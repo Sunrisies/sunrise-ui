@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-findIndex function
+查找元素索引增强
+
+在数组中查找元素的索引，支持条件查询
 
 ## 签名
 
@@ -29,7 +31,7 @@ const findIndex = (array: T[], condition: T | Partial<T> | (item: T) => boolean)
 
 **Type**: `number`
 
-> 在数组中查找元素的索引，支持条件查询
+> 找到的索引，未找到返回 -1
 
 ## 案例1
 

@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-setStorageItem function
+设置本地存储项
 
 ## 签名
 
@@ -30,17 +30,6 @@ const setStorageItem = (key: string, value: T, expire?: number, type: StorageTyp
 ## 返回值
 
 **Type**: `void`
-
-> ```typescript
-// 简单存储
-setStorageItem('username', 'john_doe');
-
-// 带过期时间的存储（1小时后过期）
-setStorageItem('token', 'abc123', 3600000);
-
-// 存储到sessionStorage
-setStorageItem('tempData', { id: 1 }, 0, StorageType.Session);
-```
 
 ## 案例1
 

@@ -14,7 +14,11 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-UpTimeType interface
+时间更新数据类型
+
+定义时间更新器返回的数据结构
+
+包含格式化后的日期、星期和当前时间信息
 
 ## 属性
 

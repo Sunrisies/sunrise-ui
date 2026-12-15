@@ -237,12 +237,12 @@ export const useTileCache = (config: TileCacheConfig = {}):TileCacheReturn => {
       maxzoom,
       loadTile,
       unloadTile,
-      onAdd(map: any) {
+      onAdd(_map: Map) {
         if (debug) {
           console.log("[TileCache] Custom source added to map");
         }
       },
-      onRemove(map: any) {
+      onRemove(_map: Map) {
         if (debug) {
           console.log("[TileCache] Custom source removed from map");
         }

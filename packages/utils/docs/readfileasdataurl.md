@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-readFileAsDataURL function
+读取文件为DataURL
 
 ## 签名
 

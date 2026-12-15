@@ -10,7 +10,7 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-DateCalculationOptions interface
+日期计算配置选项
 
 ## 属性
 

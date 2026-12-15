@@ -14,7 +14,11 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-RelativeTimeOptions interface
+相对时间格式化配置选项接口
+
+用于配置相对时间显示的格式和行为
+
+支持自定义时间参考点、语言设置和文案显示
 
 ## 属性
 

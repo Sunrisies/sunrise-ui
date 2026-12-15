@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-min function
+数组最小值
+
+获取数组中的最小值
 
 ## 签名
 
@@ -28,7 +30,7 @@ const min = (array: number[]): number
 
 **Type**: `number`
 
-> 获取数组中的最小值
+> 最小值，空数组返回 Infinity
 
 ## 案例1
 

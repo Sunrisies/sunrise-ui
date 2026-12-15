@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-isValidPhone function
+检查是否为有效的手机号码（中国大陆）
 
 ## 签名
 

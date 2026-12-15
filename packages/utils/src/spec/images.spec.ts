@@ -3,8 +3,6 @@ import { preloadAndCacheImage, preloadAndCacheImages } from "../browser/index";
 
 describe('preloadAndCacheImages 工具函数', () => {
     let originalImage: typeof Image
-    const mockImageLoad = vi.fn()
-    const mockImageError = vi.fn()
 
     beforeEach(() => {
         originalImage = global.Image;

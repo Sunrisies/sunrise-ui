@@ -10,7 +10,9 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-insert function
+数组插入
+
+在指定位置插入元素
 
 ## 签名
 
@@ -30,7 +32,7 @@ const insert = (array: T[], index: number, value: T): T[]
 
 **Type**: `T[]`
 
-> 在指定位置插入元素
+> 插入后的新数组
 
 ## 案例1
 

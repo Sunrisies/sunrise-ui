@@ -3,4 +3,3 @@ export * from "./coordinates";
 export * from "./pointGeneration";
 export * from "./types";
 export * from "./coordTransform";
-export * from "./mapbox/TileCache";

@@ -10,12 +10,14 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-sortBy function
+数组排序增强
+
+对数组进行排序，支持自定义比较器和多字段排序
 
 ## 签名
 
 ```typescript
-const sortBy = (array: T[], comparator: keyof T | { field: keyof T; order?: "asc" | "desc" }[] | (a: T, b: T) => number): T[]
+const sortBy = (array: T[], comparator?: keyof T | { field: keyof T; order?: "asc" | "desc" }[] | (a: T, b: T) => number): T[]
 ```
 
 ## 参数
@@ -29,7 +31,7 @@ const sortBy = (array: T[], comparator: keyof T | { field: keyof T; order?: "asc
 
 **Type**: `T[]`
 
-> 对数组进行排序，支持自定义比较器和多字段排序
+> 排序后的新数组
 
 ## 案例1
 

@@ -10,7 +10,7 @@ pageClass: "api-page function-page"
 
 ## 概述
 
-xorDecrypt function
+简单的XOR解密
 
 ## 签名
 

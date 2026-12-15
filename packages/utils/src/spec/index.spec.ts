@@ -1,4 +1,4 @@
-import { describe, expect, test, vi, afterEach, beforeEach } from 'vitest';
+import { describe, expect, test, vi, beforeEach } from 'vitest';
 import { getContentDimensions, conversionTime, genRandStr } from '../index';
 
 
@@ -110,7 +110,6 @@ describe('getContentDimensions', () => {
 
     test('无法获取计算样式时返回错误', () => {
         // 模拟无法获取计算样式的情况
-        const element = document.getElementById('testElement')!;
         vi.spyOn(window, 'getComputedStyle').mockReturnValueOnce(null as any);
 
         const result = getContentDimensions('testElement');

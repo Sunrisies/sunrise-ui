@@ -411,7 +411,6 @@ export function formatDate(
   const {
     locale = "zh-CN",
     use24Hour = true,
-    showMilliseconds = false,
     template = "YYYY-MM-DD HH:mm:ss",
   } = options;
 

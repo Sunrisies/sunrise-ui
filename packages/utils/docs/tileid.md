@@ -10,7 +10,7 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-TileID interface
+瓦片坐标
 
 ## 属性
 

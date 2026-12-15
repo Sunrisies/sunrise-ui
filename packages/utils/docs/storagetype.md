@@ -9,7 +9,7 @@ title: "StorageType"
 
 ## 概述
 
-StorageType enum
+本地存储类型枚举
 
 ## 枚举成员
 

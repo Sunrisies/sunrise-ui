@@ -10,7 +10,7 @@ pageClass: "api-page interface-page"
 
 ## 概述
 
-DateFormatOptions interface
+日期格式化配置
 
 ## 属性
 
