@@ -11,9 +11,6 @@ export default defineConfig({
   },
   dts: true,
   format: ["esm", "cjs"],
-  deps: {
-    neverBundle: ["mapbox-gl"],
-  },
   outDir: "dist",
   minify: true,
   clean: true,

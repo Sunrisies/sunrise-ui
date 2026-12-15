@@ -1,14 +1,14 @@
 {
   "name": "sunrise-cesium-utils",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "type": "module",
   "description": "Cesium tool library",
   "main": "dist/iife/index.js",
   "module": "dist/esm/index.js",
-  "types": "dist/index.d.ts",
+  "types": "./dist/esm/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
+      "types": "./dist/esm/index.d.ts",
       "import": "./dist/esm/index.js",
       "require": "./dist/iife/index.js"
     }
@@ -19,8 +19,8 @@
   ],
   "scripts": {
     "tsc": "tsc --noEmit",
-    "dev": "pnpm exec tsup --watch",
-    "build": "tsup",
+    "dev": "tsdown --watch",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsdown",
     "push": "node ../../scripts/publish.cjs",
     "prepublishOnly": "pnpm run build",
     "check-types": "tsc --noEmit"
@@ -44,9 +44,9 @@
     "sunrise-utils": "^1.0.38"
   },
   "devDependencies": {
-    "tsup": "8.5.1",
     "typescript": "^5.9.3",
-    "@types/node": "^25.6.0"
+    "@types/node": "^25.6.0",
+    "tsdown": "^0.22.14"
   },
   "dependencies": {}
 }

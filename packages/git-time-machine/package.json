@@ -7,8 +7,8 @@
     "git-time-machine": "./dist/index.js"
   },
   "scripts": {
-    "build": "tsup",
-    "dev": "tsup --watch",
+    "build": "tsdown",
+    "dev": "tsdown --watch",
     "clean": " rimraf node_modules dist",
     "check-types": "tsc --noEmit"
   },
@@ -21,8 +21,8 @@
     "@types/figlet": "^1.5.8",
     "@types/node": "^20.10.0",
     "ts-node": "^10.9.0",
-    "tsup": "8.5.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "tsdown": "^0.22.14"
   },
   "keywords": [],
   "author": "",

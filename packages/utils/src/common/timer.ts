@@ -43,6 +43,14 @@ export interface UpTimeType {
   nowTime: string;
 }
 
+/** 北京时间相对 UTC 的固定偏移（Asia/Shanghai 当前为 UTC+8，无夏令时） */
+const BEIJING_OFFSET_MS = 8 * 60 * 60 * 1000;
+
+/** 将 Date 转为“北京时间对应的 UTC 视图”，便于通过 getUTC* 读取北京时间字段 */
+function toBeijingTime(date: Date): Date {
+  return new Date(date.getTime() + BEIJING_OFFSET_MS);
+}
+
 /**
  * 日期时间格式化工具类
  * @public
@@ -63,14 +71,6 @@ export interface UpTimeType {
  * formatter.getWeekday(new Date()); // "星期一"
  * ```
  */
-/** 北京时间相对 UTC 的固定偏移（Asia/Shanghai 当前为 UTC+8，无夏令时） */
-const BEIJING_OFFSET_MS = 8 * 60 * 60 * 1000;
-
-/** 将 Date 转为“北京时间对应的 UTC 视图”，便于通过 getUTC* 读取北京时间字段 */
-function toBeijingTime(date: Date): Date {
-  return new Date(date.getTime() + BEIJING_OFFSET_MS);
-}
-
 export class TimeFormatter {
   /**
    * 生成符合 ISO 8601 的短日期格式字符串

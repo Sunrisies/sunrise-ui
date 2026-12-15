@@ -1,4 +1,4 @@
-import { defineConfig } from "tsup";
+import { defineConfig } from "tsdown";
 
 export default defineConfig({
   entry: ["src/index.ts"],
@@ -6,4 +6,6 @@ export default defineConfig({
   format: ["esm"],
   outDir: "dist",
   minify: true,
+  clean: true,
+  outExtensions: () => ({ js: ".js", dts: ".d.ts" }),
 });

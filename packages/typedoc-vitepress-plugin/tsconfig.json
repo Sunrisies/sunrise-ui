@@ -10,7 +10,7 @@
     "outDir": "./temp", // 输出的目录  
     "rootDir": "./src", // TypeScript 文件的根目录  
     "declarationDir": "./types", // 类型声明文件的输出目录  
-    "moduleResolution": "node", // 使用 Node.js 风格的模块解析  
+    "moduleResolution": "bundler", // 适配 typedoc 0.28.20 的 exports 类型解析  
     "lib": [
       "esnext",
       "dom",

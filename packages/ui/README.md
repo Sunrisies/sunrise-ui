@@ -273,7 +273,7 @@ function Demo() {
 
 ## 说明
 
-- 打包使用 `tsup`，并通过 Tailwind CLI 生成仅包含库所用类的 `styles.css`
+- 打包使用 `tsdown`，并通过 Tailwind CLI 生成仅包含库所用类的 `styles.css`
 - 默认不注入 reset/base，仅生成 `utilities`，避免与宿主项目样式冲突
 - 在未集成 Tailwind 的项目中，手动引入样式：`import 'sunrise-ui-plus/styles.css'`
 - 支持按需导入，减少最终打包体积

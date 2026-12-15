@@ -31,5 +31,6 @@ dist-ssr
 temp
 .vitepress/dist
 .vitepress/cache
+.vitepress/.temp
 api
 coverage

@@ -14,8 +14,8 @@
   ],
   "scripts": {
     "push": "node ../../scripts/publish.cjs",
-    "build": "tsup",
-    "dev": "tsup --watch",
+    "build": "tsdown",
+    "dev": "tsdown --watch",
     "tsc": "tsc",
     "dev:tsc": "tsc -w",
     "clean": "rimraf node_modules dist",
@@ -43,8 +43,8 @@
     "@types/figlet": "^1.5.8",
     "@types/inquirer": "^9.0.7",
     "@types/node": "^20.10.0",
-    "tsup": "8.5.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "tsdown": "^0.22.14"
   },
   "dependencies": {
     "archiver": "^6.0.1",

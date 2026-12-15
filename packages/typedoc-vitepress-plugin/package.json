@@ -7,8 +7,8 @@
   "types": "./dist/index.d.ts",
   "module": "./dist/index.js",
   "scripts": {
-    "dev": "tsup --watch",
-    "build": "tsup",
+    "dev": "tsdown --watch",
+    "build": "tsdown",
     "clean": " rimraf node_modules dist",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
@@ -20,13 +20,13 @@
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^24.6.0",
-    "tsup": "8.5.0",
     "typescript": "^5.9.3",
     "vitest": "^1.0.0",
-    "@vitest/coverage-v8": "^1.0.0"
+    "@vitest/coverage-v8": "^1.0.0",
+    "tsdown": "^0.22.14"
   },
   "dependencies": {
-    "typedoc": "^0.28.4"
+    "typedoc": "^0.28.20"
   },
   "exports": {
     ".": {

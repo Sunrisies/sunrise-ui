@@ -1,5 +1,4 @@
 import { useLocalStore } from "../../localStore";
-import type { Map } from "mapbox-gl";
 interface CustomSourceInterface<T = ImageBitmap> {
   id: string;
   type: "custom";
@@ -14,8 +13,8 @@ interface CustomSourceInterface<T = ImageBitmap> {
   loadTile: (tileID: TileID, options: { signal: AbortSignal }) => Promise<T>;
   prepareTile?: (tileID: TileID) => T | undefined;
   unloadTile?: (tileID: TileID) => void;
-  onAdd?: (map: Map) => void;
-  onRemove?: (map: Map) => void;
+  onAdd?: (map: unknown) => void;
+  onRemove?: (map: unknown) => void;
 }
 /**
  * 瓦片缓存配置接口
@@ -237,12 +236,12 @@ export const useTileCache = (config: TileCacheConfig = {}):TileCacheReturn => {
       maxzoom,
       loadTile,
       unloadTile,
-      onAdd(_map: Map) {
+      onAdd(_map: unknown) {
         if (debug) {
           console.log("[TileCache] Custom source added to map");
         }
       },
-      onRemove(_map: Map) {
+      onRemove(_map: unknown) {
         if (debug) {
           console.log("[TileCache] Custom source removed from map");
         }
