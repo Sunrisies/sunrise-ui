@@ -269,6 +269,10 @@
         "link": "/docs/sum"
       },
       {
+        "text": "TimeFormatter",
+        "link": "/docs/timeformatter"
+      },
+      {
         "text": "toTimezone",
         "link": "/docs/totimezone"
       },
@@ -413,10 +417,6 @@
       {
         "text": "相对时间描述工具",
         "link": "/docs/relativetimeoptions"
-      },
-      {
-        "text": "日期时间格式化",
-        "link": "/docs/timeformatter"
       },
       {
         "text": "定时器控制",

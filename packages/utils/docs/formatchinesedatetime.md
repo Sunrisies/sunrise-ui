@@ -16,7 +16,7 @@ pageClass: "api-page function-page"
 
 将时间值格式化为中文长日期时间字符串
 
-支持 Date 实例和 ISO 格式字符串解析，按本地时区格式化
+支持 Date 实例和 ISO 格式字符串解析，统一按北京时间（Asia/Shanghai，UTC+8）格式化
 注意：月份显示会自动加 1（Date 对象月份从 0 开始计数）
 
 ## 签名

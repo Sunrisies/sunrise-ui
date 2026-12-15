@@ -91,6 +91,7 @@ description: 完整的 API 文档
 - [瓦片缓存配置接口](tilecacheconfig)
 - [瓦片缓存统计信息](tilecachestats)
 - [瓦片坐标](tileid)
+- [TimeFormatter](timeformatter)
 - [时区配置](timezoneoptions)
 - [时区处理](totimezone)
 - [数组转置](transpose)
@@ -132,10 +133,6 @@ description: 完整的 API 文档
 ## browser/preloadAndCacheImages
 
 - [预加载并缓存一组图片资源](preloadandcacheimages)
-
-## common/TimeFormatter
-
-- [日期时间格式化](timeformatter)
 
 ## common/TimeUpdater
 

@@ -50,7 +50,7 @@ export interface UpTimeType {
  * @memberof module:common/TimeFormatter
  *
  * @remarks
- * 提供标准日期格式、星期计算、时间格式化等功能，所有方法均为纯函数。
+ * 提供标准日期格式、星期计算、时间格式化等功能，所有方法均为纯函数，输出统一按北京时间（Asia/Shanghai，UTC+8）。
  * 注意：月份计算会自动加 1（Date 对象月份从 0 开始计数）
  *
  * @example
@@ -63,6 +63,14 @@ export interface UpTimeType {
  * formatter.getWeekday(new Date()); // "星期一"
  * ```
  */
+/** 北京时间相对 UTC 的固定偏移（Asia/Shanghai 当前为 UTC+8，无夏令时） */
+const BEIJING_OFFSET_MS = 8 * 60 * 60 * 1000;
+
+/** 将 Date 转为“北京时间对应的 UTC 视图”，便于通过 getUTC* 读取北京时间字段 */
+function toBeijingTime(date: Date): Date {
+  return new Date(date.getTime() + BEIJING_OFFSET_MS);
+}
+
 export class TimeFormatter {
   /**
    * 生成符合 ISO 8601 的短日期格式字符串
@@ -85,9 +93,10 @@ export class TimeFormatter {
    * ```
    */
   formatDate(date: Date): string {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
+    const d = toBeijingTime(date);
+    const year = d.getUTCFullYear();
+    const month = String(d.getUTCMonth() + 1).padStart(2, "0");
+    const day = String(d.getUTCDate()).padStart(2, "0");
     return `${year}-${month}-${day}`;
   }
 
@@ -120,7 +129,7 @@ export class TimeFormatter {
       "星期五",
       "星期六",
     ];
-    return week[date.getDay()];
+    return week[toBeijingTime(date).getUTCDay()];
   }
 
   /**
@@ -142,9 +151,10 @@ export class TimeFormatter {
    * ```
    */
   formatTime(date: Date): string {
-    const hour = String(date.getHours()).padStart(2, "0");
-    const min = String(date.getMinutes()).padStart(2, "0");
-    const sec = String(date.getSeconds()).padStart(2, "0");
+    const d = toBeijingTime(date);
+    const hour = String(d.getUTCHours()).padStart(2, "0");
+    const min = String(d.getUTCMinutes()).padStart(2, "0");
+    const sec = String(d.getUTCSeconds()).padStart(2, "0");
     return `${hour}:${min}:${sec}`;
   }
 }
@@ -341,7 +351,7 @@ export class Timer {
  * @memberof module:common/formatChineseDateTime
  *
  * @remarks
- * 支持 Date 实例和 ISO 格式字符串解析，按本地时区格式化
+ * 支持 Date 实例和 ISO 格式字符串解析，统一按北京时间（Asia/Shanghai，UTC+8）格式化
  * 注意：月份显示会自动加 1（Date 对象月份从 0 开始计数）
  *
  * @param date - 可解析的时间值（Date 实例或 ISO 字符串）
@@ -358,13 +368,13 @@ export class Timer {
  * ```
  */
 export function formatChineseDateTime(date: Date | string): string {
-  const dateObj = new Date(date);
-  const year = dateObj.getFullYear();
-  const month = String(dateObj.getMonth() + 1).padStart(2, "0");
-  const day = String(dateObj.getDate()).padStart(2, "0");
-  const hour = String(dateObj.getHours()).padStart(2, "0");
-  const minute = String(dateObj.getMinutes()).padStart(2, "0");
-  const second = String(dateObj.getSeconds()).padStart(2, "0");
+  const dateObj = toBeijingTime(new Date(date));
+  const year = dateObj.getUTCFullYear();
+  const month = String(dateObj.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(dateObj.getUTCDate()).padStart(2, "0");
+  const hour = String(dateObj.getUTCHours()).padStart(2, "0");
+  const minute = String(dateObj.getUTCMinutes()).padStart(2, "0");
+  const second = String(dateObj.getUTCSeconds()).padStart(2, "0");
   return `${year}年${month}月${day}日 ${hour}:${minute}:${second}`;
 }
 
@@ -385,12 +395,12 @@ export function formatChineseDateTime(date: Date | string): string {
  * ```
  */
 export function conversionTime(time: number): string {
-  const date = new Date(time * 1000);
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
-  const hours = date.getHours();
-  const minutes = date.getMinutes();
+  const date = toBeijingTime(new Date(time * 1000));
+  const year = date.getUTCFullYear();
+  const month = date.getUTCMonth() + 1;
+  const day = date.getUTCDate();
+  const hours = date.getUTCHours();
+  const minutes = date.getUTCMinutes();
   return `${year}年${month}月${day}日${hours}时${minutes}分`;
 }
 

@@ -3,8 +3,6 @@ import { getContentDimensions, conversionTime, genRandStr } from '../index';
 
 
 describe('conversionTime 工具函数', () => {
-    // 设置测试时区为北京时间
-    process.env.TZ = 'Asia/Shanghai';
 
     test('转换常规时间戳', () => {
         // 2021-10-01 08:00:00 UTC+8 (时间戳1633046400)
