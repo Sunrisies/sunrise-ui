@@ -89,6 +89,8 @@ pnpm --filter react-ui dev
 | 单元测试 | `pnpm test` | 递归执行有 `test` 脚本的包（目前为 `sunrise-utils`、`typedoc-vitepress-plugin`） |
 | 构建 | `pnpm build` | 通过 Turbo 按依赖拓扑构建全部包与应用 |
 
+> 说明：`check-types` 在 Turbo 中依赖上游包的 `build`，因此全新检出（没有 `dist/`）时也能正确解析工作区包的类型声明。
+
 本地复现 CI：
 
 ```bash
