@@ -317,3 +317,188 @@ export function deepClone<T>(obj: T): T {
 
   return clone as T;
 }
+
+/**
+ * 选取对象中的指定属性
+ * @public
+ * @func 选取对象属性
+ * @memberof module:common/object
+ *
+ * @param obj - 源对象
+ * @param keys - 要选取的属性列表
+ * @returns 包含所选属性的新对象
+ *
+ * @example
+ * ```typescript
+ * pick({ a: 1, b: 2, c: 3 }, ["a", "c"]); // { a: 1, c: 3 }
+ * ```
+ */
+export function pick<
+  T extends Record<string, any>,
+  K extends keyof T
+>(obj: T, keys: readonly K[]): Pick<T, K> {
+  const result = {} as Pick<T, K>;
+  for (const key of keys) {
+    if (Object.prototype.hasOwnProperty.call(obj, key)) {
+      result[key] = obj[key];
+    }
+  }
+  return result;
+}
+
+/**
+ * 排除对象中的指定属性
+ * @public
+ * @func 排除对象属性
+ * @memberof module:common/object
+ *
+ * @param obj - 源对象
+ * @param keys - 要排除的属性列表
+ * @returns 不包含排除属性的新对象
+ *
+ * @example
+ * ```typescript
+ * omit({ a: 1, b: 2, c: 3 }, ["b"]); // { a: 1, c: 3 }
+ * ```
+ */
+export function omit<
+  T extends Record<string, any>,
+  K extends keyof T
+>(obj: T, keys: readonly K[]): Omit<T, K> {
+  const result: Record<string, any> = { ...obj };
+  for (const key of keys) {
+    delete result[key as string];
+  }
+  return result as Omit<T, K>;
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return Object.prototype.toString.call(value) === "[object Object]";
+}
+
+function mergeDeepValue(
+  target: Record<string, unknown>,
+  source: Record<string, unknown>
+): Record<string, unknown> {
+  const result: Record<string, unknown> = { ...target };
+  for (const [key, value] of Object.entries(source)) {
+    const existing = result[key];
+    result[key] =
+      isPlainObject(existing) && isPlainObject(value)
+        ? mergeDeepValue(existing, value)
+        : deepClone(value);
+  }
+  return result;
+}
+
+/**
+ * 深度合并对象
+ * @description 递归合并普通对象，不修改原对象；数组和基础类型会被克隆后覆盖
+ * @public
+ * @func 深度合并对象
+ * @memberof module:common/object
+ *
+ * @param target - 目标对象
+ * @param sources - 要合并的源对象
+ * @returns 合并后的新对象
+ *
+ * @example
+ * ```typescript
+ * mergeDeep({ a: 1, b: { c: 2 } }, { b: { d: 3 } });
+ * // { a: 1, b: { c: 2, d: 3 } }
+ * ```
+ */
+export function mergeDeep<T extends Record<string, any>>(
+  target: T,
+  ...sources: Array<Partial<T> | Record<string, any>>
+): T {
+  let result: Record<string, unknown> = deepClone(target);
+  for (const source of sources) {
+    if (isPlainObject(source)) {
+      result = mergeDeepValue(result, source);
+    }
+  }
+  return result as T;
+}
+
+function toPath(path: string | readonly (string | number)[]): Array<string | number> {
+  if (Array.isArray(path)) return [...path];
+  return String(path)
+    .replace(/\[(\d+)\]/g, ".$1")
+    .split(".")
+    .filter((segment) => segment !== "")
+    .map((segment) => (/^\d+$/.test(segment) ? Number(segment) : segment));
+}
+
+/**
+ * 按路径读取对象值
+ * @public
+ * @func 路径读取
+ * @memberof module:common/object
+ *
+ * @param object - 目标对象
+ * @param path - 读取路径，支持点号、方括号数组下标或路径数组
+ * @param defaultValue - 读取失败时的默认值
+ * @returns 读取到的值或默认值
+ *
+ * @example
+ * ```typescript
+ * getPath({ a: { b: [1, 2] } }, "a.b[1]"); // 2
+ * getPath({}, "a.b", "default"); // "default"
+ * ```
+ */
+export function getPath<T = unknown>(
+  object: unknown,
+  path: string | readonly (string | number)[],
+  defaultValue?: T
+): T {
+  const segments = toPath(path);
+  let current: unknown = object;
+  for (const segment of segments) {
+    if (current === null || current === undefined) {
+      return defaultValue as T;
+    }
+    if (typeof current !== "object" && typeof current !== "function") {
+      return defaultValue as T;
+    }
+    current = (current as Record<string | number, unknown>)[segment];
+  }
+  return (current === undefined ? defaultValue : current) as T;
+}
+
+/**
+ * 按路径写入对象值
+ * @description 路径中的中间节点不存在时会自动创建对象或数组
+ * @public
+ * @func 路径写入
+ * @memberof module:common/object
+ *
+ * @param object - 目标对象
+ * @param path - 写入路径，支持点号、方括号数组下标或路径数组
+ * @param value - 要写入的值
+ * @returns 原始目标对象
+ *
+ * @example
+ * ```typescript
+ * setPath({}, "a.b[0].c", 1); // { a: { b: [{ c: 1 }] } }
+ * ```
+ */
+export function setPath<T extends object>(
+  object: T,
+  path: string | readonly (string | number)[],
+  value: unknown
+): T {
+  const segments = toPath(path);
+  if (segments.length === 0) return object;
+  let current = object as Record<string | number, any>;
+  for (let i = 0; i < segments.length - 1; i++) {
+    const segment = segments[i];
+    const next = current[segment];
+    if (next === null || typeof next !== "object") {
+      current[segment] = typeof segments[i + 1] === "number" ? [] : {};
+    }
+    current = current[segment];
+  }
+  current[segments[segments.length - 1]] = value;
+  return object;
+}

@@ -12,6 +12,8 @@ pageClass: "api-page function-page"
 
 本地存储工具类，基于 IndexedDB 实现
 
+支持 TTL 过期、LRU 容量淘汰以及批量读写操作
+
 ## 签名
 
 ```typescript

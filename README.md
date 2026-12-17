@@ -19,8 +19,8 @@
 
 | 目录 | 包名 | 作用 | 构建/测试 |
 | --- | --- | --- | --- |
-| `packages/ui` | `sunrise-ui-plus` | React 19 + TailwindCSS 组件库（Button、Card、Input、Table、DataTable、Pagination 等）；支持按组件子路径导入，构建产出 `dist/styles.css` | tsdown 构建；`type-check`、`lint`；文档在 `docs/` |
-| `packages/utils` | `sunrise-utils` | 浏览器/Node 通用工具库：日期、格式化、字符串、数组、对象、校验、加密、HTTP、DOM、文件、存储、IndexedDB 缓存（Dexie）与地图工具；同时产出 ESM + CJS + 类型声明 | tsdown 构建；Vitest 单元测试；Typedoc/VitePress 文档 |
+| `packages/ui` | `sunrise-ui-plus` | React 19 + TailwindCSS 组件库（Button、Card、Input、Select、Checkbox、Switch、Tabs、Dialog、Toast、Table、DataTable、Pagination 等）；支持排序/筛选/行选择等表格能力与按组件子路径导入，构建产出 `dist/styles.css` | tsdown 构建；`type-check`、`lint`；文档在 `docs/` |
+| `packages/utils` | `sunrise-utils` | 浏览器/Node 通用工具库：日期、格式化、数字、字符串、数组、对象、校验、加密、HTTP、DOM、文件、存储、IndexedDB 缓存（Dexie，支持 TTL/LRU/批量操作）与地图工具；同时产出 ESM + CJS + 类型声明 | tsdown 构建；Vitest 单元测试；Typedoc/VitePress 文档 |
 | `packages/sunrise-cesium-utils` | `sunrise-cesium-utils` | Cesium 工具库（相机、坐标、屏幕、模型、缓存、视角跳转）；`demo/` 为浏览器演示页 | tsdown 构建（ESM + IIFE） |
 | `packages/deploy` | `sunrise-deploy` | 交互式自动化部署 CLI：多项目配置、构建、打包、上传、远程解压备份 | tsdown 构建；入口 `src/index.ts` |
 | `packages/git-time-machine` | `git-time-machine` | 修改 Git 提交时间的 CLI，支持交互选择最近提交与修改时间 | tsdown 构建；入口 `src/index.ts` |
@@ -86,7 +86,8 @@ pnpm --filter react-ui dev
 | 安装依赖 | `pnpm install --frozen-lockfile` | 严格使用 `pnpm-lock.yaml`，lockfile 与 package.json 不一致会直接失败 |
 | 代码检查 | `pnpm lint` | 递归执行各包 `lint` 脚本（`sunrise-ui-plus`、`sunrise-utils`、`react-ui`） |
 | 类型检查 | `pnpm typecheck` | 通过 Turbo 执行各包 `check-types`（`sunrise-utils` 同时检查源码与 `src/spec`） |
-| 单元测试 | `pnpm test` | 递归执行有 `test` 脚本的包（目前为 `sunrise-utils`、`typedoc-vitepress-plugin`） |
+| 单元测试 | `pnpm test` | 递归执行所有应用与库包的测试脚本 |
+| 覆盖率 | `pnpm --filter sunrise-utils coverage` | 运行 `sunrise-utils` 覆盖率检查（CI 要求 100%） |
 | 构建 | `pnpm build` | 通过 Turbo 按依赖拓扑构建全部包与应用 |
 
 > 说明：`check-types` 在 Turbo 中依赖上游包的 `build`，因此全新检出（没有 `dist/`）时也能正确解析工作区包的类型声明。

@@ -257,6 +257,70 @@ function Demo() {
 
 :::
 
+### 列排序与筛选
+
+::: demo 使用 `sortable` / `filterable` 开启列排序和筛选。
+
+```tsx
+import { DataTable, type Column } from "sunrise-ui-plus/DataTable";
+
+interface DataType {
+  id: number;
+  name: string;
+  age: number;
+}
+
+function Demo() {
+  const data: DataType[] = [
+    { id: 1, name: "张三", age: 30 },
+    { id: 2, name: "李四", age: 20 },
+  ];
+  const columns: Column<DataType>[] = [
+    { key: "name", title: "姓名", dataIndex: "name", sortable: true, filterable: true },
+    { key: "age", title: "年龄", dataIndex: "age", sortable: true, filterable: true },
+  ];
+  return <DataTable dataSource={data} columns={columns} rowKey="id" />;
+}
+```
+
+:::
+
+### 行选择
+
+::: demo 使用 `rowSelection` 开启行选择，支持全选、半选与禁用行。
+
+```tsx
+import { DataTable, type Column } from "sunrise-ui-plus/DataTable";
+
+interface DataType {
+  id: number;
+  name: string;
+}
+
+function Demo() {
+  const data: DataType[] = [
+    { id: 1, name: "张三" },
+    { id: 2, name: "李四" },
+  ];
+  const columns: Column<DataType>[] = [
+    { key: "name", title: "姓名", dataIndex: "name" },
+  ];
+  return (
+    <DataTable
+      dataSource={data}
+      columns={columns}
+      rowKey="id"
+      rowSelection={{
+        onChange: (keys) => console.log(keys),
+        getCheckboxProps: (record) => ({ disabled: record.id === 2 }),
+      }}
+    />
+  );
+}
+```
+
+:::
+
 ## API
 
 ### DataTable Props
@@ -274,6 +338,11 @@ function Demo() {
 | rowKey              | 行数据的唯一标识   | `string \| ((record: T) => string)`                                       | -            |
 | onRow               | 设置行属性         | `(record: T, index: number) => React.HTMLAttributes<HTMLTableRowElement>` | -            |
 | scroll              | 设置横向或纵向滚动 | `{ x?: number \| string; y?: number \| string }`                          | -            |
+| sortOrder           | 受控排序状态       | `{ key: string; order: "asc" \| "desc" } \| null`                          | -            |
+| onSortChange        | 排序变化回调       | `(sortOrder: DataTableSortOrder \| null) => void`                           | -            |
+| filters             | 受控筛选条件       | `Record<string, string>`                                                    | -            |
+| onFiltersChange     | 筛选条件变化回调   | `(filters: Record<string, string>) => void`                                 | -            |
+| rowSelection        | 行选择配置         | `DataTableRowSelection<T>`                                                  | -            |
 
 ### Column
 
@@ -286,6 +355,10 @@ function Demo() {
 | width     | 列宽度                     | `string \| number`                                          | -        |
 | align     | 列对齐方式                 | `"left" \| "center" \| "right"`                             | `"left"` |
 | className | 列单元格自定义类名         | `string`                                                    | -        |
+| sortable  | 是否支持点击表头排序       | `boolean`                                                   | -        |
+| sorter    | 自定义升序比较函数         | `(a: T, b: T) => number`                                    | -        |
+| filterable | 是否支持列筛选            | `boolean`                                                   | -        |
+| filterFn  | 自定义筛选函数             | `(value: any, record: T, filterValue: string) => boolean`   | -        |
 
 ### PaginationConfig
 

@@ -1,6 +1,6 @@
 # Sunrise UI
 
-一个基于 React 19 的轻量级组件库，提供 `Button`、`Card`、`Input`（含 `TextArea`、`Search`、`Password`）、`Table`、`Pagination`、`DataTable`等基础组件。组件内部使用 TailwindCSS 类名编写，开发体验友好；同时在打包阶段会生成 `dist/styles.css`，确保在未集成 Tailwind 的项目中也能正常显示。
+一个基于 React 19 的轻量级组件库，提供 `Button`、`Card`、`Input`（含 `TextArea`、`Search`、`Password`）、`Table`、`Pagination`、`DataTable`、`Select`、`Checkbox`、`Switch`、`Tabs`、`Dialog`、`Toast` 等组件。组件内部使用 TailwindCSS 类名编写，开发体验友好；同时在打包阶段会生成 `dist/styles.css`，确保在未集成 Tailwind 的项目中也能正常显示。
 
 ## 安装
 
@@ -285,3 +285,101 @@ function Demo() {
 ## 许可证
 
 MIT
+
+## 新增组件
+
+### Select / Checkbox / Switch
+
+```tsx
+import { Select, Checkbox, Switch } from "sunrise-ui-plus"
+
+<Select
+  aria-label="城市"
+  placeholder="请选择城市"
+  options={[
+    { label: "北京", value: "bj" },
+    { label: "上海", value: "sh" },
+  ]}
+/>
+<Checkbox label="同意条款" defaultChecked />
+<Switch aria-label="启用" defaultChecked />
+```
+
+### Tabs
+
+```tsx
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "sunrise-ui-plus"
+
+<Tabs defaultValue="profile">
+  <TabsList>
+    <TabsTrigger value="profile">资料</TabsTrigger>
+    <TabsTrigger value="settings">设置</TabsTrigger>
+  </TabsList>
+  <TabsContent value="profile">个人资料内容</TabsContent>
+  <TabsContent value="settings">设置内容</TabsContent>
+</Tabs>
+```
+
+### Dialog
+
+```tsx
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "sunrise-ui-plus"
+
+<Dialog>
+  <DialogTrigger>打开</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>标题</DialogTitle>
+      <DialogDescription>描述信息</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose>关闭</DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+### Toast
+
+```tsx
+import { ToastProvider, useToast } from "sunrise-ui-plus"
+
+function Demo() {
+  const { toast } = useToast()
+  return (
+    <button onClick={() => toast({ title: "保存成功", variant: "success" })}>
+      保存
+    </button>
+  )
+}
+
+<ToastProvider>
+  <Demo />
+</ToastProvider>
+```
+
+### DataTable 增强
+
+`DataTable` 新增列排序、列筛选与行选择能力：
+
+```tsx
+<DataTable
+  dataSource={rows}
+  columns={[
+    { key: "name", title: "姓名", dataIndex: "name", sortable: true, filterable: true },
+    { key: "age", title: "年龄", dataIndex: "age", sortable: true },
+  ]}
+  rowKey="id"
+  rowSelection={{ onChange: (keys, rows) => console.log(keys, rows) }}
+  pagination={{ current: 1, pageSize: 10, total: rows.length, onChange: () => {} }}
+/>
+```

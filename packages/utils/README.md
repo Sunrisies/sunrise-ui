@@ -20,7 +20,7 @@
 
 ## 模块结构
 - 浏览器模块：`browser/dom`、`browser/http`、`browser/images`、`browser/file`、`browser/storage`
-- 通用模块：`common/date`、`common/date-enhanced`、`common/format`、`common/string`、`common/timer`、`common/activity`、`common/validation`、`common/crypto`、`common/object`、`common/array`、`common/env`、`common/localStore`
+- 通用模块：`common/date`、`common/date-enhanced`、`common/format`、`common/number`、`common/string`、`common/timer`、`common/activity`、`common/validation`、`common/crypto`、`common/object`、`common/array`、`common/env`、`common/localStore`
 - 地图相关：`common/map/*`（坐标转换、距离计算、点生成等）及 `common/map/mapbox/TileCache`（IndexedDB 瓦片缓存）
 
 ## 按需引入（subpath exports）
@@ -48,22 +48,60 @@ formatDate(new Date(), 'YYYY-MM-DD HH:mm:ss') // "2023-11-25 14:30:45"
 
 ### 数据格式化
 ```ts
-import { formatBytes, formatNumber } from 'sunrise-utils'
+import {
+  formatBytes,
+  formatNumber,
+  formatCurrency,
+  formatPercent,
+  clamp,
+  roundTo,
+} from 'sunrise-utils'
 
 formatBytes(1024) // "1 KB"
 formatBytes(1024, { base: 1024, useIECUnits: true }) // "1 KiB"
 
 formatNumber(1234567) // "1,234,567"
 formatNumber(0.12345, { digits: 2, percent: true }) // "12.35%"
+formatCurrency(1234.5) // "¥1,234.50"
+formatPercent(0.1234, { digits: 2 }) // "12.34%"
+clamp(15, 0, 10) // 10
+roundTo(1.2345, 2) // 1.23
 ```
 
 ### 字符串处理
 ```ts
-import { truncate, capitalize, genRandStr } from 'sunrise-utils'
+import {
+  truncate,
+  capitalize,
+  camelCase,
+  kebabCase,
+  snakeCase,
+  escapeHtml,
+  maskPhone,
+  maskEmail,
+  genRandStr,
+} from 'sunrise-utils'
 
-truncate('这是一个很长的字符串', 10) // "这是一个很..."
+truncate('这是一个很长的字符串', 6) // "这是一..."
 capitalize('hello world') // "Hello world"
+camelCase('hello-world') // "helloWorld"
+kebabCase('helloWorld') // "hello-world"
+snakeCase('helloWorld') // "hello_world"
+escapeHtml('<div>Tom & Jerry</div>') // "&lt;div&gt;Tom &amp; Jerry&lt;/div&gt;"
+maskPhone('13812345678') // "138****5678"
+maskEmail('test@example.com') // "t**t@example.com"
 genRandStr(16) // "aB3fG7hJ9kL2mN4"
+```
+
+### 对象处理
+```ts
+import { pick, omit, mergeDeep, getPath, setPath } from 'sunrise-utils'
+
+pick({ a: 1, b: 2, c: 3 }, ['a', 'c']) // { a: 1, c: 3 }
+omit({ a: 1, b: 2, c: 3 }, ['b']) // { a: 1, c: 3 }
+mergeDeep({ a: 1, b: { c: 2 } }, { b: { d: 3 } }) // { a: 1, b: { c: 2, d: 3 } }
+getPath({ a: { b: [1, 2] } }, 'a.b[1]') // 2
+setPath({}, 'a.b[0].c', 1) // { a: { b: [{ c: 1 }] } }
 ```
 
 ### 数据验证
@@ -111,6 +149,28 @@ const username = getStorageItem('username'); // 'john_doe'
 const userStorage = new StorageManager('user');
 userStorage.set('preferences', { theme: 'dark' });
 const prefs = userStorage.get('preferences'); // { theme: 'dark' }
+```
+
+### IndexedDB 缓存（TTL / LRU / 批量）
+```ts
+import { useLocalStore, useTileCache } from 'sunrise-utils'
+
+const store = useLocalStore({ dbName: 'MyCache', maxEntries: 100 })
+await store.setCacheToLocal('key', new Blob(['data']), 60_000) // TTL 60 秒
+await store.setMany([
+  { key: 'a', value: new Blob(['a']), ttl: 10_000 },
+  { key: 'b', value: new Blob(['b']) },
+])
+const values = await store.getMany(['a', 'b'])
+await store.deleteCacheByKey('key')
+await store.cleanupExpired()
+
+const tiles = useTileCache({
+  dbName: 'TileCacheDB',
+  urlTemplate: 'https://example.com/{z}/{x}/{y}.png',
+  ttl: 7 * 24 * 60 * 60 * 1000,
+  maxEntries: 500,
+})
 ```
 
 ### 加密工具

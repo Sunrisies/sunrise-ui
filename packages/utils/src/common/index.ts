@@ -4,6 +4,7 @@ export * from "./date-enhanced";
 export * from "./env";
 export * from "./format";
 export * from "./string";
+export * from "./number";
 export * from "./timer";
 export * from "./map/index";
 export * from "./validation";

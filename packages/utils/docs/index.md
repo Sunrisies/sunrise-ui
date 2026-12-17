@@ -16,6 +16,7 @@ description: 完整的 API 文档
 - [Base64 解码](base64decode)
 - [Base64 编码](base64encode)
 - [本地缓存记录](cache)
+- [批量写入缓存条目](cacheentry)
 - [可缓存的值的类型](cachevalue)
 - [数组分块](chunk)
 - [清空本地存储](clearstorage)
@@ -35,9 +36,12 @@ description: 完整的 API 文档
 - [查找元素索引增强](findindex)
 - [数组扁平化](flatten)
 - [文件大小格式化选项](formatbytesoptions)
+- [货币格式化配置选项](formatcurrencyoptions)
 - [日期格式化增强](formatdate)
 - [格式化文件大小](formatfilesize)
 - [格式化使用的内存大小](formatmemorysize)
+- [数字格式化配置选项](formatnumberoptions)
+- [百分比格式化配置选项](formatpercentoptions)
 - [生成密码哈希（使用PBKDF2）](generatepasswordhash)
 - [生成随机字符串](generaterandomstring)
 - [生成UUID v4](generateuuid)
@@ -177,16 +181,37 @@ description: 完整的 API 文档
 
 - [格式化中文日期时间](formatchinesedatetime)
 
+## common/number
+
+- [数值范围限制](clamp)
+- [格式化货币](formatcurrency)
+- [格式化数字](formatnumber)
+- [格式化百分比](formatpercent)
+- [数值精度处理](roundto)
+
 ## common/object
 
 - [深度克隆对象](deepclone)
 - [深度比较对象](deepequal)
 - [对象差异比较](getobjectdiff)
+- [路径读取](getpath)
+- [深度合并对象](mergedeep)
+- [排除对象属性](omit)
+- [选取对象属性](pick)
+- [路径写入](setpath)
 
 ## common/string
 
+- [小驼峰命名转换](camelcase)
+- [首字母大写](capitalize)
+- [HTML 转义](escapehtml)
 - [生成随机字符串](genrandstr)
 - [生成随机字符串的返回类型](genrandstrresult)
+- [短横线命名转换](kebabcase)
+- [邮箱脱敏](maskemail)
+- [手机号脱敏](maskphone)
+- [下划线命名转换](snakecase)
+- [截断字符串](truncate)
 
 ## common/time
 

@@ -11,11 +11,34 @@ pnpm add sunrise-utils
 ## 使用
 
 ```ts
-import { formatDate, formatBytes, genRandStr } from "sunrise-utils";
+import {
+  formatDate,
+  formatBytes,
+  formatNumber,
+  truncate,
+  camelCase,
+  escapeHtml,
+  pick,
+  getPath,
+  genRandStr,
+  useLocalStore,
+} from "sunrise-utils";
 
 formatDate(new Date(), "YYYY-MM-DD HH:mm:ss");
 formatBytes(1024); // "1 KB"
+formatNumber(1234567); // "1,234,567"
+truncate("这是一个很长的字符串", 6); // "这是一..."
+camelCase("hello-world"); // "helloWorld"
+escapeHtml("<div>Tom & Jerry</div>");
+pick({ a: 1, b: 2 }, ["a"]); // { a: 1 }
+getPath({ a: { b: [1, 2] } }, "a.b[1]"); // 2
 genRandStr(16);
+
+// IndexedDB 缓存（支持 TTL / LRU / 批量操作）
+const store = useLocalStore({ dbName: "MyCache", maxEntries: 100 });
+await store.setCacheToLocal("key", new Blob(["data"]), 60_000);
+const values = await store.getMany(["key"]);
+await store.cleanupExpired();
 ```
 
 ## 文档命令

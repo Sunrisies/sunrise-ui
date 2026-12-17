@@ -355,6 +355,18 @@
     "collapsed": false,
     "items": [
       {
+        "text": "小驼峰命名转换",
+        "link": "/docs/camelcase"
+      },
+      {
+        "text": "首字母大写",
+        "link": "/docs/capitalize"
+      },
+      {
+        "text": "数值范围限制",
+        "link": "/docs/clamp"
+      },
+      {
         "text": "转换时间戳",
         "link": "/docs/conversiontime"
       },
@@ -383,6 +395,10 @@
         "link": "/docs/ensureenvironment"
       },
       {
+        "text": "HTML 转义",
+        "link": "/docs/escapehtml"
+      },
+      {
         "text": "文件大小格式化工具",
         "link": "/docs/formatbytes"
       },
@@ -391,12 +407,28 @@
         "link": "/docs/formatchinesedatetime"
       },
       {
+        "text": "格式化货币",
+        "link": "/docs/formatcurrency"
+      },
+      {
+        "text": "格式化数字",
+        "link": "/docs/formatnumber"
+      },
+      {
+        "text": "格式化百分比",
+        "link": "/docs/formatpercent"
+      },
+      {
         "text": "生成随机字符串",
         "link": "/docs/genrandstr"
       },
       {
         "text": "对象差异比较",
         "link": "/docs/getobjectdiff"
+      },
+      {
+        "text": "路径读取",
+        "link": "/docs/getpath"
       },
       {
         "text": "相对时间描述工具",
@@ -411,8 +443,44 @@
         "link": "/docs/isnode"
       },
       {
+        "text": "短横线命名转换",
+        "link": "/docs/kebabcase"
+      },
+      {
+        "text": "邮箱脱敏",
+        "link": "/docs/maskemail"
+      },
+      {
+        "text": "手机号脱敏",
+        "link": "/docs/maskphone"
+      },
+      {
+        "text": "深度合并对象",
+        "link": "/docs/mergedeep"
+      },
+      {
+        "text": "排除对象属性",
+        "link": "/docs/omit"
+      },
+      {
+        "text": "选取对象属性",
+        "link": "/docs/pick"
+      },
+      {
         "text": "相对时间描述工具",
         "link": "/docs/relativetimeoptions"
+      },
+      {
+        "text": "数值精度处理",
+        "link": "/docs/roundto"
+      },
+      {
+        "text": "路径写入",
+        "link": "/docs/setpath"
+      },
+      {
+        "text": "下划线命名转换",
+        "link": "/docs/snakecase"
       },
       {
         "text": "日期时间格式化",
@@ -425,6 +493,10 @@
       {
         "text": "时间更新管理",
         "link": "/docs/timeupdater"
+      },
+      {
+        "text": "截断字符串",
+        "link": "/docs/truncate"
       },
       {
         "text": "时间更新数据类型",

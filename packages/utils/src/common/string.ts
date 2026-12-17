@@ -72,3 +72,216 @@ export function genRandStr<T>(length: T): GenRandStrResult<T> {
   }
   return randomString as GenRandStrResult<T>;
 }
+
+/**
+ * 截断字符串，超出最大长度时追加后缀
+ * @public
+ * @func 截断字符串
+ * @memberof module:common/string
+ *
+ * @param str - 原始字符串
+ * @param maxLength - 截断后的最大长度（包含后缀）
+ * @param suffix - 省略后缀，默认为 "..."
+ * @returns 截断后的字符串
+ *
+ * @example
+ * ```typescript
+ * truncate("这是一个很长的字符串", 6); // "这是一..."
+ * truncate("hello world", 8); // "hello..."
+ * truncate("short", 10); // "short"
+ * ```
+ */
+export function truncate(
+  str: string,
+  maxLength: number,
+  suffix: string = "..."
+): string {
+  if (maxLength <= 0) return "";
+  if (str.length <= maxLength) return str;
+  if (maxLength <= suffix.length) return suffix.slice(0, maxLength);
+  return str.slice(0, maxLength - suffix.length) + suffix;
+}
+
+/**
+ * 首字母大写
+ * @public
+ * @func 首字母大写
+ * @memberof module:common/string
+ *
+ * @param str - 原始字符串
+ * @returns 首字母大写后的字符串
+ *
+ * @example
+ * ```typescript
+ * capitalize("hello world"); // "Hello world"
+ * capitalize(""); // ""
+ * ```
+ */
+export function capitalize(str: string): string {
+  if (!str) return str;
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+/**
+ * 将字符串拆分为单词数组
+ * @internal
+ */
+function splitWords(input: string): string[] {
+  const normalized = input
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+    .replace(/[^a-zA-Z0-9]+/g, " ")
+    .trim();
+  if (!normalized) return [];
+  return normalized.split(/\s+/);
+}
+
+/**
+ * 转换为小驼峰命名
+ * @public
+ * @func 小驼峰命名转换
+ * @memberof module:common/string
+ *
+ * @param input - 原始字符串
+ * @returns 小驼峰格式字符串
+ *
+ * @example
+ * ```typescript
+ * camelCase("hello-world"); // "helloWorld"
+ * camelCase("Hello World"); // "helloWorld"
+ * ```
+ */
+export function camelCase(input: string): string {
+  const words = splitWords(input);
+  if (words.length === 0) return "";
+  return words
+    .map((word, index) => {
+      const lower = word.toLowerCase();
+      if (index === 0) return lower;
+      return lower.charAt(0).toUpperCase() + lower.slice(1);
+    })
+    .join("");
+}
+
+/**
+ * 转换为短横线命名
+ * @public
+ * @func 短横线命名转换
+ * @memberof module:common/string
+ *
+ * @param input - 原始字符串
+ * @returns 短横线格式字符串
+ *
+ * @example
+ * ```typescript
+ * kebabCase("helloWorld"); // "hello-world"
+ * kebabCase("Hello World"); // "hello-world"
+ * ```
+ */
+export function kebabCase(input: string): string {
+  return splitWords(input)
+    .map((word) => word.toLowerCase())
+    .join("-");
+}
+
+/**
+ * 转换为下划线命名
+ * @public
+ * @func 下划线命名转换
+ * @memberof module:common/string
+ *
+ * @param input - 原始字符串
+ * @returns 下划线格式字符串
+ *
+ * @example
+ * ```typescript
+ * snakeCase("helloWorld"); // "hello_world"
+ * snakeCase("Hello World"); // "hello_world"
+ * ```
+ */
+export function snakeCase(input: string): string {
+  return splitWords(input)
+    .map((word) => word.toLowerCase())
+    .join("_");
+}
+
+const HTML_ESCAPE_MAP: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+};
+
+/**
+ * 转义 HTML 特殊字符
+ * @public
+ * @func HTML 转义
+ * @memberof module:common/string
+ *
+ * @param str - 原始字符串
+ * @returns 转义后的字符串
+ *
+ * @example
+ * ```typescript
+ * escapeHtml('<div class="a">Tom & Jerry\'s</div>');
+ * // '&lt;div class=&quot;a&quot;&gt;Tom &amp; Jerry&#39;s&lt;/div&gt;'
+ * ```
+ */
+export function escapeHtml(str: string): string {
+  return str.replace(/[&<>"']/g, (char) => HTML_ESCAPE_MAP[char]);
+}
+
+/**
+ * 手机号脱敏
+ * @public
+ * @func 手机号脱敏
+ * @memberof module:common/string
+ *
+ * @param phone - 手机号字符串
+ * @param start - 保留开头位数，默认为 3
+ * @param end - 保留结尾位数，默认为 4
+ * @returns 脱敏后的字符串
+ *
+ * @example
+ * ```typescript
+ * maskPhone("13812345678"); // "138****5678"
+ * ```
+ */
+export function maskPhone(
+  phone: string,
+  start: number = 3,
+  end: number = 4
+): string {
+  if (phone.length <= start + end) return phone;
+  return (
+    phone.slice(0, start) +
+    "*".repeat(phone.length - start - end) +
+    phone.slice(phone.length - end)
+  );
+}
+
+/**
+ * 邮箱脱敏
+ * @public
+ * @func 邮箱脱敏
+ * @memberof module:common/string
+ *
+ * @param email - 邮箱字符串
+ * @returns 脱敏后的邮箱字符串
+ *
+ * @example
+ * ```typescript
+ * maskEmail("test@example.com"); // "t**t@example.com"
+ * ```
+ */
+export function maskEmail(email: string): string {
+  const atIndex = email.indexOf("@");
+  if (atIndex <= 0) return email;
+  const local = email.slice(0, atIndex);
+  const domain = email.slice(atIndex);
+  if (local.length <= 2) {
+    return "*".repeat(local.length) + domain;
+  }
+  return local.charAt(0) + "*".repeat(local.length - 2) + local.charAt(local.length - 1) + domain;
+}

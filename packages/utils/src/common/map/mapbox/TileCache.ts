@@ -35,6 +35,10 @@ export interface TileCacheConfig {
   tileSize?: number;
   /** 是否开启调试模式 */
   debug?: boolean;
+  /** 缓存过期时间（毫秒），不设置表示永不过期 */
+  ttl?: number;
+  /** 最大缓存条目数，超出后按 LRU 策略淘汰 */
+  maxEntries?: number;
 }
 
 /**
@@ -85,10 +89,12 @@ export const useTileCache = (config: TileCacheConfig = {}):TileCacheReturn => {
     minzoom = 0,
     tileSize = 512,
     debug = false,
+    ttl,
+    maxEntries,
   } = config;
 
   // 创建本地存储实例 (IndexedDB)
-  const localStore = useLocalStore({ dbName });
+  const localStore = useLocalStore({ dbName, maxEntries });
 
   /**
    * 根据瓦片坐标生成URL
@@ -147,7 +153,11 @@ export const useTileCache = (config: TileCacheConfig = {}):TileCacheReturn => {
       const imageBlob = await response.blob();
 
       // 缓存新获取的数据
-      await localStore.setCacheToLocal(url, imageBlob);
+      if (ttl !== undefined && ttl > 0) {
+        await localStore.setCacheToLocal(url, imageBlob, ttl);
+      } else {
+        await localStore.setCacheToLocal(url, imageBlob);
+      }
 
       if (debug) {
         console.log(

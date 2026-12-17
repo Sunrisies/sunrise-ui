@@ -276,3 +276,53 @@ describe("useTileCache 补充测试", () => {
   });
 
 });
+
+describe("useTileCache TTL 配置", () => {
+  const tileUrl = "https://example.com/tiles/{z}/{x}/{y}.png";
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    localStore.getCacheByKey.mockResolvedValue(null);
+    localStore.setCacheToLocal.mockResolvedValue(undefined);
+    localStore.getCacheSize.mockResolvedValue("0 B");
+    localStore.getCacheCount.mockResolvedValue(0);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("配置 ttl 时向缓存写入过期时间", async () => {
+    const blob = new Blob(["tile"]);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({ ok: true, blob: vi.fn().mockResolvedValue(blob) })
+    );
+    vi.stubGlobal("createImageBitmap", vi.fn().mockResolvedValue({} as ImageBitmap));
+
+    const cache = useTileCache({ urlTemplate: tileUrl, ttl: 5000 });
+    await cache.loadTile({ z: 1, x: 2, y: 3 });
+    expect(localStore.setCacheToLocal).toHaveBeenCalledWith(
+      "https://example.com/tiles/1/2/3.png",
+      blob,
+      5000
+    );
+  });
+
+  it("ttl <= 0 时按无过期时间写入", async () => {
+    const blob = new Blob(["tile"]);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({ ok: true, blob: vi.fn().mockResolvedValue(blob) })
+    );
+    vi.stubGlobal("createImageBitmap", vi.fn().mockResolvedValue({} as ImageBitmap));
+
+    const cache = useTileCache({ urlTemplate: tileUrl, ttl: 0, maxEntries: 10 });
+    await cache.loadTile({ z: 1, x: 2, y: 3 });
+    expect(localStore.setCacheToLocal).toHaveBeenCalledWith(
+      "https://example.com/tiles/1/2/3.png",
+      blob
+    );
+  });
+});

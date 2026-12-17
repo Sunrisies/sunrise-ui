@@ -17,3 +17,4 @@ pageClass: "api-page interface-page"
 | Property | 类型 | 描述 |
 |----------|------|-------------|
 | dbName | `string` | IndexedDB 数据库名称 |
+| maxEntries | `number` | 最大缓存条目数 |
