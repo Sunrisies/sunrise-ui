@@ -1,6 +1,6 @@
 {
   "name": "sunrise-cesium-utils",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "type": "module",
   "description": "Cesium tool library",
   "main": "dist/iife/index.js",
@@ -42,7 +42,7 @@
   "license": "MIT",
   "peerDependencies": {
     "cesium": "1.135.0",
-    "sunrise-utils": "^1.0.38"
+    "sunrise-utils": "^1.0.40"
   },
   "devDependencies": {
     "typescript": "^6.0.3",
