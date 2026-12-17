@@ -1,7 +1,7 @@
 import { spawn } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
-import archiver from "archiver";
+import { ZipArchive } from "archiver";
 import chalk from "chalk";
 import figlet from "figlet";
 /**
@@ -68,7 +68,7 @@ export async function zipDirectory(
 
   return new Promise((resolve) => {
     const output = fs.createWriteStream(outPath);
-    const archive = archiver("zip", { zlib: { level: 9 } });
+    const archive = new ZipArchive({ zlib: { level: 9 } });
 
     output.on("close", () => {
       console.log(

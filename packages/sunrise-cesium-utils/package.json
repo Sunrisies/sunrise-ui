@@ -44,9 +44,10 @@
     "sunrise-utils": "^1.0.38"
   },
   "devDependencies": {
-    "typescript": "^5.9.3",
-    "@types/node": "^25.6.0",
-    "tsdown": "^0.22.14"
+    "typescript": "^6.0.3",
+    "@types/node": "^26.6.12",
+    "tsdown": "^0.23.10",
+    "sunrise-utils": "workspace:*"
   },
   "dependencies": {}
 }

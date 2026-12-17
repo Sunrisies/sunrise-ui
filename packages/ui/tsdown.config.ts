@@ -29,4 +29,7 @@ export default defineConfig({
   outDir: "dist",
   clean: true,
   outExtensions: () => ({ js: ".mjs", dts: ".d.mts" }),
+  deps: {
+    neverBundle: [/^react(\/.*)?$/, /^react-dom(\/.*)?$/],
+  },
 });

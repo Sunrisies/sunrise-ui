@@ -6,9 +6,9 @@ import { VitePressRenderer } from '../src/VitePressRenderer'
 // Mock the VitePressRenderer
 vi.mock('../src/VitePressRenderer', () => {
   return {
-    VitePressRenderer: vi.fn().mockImplementation(() => ({
-      renderProject: vi.fn().mockResolvedValue(undefined)
-    }))
+    VitePressRenderer: vi.fn().mockImplementation(function (this: any) {
+      this.renderProject = vi.fn().mockResolvedValue(undefined)
+    })
   }
 })
 
@@ -125,9 +125,9 @@ describe('TypeDoc VitePress Plugin', () => {
       
       // Mock VitePressRenderer to throw error
       const mockRenderProject = vi.fn().mockRejectedValue(new Error('Render failed'))
-      vi.mocked(VitePressRenderer).mockImplementation(() => ({
-        renderProject: mockRenderProject
-      }))
+      vi.mocked(VitePressRenderer).mockImplementation(function (this: any) {
+        this.renderProject = mockRenderProject
+      })
       
       load(mockApp)
       

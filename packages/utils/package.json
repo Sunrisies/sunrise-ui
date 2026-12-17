@@ -111,26 +111,27 @@
   "author": "朝阳",
   "license": "MIT",
   "devDependencies": {
-    "@commitlint/config-conventional": "^19.6.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@types/node": "^26.6.12",
     "@typescript-eslint/eslint-plugin": "^8.76.0",
     "@typescript-eslint/parser": "^8.76.0",
-    "@vitest/coverage-v8": "3.2.7",
-    "@vitest/ui": "^3.2.7",
-    "commitizen": "^4.3.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/ui": "5.1.2",
+    "commitizen": "5.0.1",
     "cz-git": "^1.14.1",
-    "eslint": "^9.16.0",
-    "happy-dom": "^17.4.4",
-    "tsdown": "^0.22.14",
+    "eslint": "^10.17.0",
+    "happy-dom": "^21.0.4",
+    "tsdown": "^0.23.10",
     "typedoc": "^0.28.20",
     "typedoc-vitepress-plugin": "workspace:*",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "vitepress": "^1.5.0",
-    "vitest": "^3.2.7"
+    "vitest": "5.1.2",
+    "vite": "^8.4.4"
   },
   "config": {
     "commitizen": {
-      "path": "./node_modules/cz-git"
+      "path": "cz-git"
     }
   },
   "dependencies": {
