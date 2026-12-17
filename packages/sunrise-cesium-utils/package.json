@@ -23,7 +23,8 @@
     "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsdown",
     "push": "node ../../scripts/publish.cjs",
     "prepublishOnly": "pnpm run build",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "vitest run"
   },
   "keywords": [
     "cesium",
@@ -47,7 +48,9 @@
     "typescript": "^6.0.3",
     "@types/node": "^26.6.12",
     "tsdown": "^0.23.10",
-    "sunrise-utils": "workspace:*"
+    "sunrise-utils": "workspace:*",
+    "vitest": "5.1.2",
+    "vite": "^8.4.4"
   },
   "dependencies": {}
 }

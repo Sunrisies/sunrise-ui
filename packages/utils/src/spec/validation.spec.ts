@@ -127,3 +127,29 @@ describe('验证工具函数', () => {
     });
   });
 });
+import { describe as describeExtra, it as itExtra } from 'vitest';
+import { getPasswordStrength, isValidIdCard as isValidIdCardExtra } from '../common/validation';
+
+describeExtra('validation 补充测试', () => {
+  itExtra('isValidIdCard 校验 15 位、18 位数字及 X 校验位', () => {
+    expect(isValidIdCardExtra('130503670401001')).toBe(true);
+    expect(isValidIdCardExtra('11010519491231002X')).toBe(true);
+    expect(isValidIdCardExtra('11010519491231002x')).toBe(true);
+    expect(isValidIdCardExtra('110105199003070017')).toBe(true);
+    expect(isValidIdCardExtra('110105199003070010')).toBe(false);
+    expect(isValidIdCardExtra('11010519900307001A')).toBe(false);
+  });
+
+  itExtra('getPasswordStrength 覆盖空密码、各字符类型与封顶值', () => {
+    expect(getPasswordStrength('')).toBe(0);
+    expect(getPasswordStrength('abc')).toBe(1);
+    expect(getPasswordStrength('abcdefgh')).toBe(2);
+    expect(getPasswordStrength('ABCDEFGH')).toBe(2);
+    expect(getPasswordStrength('12345678')).toBe(2);
+    expect(getPasswordStrength('!@#$%^&*')).toBe(2);
+    expect(getPasswordStrength('abcdefghA')).toBe(3);
+    expect(getPasswordStrength('abcdefghA1')).toBe(4);
+    expect(getPasswordStrength('Password123!')).toBe(4);
+    expect(getPasswordStrength('aA1!')).toBe(4);
+  });
+});

@@ -20,7 +20,8 @@
     "dev:tsc": "tsc -w",
     "clean": "rimraf node_modules dist",
     "prepublishOnly": "pnpm run build",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "vitest run"
   },
   "repository": {
     "directory": "packages/deploy",
@@ -43,7 +44,9 @@
     "@types/figlet": "^1.12.0",
     "@types/node": "^26.6.12",
     "typescript": "^6.0.3",
-    "tsdown": "^0.23.10"
+    "tsdown": "^0.23.10",
+    "vitest": "5.1.2",
+    "vite": "^8.4.4"
   },
   "dependencies": {
     "archiver": "^8.0.0",

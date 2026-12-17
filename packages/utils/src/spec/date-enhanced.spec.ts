@@ -417,3 +417,125 @@ describe("date-enhanced", () => {
     });
   });
 });
+
+import { vi } from "vitest";
+
+describe("date-enhanced 覆盖补充测试", () => {
+  it("compareDates 未来日期的各时间单位分支", () => {
+    const now = new Date("2024-01-01T12:00:00");
+    expect(compareDates("2024-01-01T12:00:30", now).relative).toBe("30秒后");
+    expect(compareDates("2024-01-01T12:02:00", now).relative).toBe("2分钟后");
+    expect(compareDates("2024-01-01T15:00:00", now).relative).toBe("3小时后");
+    expect(compareDates("2024-01-15T12:00:00", now).relative).toBe("2周后");
+    expect(compareDates("2024-04-01T12:00:00", now).relative).toBe("3个月后");
+    expect(compareDates("2026-01-01T12:00:00", now).relative).toBe("2年后");
+  });
+
+  it("formatDate 支持 AM、午夜 12 点与非中文 locale", () => {
+    expect(
+      formatDate(new Date("2024-01-01T00:05:06"), {
+        use24Hour: false,
+        template: "hh:mm:ss A",
+      })
+    ).toBe("12:05:06 AM");
+    expect(
+      formatDate(new Date("2024-01-01T12:05:06"), {
+        use24Hour: false,
+        template: "hh:mm:ss a",
+      })
+    ).toBe("12:05:06 PM");
+    expect(
+      formatDate(new Date("2024-01-15T14:30:25"), {
+        locale: "en-US",
+        template: "YYYY-MM-DD HH:mm:ss",
+      })
+    ).toBe("2024-01-15 14:30:25");
+  });
+
+  it("toTimezone keepLocalTime=false 与不支持时区分支", () => {
+    const date = new Date("2024-01-01T12:00:00Z");
+    const shanghai = toTimezone(date, { timezone: "Asia/Shanghai", keepLocalTime: false });
+    expect(shanghai).toBeInstanceOf(Date);
+    expect((shanghai as Date).getTime()).not.toBeNaN();
+
+    const utc = toTimezone(date, { timezone: "UTC", keepLocalTime: false });
+    expect(utc).toBeInstanceOf(Date);
+
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      expect(toTimezone(date, { timezone: "Invalid/Zone" })).toEqual(date);
+      expect(warnSpy).toHaveBeenCalled();
+    } finally {
+      warnSpy.mockRestore();
+    }
+  });
+
+  it("parseDateEnhanced 严格模式 Date 与数字分支", () => {
+    const invalidDate = new Date("invalid");
+    expect(parseDateEnhanced(invalidDate)).toBe(invalidDate);
+    expect(() => parseDateEnhanced(invalidDate, { strict: true })).toThrow(
+      "Invalid date object"
+    );
+    expect(parseDateEnhanced(new Date("2024-01-01"), { strict: true }).getFullYear()).toBe(2024);
+
+    expect(isNaN(parseDateEnhanced(Number.NaN).getTime())).toBe(true);
+    expect(() => parseDateEnhanced(Number.NaN, { strict: true })).toThrow(
+      "Invalid timestamp"
+    );
+    expect(parseDateEnhanced(new Date("2024-01-01").getTime(), { strict: true }).getFullYear()).toBe(2024);
+  });
+
+  it("parseDateEnhanced 各类格式无效时继续回退", () => {
+    expect(() => parseDateEnhanced("2024-99-99", { strict: true })).toThrow("无法解析日期");
+    expect(() => parseDateEnhanced("2024/99/99", { strict: true })).toThrow("无法解析日期");
+    expect(() => parseDateEnhanced("13-13-2024", { strict: true })).toThrow("无法解析日期");
+    expect(() => parseDateEnhanced("2024年99月99日", { strict: true })).toThrow("无法解析日期");
+    expect(() => parseDateEnhanced("Foo 99, 2024", { strict: true })).toThrow("无法解析日期");
+
+    const alternative = parseDateEnhanced("01-13-2024");
+    expect(alternative.getUTCFullYear()).toBe(2024);
+    expect(alternative.getUTCMonth()).toBe(0);
+    expect(alternative.getUTCDate()).toBe(13);
+
+    const fallback = parseDateEnhanced("Jan 1, 2024 12:00:00");
+    expect(fallback.getTime()).not.toBeNaN();
+    const timezoneFallback = parseDateEnhanced("Jan 1, 2024 12:00:00", {
+      timezone: "Asia/Shanghai",
+    });
+    expect(timezoneFallback).toBeInstanceOf(Date);
+  });
+
+  it("parseDateEnhanced preferredFormats 匹配与回退", () => {
+    const parsed = parseDateEnhanced("2024.01.02 03:04:05", {
+      preferredFormats: ["YYYY/MM/DD", "YYYY.MM.DD HH:mm:ss"],
+    });
+    expect(parsed.getFullYear()).toBe(2024);
+    expect(parsed.getMonth()).toBe(0);
+    expect(parsed.getDate()).toBe(2);
+    expect(parsed.getHours()).toBe(3);
+    expect(parsed.getMinutes()).toBe(4);
+    expect(parsed.getSeconds()).toBe(5);
+
+    const onlyYear = parseDateEnhanced("2024", {
+      preferredFormats: ["YYYY"],
+    });
+    expect(onlyYear.getFullYear()).toBe(2024);
+    expect(onlyYear.getMonth()).toBe(0);
+    expect(onlyYear.getDate()).toBe(1);
+
+    const noTokens = parseDateEnhanced("abc", {
+      preferredFormats: ["abc"],
+    });
+    expect(noTokens.getFullYear()).toBe(1900);
+
+    const invalidRegex = parseDateEnhanced("whatever", {
+      preferredFormats: ["["],
+    });
+    expect(isNaN(invalidRegex.getTime())).toBe(true);
+  });
+
+  it("getDateComponents 周日返回 7", () => {
+    const sunday = new Date(2024, 0, 14, 12, 0, 0);
+    expect(getDateComponents(sunday).dayOfWeek).toBe(7);
+  });
+});

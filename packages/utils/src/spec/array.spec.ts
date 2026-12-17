@@ -169,3 +169,54 @@ describe("array 工具函数", () => {
     expect(pad([1, 2, 3], 2, 0)).toEqual([1, 2, 3]);
   });
 });
+
+describe('array 工具函数 补充测试', () => {
+  it('排序相等值与大小比较分支', () => {
+    expect(sortBy([2, 2, 1])).toEqual([1, 2, 2]);
+    expect(sortBy([1, 2, 3])).toEqual([1, 2, 3]);
+    expect(sortBy([3, 2, 1])).toEqual([1, 2, 3]);
+    expect(sortBy([{ age: 20 }, { age: 20 }], 'age')).toEqual([{ age: 20 }, { age: 20 }]);
+    expect(sortBy([{ age: 25 }, { age: 18 }], 'age')).toEqual([{ age: 18 }, { age: 25 }]);
+    expect(sortBy([{ age: 18 }, { age: 25 }], 'age')).toEqual([{ age: 18 }, { age: 25 }]);
+    expect(
+      sortBy([{ age: 20 }, { age: 20 }], [{ field: 'age', order: 'asc' }])
+    ).toEqual([{ age: 20 }, { age: 20 }]);
+    expect(
+      sortBy([{ age: 18 }, { age: 25 }], [{ field: 'age', order: 'asc' }])
+    ).toEqual([{ age: 18 }, { age: 25 }]);
+  });
+
+  it('find / findIndex 未命中谓词与对象条件', () => {
+    expect(find([1, 2, 3], (n) => n > 5)).toBeNull();
+    expect(find([{ id: 1 }], { id: 9 })).toBeNull();
+    expect(find([1, 2, 3], 9)).toBeNull();
+    expect(findIndex([1, 2, 3], (n) => n > 5)).toBe(-1);
+    expect(findIndex([{ id: 1 }], { id: 9 })).toBe(-1);
+  });
+
+  it('slice 覆盖缺省参数、负结束索引和越界分支', () => {
+    expect(slice([1, 2, 3])).toEqual([1, 2, 3]);
+    expect(slice([1, 2, 3], 0, -1)).toEqual([1, 2]);
+    expect(slice([1, 2, 3], 5)).toEqual([]);
+    expect(slice([1, 2, 3], 0, 10)).toEqual([1, 2, 3]);
+    expect(slice([1, 2, 3], 2, 1)).toEqual([]);
+    expect(slice(null as any, 0)).toEqual([]);
+  });
+
+  it('average / max / min / transpose 空数组', () => {
+    expect(average([])).toBe(0);
+    expect(max([])).toBe(-Infinity);
+    expect(min([])).toBe(Infinity);
+    expect(transpose([])).toEqual([]);
+  });
+
+  it('By 系列在无 key 或重复 key 时的分支', () => {
+    expect(uniqueBy([{ id: 1 }, { id: 1 }, { id: 2 }], 'id')).toEqual([
+      { id: 1 },
+      { id: 2 },
+    ]);
+    expect(differenceBy([1, 2, 3], [2])).toEqual([1, 3]);
+    expect(intersectionBy([1, 2, 3], [2, 4])).toEqual([2]);
+    expect(unionBy([1, 2], [2, 3])).toEqual([1, 2, 3]);
+  });
+});

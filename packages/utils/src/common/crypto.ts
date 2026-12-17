@@ -211,7 +211,7 @@ export async function generatePasswordHash(
 
   try {
     // 优先使用 Web Crypto API：浏览器与 Node.js 18+ 均内置
-    const cryptoObj = typeof globalThis !== "undefined" ? globalThis.crypto : undefined;
+    const cryptoObj = globalThis.crypto;
     if (!cryptoObj?.subtle) {
       throw new Error("当前环境不支持 Web Crypto API，无法生成密码哈希");
     }

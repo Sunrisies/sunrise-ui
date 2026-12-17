@@ -306,3 +306,34 @@ describe("deepClone", () => {
     // 但当前实现不支持，所以这个测试可能会失败
   });
 });
+
+describe("deepEqual / deepClone 补充测试", () => {
+  it("类型不同与同原型伪实例分支", () => {
+    expect(deepEqual(1, "1")).toBe(false);
+    expect(deepEqual(1, {})).toBe(false);
+
+    function fakePrototypeOnce(proto: object) {
+      let calls = 0;
+      return new Proxy({}, {
+        getPrototypeOf() {
+          calls += 1;
+          return calls === 1 ? proto : null;
+        },
+      });
+    }
+
+    expect(deepEqual(new Date("2024-01-01"), fakePrototypeOnce(Date.prototype) as any)).toBe(false);
+    expect(deepEqual(/abc/, fakePrototypeOnce(RegExp.prototype) as any)).toBe(false);
+    expect(deepEqual(new Map(), fakePrototypeOnce(Map.prototype) as any)).toBe(false);
+    expect(deepEqual(new Set(), fakePrototypeOnce(Set.prototype) as any)).toBe(false);
+  });
+
+  it("deepClone 忽略继承的可枚举属性", () => {
+    const proto = { inherited: 1 };
+    const obj = Object.create(proto) as { own: number };
+    obj.own = 2;
+    const cloned = deepClone(obj);
+    expect(cloned).toEqual({ own: 2 });
+    expect("inherited" in cloned).toBe(false);
+  });
+});

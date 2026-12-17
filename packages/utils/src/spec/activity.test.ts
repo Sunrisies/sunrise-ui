@@ -134,3 +134,41 @@ describe('createActivityMonitor', () => {
     })
   })
 })
+describe('createActivityMonitor 补充分支测试', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('重复 check/start/stop/pause/resume 覆盖状态分支', () => {
+    const onStart = vi.fn()
+    const onStop = vi.fn()
+    const monitor = createActivityMonitor({
+      timeout: 1000,
+      onTimeout: vi.fn(),
+      onStart,
+      onStop,
+    })
+
+    // 未启动时 stop / pause / resume 分支
+    monitor.stop()
+    monitor.pause()
+    monitor.resume()
+    expect(onStop).not.toHaveBeenCalled()
+
+    monitor.start()
+    monitor.start() // 已激活时 start 不重复触发 onStart
+    expect(onStart).toHaveBeenCalledTimes(1)
+
+    monitor.check() // timer 存在时清除旧定时器
+    monitor.pause() // timer 存在
+    monitor.pause() // timer 为 null
+    monitor.resume() // 激活状态恢复
+    monitor.stop() // timer 存在且激活，触发 onStop
+    monitor.stop() // timer 为 null 且未激活
+    expect(onStop).toHaveBeenCalledTimes(1)
+  })
+})

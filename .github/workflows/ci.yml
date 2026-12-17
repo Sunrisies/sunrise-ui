@@ -37,5 +37,8 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Utils coverage
+        run: pnpm --filter sunrise-utils coverage
+
       - name: Build
         run: pnpm build

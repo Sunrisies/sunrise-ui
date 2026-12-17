@@ -135,3 +135,144 @@ describe("useTileCache", () => {
     expect(() => cache.unloadTile({ z: 1, x: 2, y: 3 })).not.toThrow();
   });
 });
+
+describe("useTileCache 补充测试", () => {
+  const tileUrl = "https://example.com/tiles/{z}/{x}/{y}.png";
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    localStore.getCacheByKey.mockResolvedValue(null);
+    localStore.setCacheToLocal.mockResolvedValue(undefined);
+    localStore.clearCache.mockResolvedValue(undefined);
+    localStore.getCacheSize.mockResolvedValue("0 B");
+    localStore.getCacheCount.mockResolvedValue(0);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("缓存命中 ArrayBuffer 时转换为 Blob 并输出 debug 日志", async () => {
+    const buffer = new ArrayBuffer(4);
+    localStore.getCacheByKey.mockResolvedValue(buffer);
+    const bitmap = { width: 256, height: 256 } as ImageBitmap;
+    const createImageBitmap = vi.fn().mockResolvedValue(bitmap);
+    vi.stubGlobal("createImageBitmap", createImageBitmap);
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+
+    const cache = useTileCache({ urlTemplate: tileUrl, debug: true });
+    const result = await cache.loadTile({ z: 1, x: 2, y: 3 });
+
+    expect(result).toBe(bitmap);
+    expect(createImageBitmap).toHaveBeenCalledTimes(1);
+    const blob = createImageBitmap.mock.calls[0][0] as Blob;
+    expect(blob).toBeInstanceOf(Blob);
+    expect(blob.type).toBe("image/png");
+    expect(logSpy).toHaveBeenCalledWith("[TileCache] 从缓存加载瓦片: 1/2/3");
+  });
+
+  it("缓存命中 ImageBitmap 时直接返回原对象", async () => {
+    class MockImageBitmap {
+      width = 1;
+      height = 1;
+    }
+    vi.stubGlobal("ImageBitmap", MockImageBitmap);
+    const cached = new MockImageBitmap() as unknown as ImageBitmap;
+    localStore.getCacheByKey.mockResolvedValue(cached);
+    const createImageBitmap = vi.fn();
+    vi.stubGlobal("createImageBitmap", createImageBitmap);
+
+    const cache = useTileCache({ urlTemplate: tileUrl });
+    const result = await cache.loadTile({ z: 1, x: 2, y: 3 });
+
+    expect(result).toBe(cached);
+    expect(createImageBitmap).not.toHaveBeenCalled();
+  });
+
+  it("网络加载成功且 debug 开启时输出缓存日志", async () => {
+    const blob = new Blob(["tile"]);
+    const bitmap = { width: 256, height: 256 } as ImageBitmap;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({ ok: true, blob: vi.fn().mockResolvedValue(blob) })
+    );
+    vi.stubGlobal("createImageBitmap", vi.fn().mockResolvedValue(bitmap));
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+
+    const cache = useTileCache({ urlTemplate: tileUrl, debug: true });
+    await cache.loadTile({ z: 1, x: 2, y: 3 });
+
+    expect(logSpy).toHaveBeenCalledWith("[TileCache] 从网络加载并缓存瓦片: 1/2/3");
+  });
+
+  it("AbortError 且 debug 开启时输出中止日志", async () => {
+    const abortError = new Error("aborted");
+    abortError.name = "AbortError";
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(abortError));
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    const cache = useTileCache({ urlTemplate: tileUrl, debug: true });
+
+    await expect(cache.loadTile({ z: 1, x: 2, y: 3 })).rejects.toThrow("aborted");
+    expect(logSpy).toHaveBeenCalledWith("[TileCache] 瓦片加载被中止: 1/2/3");
+  });
+
+  it("getCacheStats 解析 KB、B 与未知格式", async () => {
+    const cache = useTileCache({ urlTemplate: tileUrl });
+
+    localStore.getCacheSize.mockResolvedValue("1.50 KB");
+    localStore.getCacheCount.mockResolvedValue(2);
+    expect(await cache.getCacheStats()).toEqual({
+      count: 2,
+      size: 1536,
+      sizeInMB: "1.50 KB",
+    });
+
+    localStore.getCacheSize.mockResolvedValue("512 B");
+    expect(await cache.getCacheStats()).toEqual({
+      count: 2,
+      size: 512,
+      sizeInMB: "512 B",
+    });
+
+    localStore.getCacheSize.mockResolvedValue("unknown");
+    expect(await cache.getCacheStats()).toEqual({
+      count: 2,
+      size: 0,
+      sizeInMB: "unknown",
+    });
+  });
+
+  it("debug 模式下 unload/clear/onAdd/onRemove 输出日志", async () => {
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    const cache = useTileCache({ urlTemplate: tileUrl, debug: true });
+
+    cache.unloadTile({ z: 1, x: 2, y: 3 });
+    expect(logSpy).toHaveBeenCalledWith("[TileCache] Unloading tile 1/2/3");
+
+    await cache.clearCache();
+    expect(logSpy).toHaveBeenCalledWith("[TileCache] 缓存已清除");
+
+    const source = cache.createRasterSource();
+    source.onAdd?.({});
+    expect(logSpy).toHaveBeenCalledWith("[TileCache] Custom source added to map");
+    source.onRemove?.({});
+    expect(logSpy).toHaveBeenCalledWith("[TileCache] Custom source removed from map");
+  });
+
+  it("缓存返回未知类型值时回退到网络请求", async () => {
+    localStore.getCacheByKey.mockResolvedValue({ unknown: true });
+    const blob = new Blob(["tile"]);
+    const bitmap = { width: 256, height: 256 } as ImageBitmap;
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, blob: vi.fn().mockResolvedValue(blob) });
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("createImageBitmap", vi.fn().mockResolvedValue(bitmap));
+
+    const cache = useTileCache({ urlTemplate: tileUrl });
+    const result = await cache.loadTile({ z: 1, x: 2, y: 3 });
+    expect(result).toBe(bitmap);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(localStore.setCacheToLocal).toHaveBeenCalledWith(tileUrl.replace("{z}", "1").replace("{x}", "2").replace("{y}", "3"), blob);
+  });
+
+});

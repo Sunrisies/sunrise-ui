@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 interface Record {
   key: string;
@@ -61,7 +61,7 @@ vi.mock("dexie", () => {
   };
 });
 
-import { useLocalStore } from "../common/localStore";
+import { useLocalStore, formatMemorySize } from "../common/localStore";
 
 describe("useLocalStore", () => {
   beforeEach(() => {
@@ -104,5 +104,47 @@ describe("useLocalStore", () => {
     await localStore.clearCache();
     expect(await localStore.getCacheCount()).toBe(0);
     expect(await localStore.getCacheSize()).toBe("0 B");
+  });
+});
+
+
+describe("localStore 补充测试", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    store.clear();
+    nextId = 1;
+  });
+
+  it("formatMemorySize 覆盖 B/KB/MB/GB", () => {
+    expect(formatMemorySize(512)).toBe("512 B");
+    expect(formatMemorySize(2048)).toBe("2.00 KB");
+    expect(formatMemorySize(1024 * 1024 * 2)).toBe("2.00 MB");
+    expect(formatMemorySize(1024 * 1024 * 1024)).toBe("1.00 GB");
+  });
+
+  it("getCacheSize 统计 ArrayBuffer、ImageBitmap 与未知值", async () => {
+    const localStore = useLocalStore({ dbName: "test" });
+    await localStore.setCacheToLocal("buffer", new ArrayBuffer(8));
+    await localStore.setCacheToLocal("nil", null as any);
+
+    class FakeImageBitmap {
+      width = 10;
+      height = 20;
+    }
+    vi.stubGlobal("ImageBitmap", FakeImageBitmap);
+    await localStore.setCacheToLocal("bitmap", new FakeImageBitmap() as any);
+
+    expect(await localStore.getCacheSize()).toBe("808 B");
+
+    vi.stubGlobal("ImageBitmap", undefined);
+    expect(await localStore.getCacheSize()).toBe("8 B");
+  });
+
+  it("getCacheSize 在 Blob 不可用时仍统计 ArrayBuffer", async () => {
+    const localStore = useLocalStore({ dbName: "test" });
+    await localStore.setCacheToLocal("buffer", new ArrayBuffer(4));
+    vi.stubGlobal("Blob", undefined);
+    expect(await localStore.getCacheSize()).toBe("4 B");
   });
 });

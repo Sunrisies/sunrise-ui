@@ -112,3 +112,17 @@ describe('getRelativeTime', () => {
     )).toBe('1 minutes ago')
   })
 })
+describe('getRelativeTime 补充测试', () => {
+  it('自定义 messages 缺少单位/过去/未来文案时回退为数字', () => {
+    const now = new Date('2024-01-01T12:00:00')
+    const past = new Date('2024-01-01T11:59:30')
+    const future = new Date('2024-01-01T12:00:30')
+
+    expect(getRelativeTime(past, { now, messages: {} })).toBe('30')
+    expect(getRelativeTime(future, { now, messages: {} })).toBe('30')
+    expect(getRelativeTime(past, { now, messages: { seconds: '{count}s' } })).toBe('30s')
+    expect(getRelativeTime(future, { now, messages: { seconds: '{count}s' } })).toBe('30s')
+    expect(getRelativeTime(past, { now, messages: { future: '{time}后' } })).toBe('30')
+    expect(getRelativeTime(future, { now, messages: { past: '{time}前' } })).toBe('30')
+  })
+})

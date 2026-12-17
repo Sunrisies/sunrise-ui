@@ -10,7 +10,8 @@
     "build": "tsdown",
     "dev": "tsdown --watch",
     "clean": " rimraf node_modules dist",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "pnpm run build && node --test tests/cli.test.mjs"
   },
   "dependencies": {
     "chalk": "^6.0.1",

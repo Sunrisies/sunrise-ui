@@ -123,3 +123,19 @@ describe('formatBytes', () => {
     expect(formatBytes(1000 ** 3, { base: 1000 })).toBe('1 GB')
   })
 })
+
+import { vi } from 'vitest'
+
+describe('formatBytes 补充测试', () => {
+  it('Intl 格式化抛错时降级到英文 locale', () => {
+    const spy = vi.spyOn(Intl, 'NumberFormat').mockImplementationOnce(function () {
+      throw new RangeError('invalid locale');
+    } as any)
+    try {
+      expect(formatBytes(1024, { locale: 'invalid-locale-fallback-test' })).toBe('1 KB')
+      expect(spy).toHaveBeenCalled()
+    } finally {
+      spy.mockRestore()
+    }
+  })
+})
