@@ -13,10 +13,11 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "check:package": "publint"
   },
   "keywords": [],
-  "author": "",
+  "author": "朝阳",
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^26.6.12",
@@ -35,5 +36,23 @@
       "import": "./dist/index.js"
     },
     "./package.json": "./package.json"
-  }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://github.com/Sunrisies/sunrise-ui#readme",
+  "bugs": {
+    "url": "https://github.com/Sunrisies/sunrise-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sunrisies/sunrise-ui.git",
+    "directory": "packages/typedoc-vitepress-plugin"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false
 }

@@ -4,6 +4,7 @@ import { genRandStr } from "sunrise-utils"
 import { TableDemo } from './components/table'
 import { Pagination } from './components/customPagination'
 import { DataTableDemo } from './components/dataTable'
+import { Showcase } from './components/showcase'
 import { useCesiumCache } from 'sunrise-cesium-utils'
 function App() {
   console.log(genRandStr(100))
@@ -49,6 +50,7 @@ function App() {
       <TableDemo></TableDemo>
       <Pagination></Pagination>
       <DataTableDemo></DataTableDemo>
+      <Showcase />
     </div>
   )
 }

@@ -10,7 +10,8 @@
   },
   "files": [
     "dist/**",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "push": "node ../../scripts/publish.cjs",
@@ -21,12 +22,13 @@
     "clean": "rimraf node_modules dist",
     "prepublishOnly": "pnpm run build",
     "check-types": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:package": "publint"
   },
   "repository": {
     "directory": "packages/deploy",
     "type": "git",
-    "url": "https://github.com/Sunrisies/sunrise-ui.git"
+    "url": "git+https://github.com/Sunrisies/sunrise-ui.git"
   },
   "keywords": [
     "deploy",
@@ -56,5 +58,12 @@
     "dotenv": "^18.0.10",
     "figlet": "^1.13.0",
     "inquirer": "^16.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://github.com/Sunrisies/sunrise-ui#readme",
+  "bugs": {
+    "url": "https://github.com/Sunrisies/sunrise-ui/issues"
   }
 }

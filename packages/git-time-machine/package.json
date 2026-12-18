@@ -11,7 +11,8 @@
     "dev": "tsdown --watch",
     "clean": " rimraf node_modules dist",
     "check-types": "tsc --noEmit",
-    "test": "pnpm run build && node --test tests/cli.test.mjs"
+    "test": "pnpm run build && node --test tests/cli.test.mjs",
+    "check:package": "publint"
   },
   "dependencies": {
     "chalk": "^6.0.1",
@@ -26,6 +27,23 @@
     "tsdown": "^0.23.10"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC"
+  "author": "朝阳",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://github.com/Sunrisies/sunrise-ui#readme",
+  "bugs": {
+    "url": "https://github.com/Sunrisies/sunrise-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sunrisies/sunrise-ui.git",
+    "directory": "packages/git-time-machine"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
 }

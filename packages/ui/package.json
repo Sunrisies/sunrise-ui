@@ -1,90 +1,96 @@
 {
-    "name": "sunrise-ui-plus",
-    "version": "0.0.2",
-    "description": "一个基于React和Tailwind CSS的现代UI组件库",
-    "keywords": [
-        "react",
-        "ui",
-        "components",
-        "tailwindcss",
-        "design-system",
-        "frontend",
-        "typescript"
-    ],
-    "author": "朝阳",
-    "license": "MIT",
-    "homepage": "https://github.com/Sunrisies/sunrise-ui#readme",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/Sunrisies/sunrise-ui.git"
+  "name": "sunrise-ui-plus",
+  "version": "0.0.2",
+  "description": "一个基于React和Tailwind CSS的现代UI组件库",
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "tailwindcss",
+    "design-system",
+    "frontend",
+    "typescript"
+  ],
+  "author": "朝阳",
+  "license": "MIT",
+  "homepage": "https://github.com/Sunrisies/sunrise-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sunrisies/sunrise-ui.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/Sunrisies/sunrise-ui/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "dist/index.mjs",
+  "types": "dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
     },
-    "bugs": {
-        "url": "https://github.com/Sunrisies/sunrise-ui/issues"
-    },
-    "files": [
-        "dist",
-        "README.md"
-    ],
-    "main": "dist/index.mjs",
-    "types": "dist/index.d.mts",
-    "exports": {
-        ".": {
-            "types": "./dist/index.d.mts",
-            "default": "./dist/index.mjs"
-        },
-        "./styles.css": "./dist/styles.css",
-        "./*": {
-            "types": "./dist/*.d.mts",
-            "default": "./dist/*.mjs"
-        }
-    },
-    "scripts": {
-        "dev": "tsdown --watch",
-        "build": "pnpm run clean && tsdown && pnpm run build:css",
-        "build:css": "tailwindcss -i ./src/styles/tailwind.css -o ./dist/styles.css --minify",
-        "clean": "rimraf dist",
-        "lint": "eslint src",
-        "lint:fix": "eslint src --fix",
-        "type-check": "tsc --noEmit",
-        "clear": " rimraf node_modules dist",
-        "docs:dev": "vitepress dev docs",
-        "docs:build": "vitepress build docs",
-        "docs:preview": "vitepress preview docs",
-        "prepublishOnly": "pnpm run build",
-        "push": "node ../../scripts/publish.cjs",
-        "check-types": "tsc --noEmit",
-        "test": "vitest run"
-    },
-    "devDependencies": {
-        "@tailwindcss/cli": "^4.3.5",
-        "@tailwindcss/postcss": "^4.3.5",
-        "@types/react": "^19.3.4",
-        "@types/react-dom": "^19.3.0",
-        "postcss": "^8.5.35",
-        "react": "19.3.1",
-        "react-dom": "19.3.1",
-        "tailwindcss": "^4.3.5",
-        "vitepress": "^1.6.4",
-        "eslint": "^10.17.0",
-        "@typescript-eslint/parser": "^8.76.0",
-        "rimraf": "^6.1.5",
-        "typescript": "5.9.3",
-        "tsdown": "^0.23.10",
-        "@eslint/js": "^10.0.1",
-        "globals": "^17.15.0",
-        "@testing-library/dom": "^10.4.2",
-        "@testing-library/react": "^16.3.3",
-        "happy-dom": "^21.0.4",
-        "vitest": "5.1.2",
-        "vite": "^8.4.4"
-    },
-    "dependencies": {
-        "class-variance-authority": "^0.7.0",
-        "lucide-react": "^1.93.0"
-    },
-    "peerDependencies": {
-        "react": ">=18.0.0",
-        "react-dom": ">=18.0.0"
-    },
-    "type": "module"
+    "./styles.css": "./dist/styles.css",
+    "./*": {
+      "types": "./dist/*.d.mts",
+      "default": "./dist/*.mjs"
+    }
+  },
+  "scripts": {
+    "dev": "tsdown --watch",
+    "build": "pnpm run clean && tsdown && pnpm run build:css",
+    "build:css": "tailwindcss -i ./src/styles/tailwind.css -o ./dist/styles.css --minify",
+    "clean": "rimraf dist",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "type-check": "tsc --noEmit",
+    "clear": " rimraf node_modules dist",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "prepublishOnly": "pnpm run build",
+    "push": "node ../../scripts/publish.cjs",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./styles.css"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "^4.3.5",
+    "vitepress": "^1.6.4",
+    "eslint": "^10.17.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "rimraf": "^6.1.5",
+    "typescript": "5.9.3",
+    "tsdown": "^0.23.10",
+    "@eslint/js": "^10.0.1",
+    "globals": "^17.15.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "happy-dom": "^21.0.4",
+    "vitest": "5.1.2",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.0",
+    "lucide-react": "^1.93.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
 }

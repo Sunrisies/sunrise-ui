@@ -9,13 +9,13 @@
   "exports": {
     ".": {
       "types": "./dist/esm/index.d.ts",
-      "import": "./dist/esm/index.js",
-      "require": "./dist/iife/index.js"
+      "import": "./dist/esm/index.js"
     }
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "tsc": "tsc --noEmit",
@@ -24,7 +24,8 @@
     "push": "node ../../scripts/publish.cjs",
     "prepublishOnly": "pnpm run build",
     "check-types": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:package": "publint && attw --pack . --profile esm-only"
   },
   "keywords": [
     "cesium",
@@ -37,7 +38,8 @@
   "author": "sunrise",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Sunrisies/sunrise-ui.git"
+    "url": "git+https://github.com/Sunrisies/sunrise-ui.git",
+    "directory": "packages/sunrise-cesium-utils"
   },
   "license": "MIT",
   "peerDependencies": {
@@ -52,5 +54,13 @@
     "vitest": "5.1.2",
     "vite": "^8.4.4"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://github.com/Sunrisies/sunrise-ui#readme",
+  "bugs": {
+    "url": "https://github.com/Sunrisies/sunrise-ui/issues"
+  },
+  "sideEffects": false
 }

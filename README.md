@@ -88,6 +88,7 @@ pnpm --filter react-ui dev
 | 类型检查 | `pnpm typecheck` | 通过 Turbo 执行各包 `check-types`（`sunrise-utils` 同时检查源码与 `src/spec`） |
 | 单元测试 | `pnpm test` | 递归执行所有应用与库包的测试脚本 |
 | 覆盖率 | `pnpm --filter sunrise-utils coverage` | 运行 `sunrise-utils` 覆盖率检查（CI 要求 100%） |
+| 发布包校验 | `pnpm check:packages` | 使用 `publint` / `@arethetypeswrong/cli` 检查发布包导出与类型声明 |
 | 构建 | `pnpm build` | 通过 Turbo 按依赖拓扑构建全部包与应用 |
 
 > 说明：`check-types` 在 Turbo 中依赖上游包的 `build`，因此全新检出（没有 `dist/`）时也能正确解析工作区包的类型声明。
