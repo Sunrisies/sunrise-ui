@@ -62,6 +62,9 @@ export function App() {
 - [Select 选择器](./components/select.md)
 - [Checkbox 复选框](./components/checkbox.md)
 - [Switch 开关](./components/switch.md)
+- [Badge 徽标](./components/badge.md)
+- [Skeleton 骨架屏](./components/skeleton.md)
+- [Tooltip 文字提示](./components/tooltip.md)
 
 ### 导航与反馈
 
@@ -69,6 +72,8 @@ export function App() {
 - [Dialog 对话框](./components/dialog.md)
 - [Toast 轻提示](./components/toast.md)
 - [Pagination 分页](./components/pagination.md)
+- [Breadcrumb 面包屑](./components/breadcrumb.md)
+- [Accordion 折叠面板](./components/accordion.md)
 
 ### 数据展示
 

@@ -1,6 +1,6 @@
 # Sunrise UI
 
-一个基于 React 19 的轻量级组件库，提供 `Button`、`Card`、`Input`（含 `TextArea`、`Search`、`Password`）、`Table`、`Pagination`、`DataTable`、`Select`、`Checkbox`、`Switch`、`Tabs`、`Dialog`、`Toast` 等组件。组件内部使用 TailwindCSS 类名编写，开发体验友好；同时在打包阶段会生成 `dist/styles.css`，确保在未集成 Tailwind 的项目中也能正常显示。
+一个基于 React 19 的轻量级组件库，提供 `Button`、`Card`、`Input`（含 `TextArea`、`Search`、`Password`）、`Table`、`Pagination`、`DataTable`、`Select`、`Checkbox`、`Switch`、`Tabs`、`Dialog`、`Toast`、`Badge`、`Skeleton`、`Tooltip`、`Breadcrumb`、`Accordion` 等组件。组件内部使用 TailwindCSS 类名编写，开发体验友好；同时在打包阶段会生成 `dist/styles.css`，确保在未集成 Tailwind 的项目中也能正常显示。
 
 ## 安装
 
@@ -382,4 +382,44 @@ function Demo() {
   rowSelection={{ onChange: (keys, rows) => console.log(keys, rows) }}
   pagination={{ current: 1, pageSize: 10, total: rows.length, onChange: () => {} }}
 />
+```
+
+
+### 其他组件
+
+```tsx
+import {
+  Badge,
+  Skeleton,
+  Tooltip,
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "sunrise-ui-plus"
+
+<Badge variant="success">运行中</Badge>
+<Skeleton className="h-4 w-40" />
+<Tooltip content="提示文字"><button>悬停查看</button></Tooltip>
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem><BreadcrumbLink href="/">首页</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbPage>当前页</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+
+<Accordion type="single" collapsible>
+  <AccordionItem value="1">
+    <AccordionTrigger>第一项</AccordionTrigger>
+    <AccordionContent>内容</AccordionContent>
+  </AccordionItem>
+</Accordion>
 ```

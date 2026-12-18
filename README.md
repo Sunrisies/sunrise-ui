@@ -19,7 +19,7 @@
 
 | 目录 | 包名 | 作用 | 构建/测试 |
 | --- | --- | --- | --- |
-| `packages/ui` | `sunrise-ui-plus` | React 19 + TailwindCSS 组件库（Button、Card、Input、Select、Checkbox、Switch、Tabs、Dialog、Toast、Table、DataTable、Pagination 等）；支持排序/筛选/行选择等表格能力与按组件子路径导入，构建产出 `dist/styles.css` | tsdown 构建；`type-check`、`lint`；文档在 `docs/` |
+| `packages/ui` | `sunrise-ui-plus` | React 19 + TailwindCSS 组件库（Button、Card、Input、Select、Checkbox、Switch、Tabs、Dialog、Toast、Badge、Skeleton、Tooltip、Breadcrumb、Accordion、Table、DataTable、Pagination 等）；支持排序/筛选/行选择等表格能力与按组件子路径导入，构建产出 `dist/styles.css` | tsdown 构建；`type-check`、`lint`；文档在 `docs/` |
 | `packages/utils` | `sunrise-utils` | 浏览器/Node 通用工具库：日期、格式化、数字、字符串、数组、对象、校验、加密、HTTP、DOM、文件、存储、IndexedDB 缓存（Dexie，支持 TTL/LRU/批量操作）与地图工具；同时产出 ESM + CJS + 类型声明 | tsdown 构建；Vitest 单元测试；Typedoc/VitePress 文档 |
 | `packages/sunrise-cesium-utils` | `sunrise-cesium-utils` | Cesium 工具库（相机、坐标、屏幕、模型、缓存、视角跳转）；`demo/` 为浏览器演示页 | tsdown 构建（ESM + IIFE） |
 | `packages/deploy` | `sunrise-deploy` | 交互式自动化部署 CLI：多项目配置、构建、打包、上传、远程解压备份 | tsdown 构建；入口 `src/index.ts` |

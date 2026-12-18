@@ -1,5 +1,16 @@
 import * as React from "react"
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
   Button,
   Checkbox,
   DataTable,
@@ -12,12 +23,14 @@ import {
   DialogTitle,
   DialogTrigger,
   Select,
+  Skeleton,
   Switch,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
   ToastProvider,
+  Tooltip,
   useToast,
   type Column,
 } from "sunrise-ui-plus"
@@ -77,6 +90,11 @@ export function Showcase() {
       <h2>新增组件示例</h2>
 
       <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>
+        <Badge variant="success">运行中</Badge>
+        <Tooltip content="这是一段提示文字">
+          <Button variant="outline">悬停查看 Tooltip</Button>
+        </Tooltip>
+        <Skeleton className="h-4 w-24" />
         <Select
           aria-label="部门选择"
           placeholder="请选择部门"
@@ -94,6 +112,18 @@ export function Showcase() {
         <Switch aria-label="暗色模式" checked={enabled} onCheckedChange={setEnabled} />
       </div>
 
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="/">首页</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>新增组件</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
       <Tabs defaultValue="overview">
         <TabsList>
           <TabsTrigger value="overview">概览</TabsTrigger>
@@ -102,6 +132,13 @@ export function Showcase() {
         <TabsContent value="overview">Tabs 概览内容</TabsContent>
         <TabsContent value="settings">Tabs 设置内容</TabsContent>
       </Tabs>
+
+      <Accordion type="single" collapsible>
+        <AccordionItem value="one">
+          <AccordionTrigger>Accordion 第一项</AccordionTrigger>
+          <AccordionContent>Accordion 内容</AccordionContent>
+        </AccordionItem>
+      </Accordion>
 
       <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
         <Dialog>
